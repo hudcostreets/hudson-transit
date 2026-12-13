@@ -18,11 +18,14 @@ import {
   DEFAULT_LAYOUT, isOgLayout, MAP_COL_W, mapCapture, OG_LAYOUTS, ogImage, titles, TIME_LABELS,
   type Direction, type OgLayout, type OgPage, type OgView, type TimePeriod,
 } from './og'
+import { fetchNymtcPage, poll, slackCall } from './nymtc'
 
 interface Env {
   ASSETS: Fetcher
   HBT_BUCKET: R2Bucket
   CF_VERSION_METADATA: WorkerVersionMetadata
+  SLACK_BOT_TOKEN: string
+  SLACK_CHANNEL_ID: string
 }
 
 interface OgMeta {
@@ -237,5 +240,14 @@ export default {
       .on('meta[property="og:image"]', setContent(meta.image))
       .on('meta[property="og:image:alt"]', setContent(meta.imageAlt))
       .transform(response)
+  },
+  async scheduled(controller, env): Promise<void> {
+    const result = await poll({
+      slack: slackCall(env.SLACK_BOT_TOKEN),
+      channel: env.SLACK_CHANNEL_ID,
+      fetchPage: () => fetchNymtcPage(),
+      now: new Date(controller.scheduledTime),
+    })
+    console.log('nymtc poll', JSON.stringify(result))
   },
 } satisfies ExportedHandler<Env>

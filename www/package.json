@@ -14,7 +14,8 @@
     "deploy:worker": "pnpm og-data && pnpm build && cp worker/_headers dist/_headers && wrangler deploy",
     "typecheck:worker": "pnpm og-data && tsc -p worker/tsconfig.json",
     "og-data": "tsx scripts/og-data.ts",
-    "og-maps": "scripts/og-maps.sh"
+    "og-maps": "scripts/og-maps.sh",
+    "test": "vitest run"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
@@ -52,6 +53,7 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
     "vite": "^7.3.1",
+    "vitest": "^4.1.0",
     "wrangler": "^4.141.0"
   },
   "pnpm": {

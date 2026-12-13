@@ -63,4 +63,22 @@ Done in the repo (not yet live; the workflow stays disabled until the new token 
 
 Also found: NYMTC re-uploaded the 2024 report on 2026-12-09 (`/sites/default/files/2026-12/2024 Hub Bound Report.pdf`, 5,936,923 bytes; ours in `2024/` is 5,786,891) and the tables (`DM_TDS_Hub_Bound_Travel_2024.zip`, 946,100 bytes). The PDF changed; whether the tables did is unchecked.
 
-Remaining: steps 3 (create and install), 4 (token rollout), `gh workflow enable`, and 7 (verify).
+## Done (2026-12-13)
+
+- App "HBT Data" created from the manifest by Ryan: app `A0CS559A46N`, bot user `U0CSZMN21PA`, bot ID `B0CRZ42DFFV`. Icon uploaded under Display Information. Bot added to #hbt-data-bot via the channel's "Agents & apps" tab.
+- Token: Ryan put it on the clipboard; it went from `pbpaste` into HBT's `.envrc` (replacing the Crash Bot token; mode 600) and, on stdin, into the `SLACK_BOT_TOKEN` Actions secret. `auth.test` confirmed the identity.
+- Workflow re-enabled. The `test_post=true` dispatch (run 49133673311) posted as `B0CRZ42DFFV` with no name override and the uploaded avatar.
+- Not yet seen: the first scheduled run (12:00 UTC daily), which should start a fresh "Watching NYMTC…" thread, since the old one belongs to Crash Bot.
+- Crash Bot is still a member of #hbt-data-bot. The app also shows a "Default HBT Data App Token" (`connections:write`, for Socket Mode), which nothing uses.
+
+## Watcher moved to a Cloudflare cron trigger (2026-12-13)
+
+GitHub's 60-day inactivity disable is what killed the watcher, and the known workaround (re-enabling from inside the run, as `keepalive-workflow` did) got that repo disabled by GitHub. So the check now runs as a daily cron trigger (`0 12 * * *`) on the `hbt-www` Worker. The HCCS account already runs 9 cron triggers, so it's on Workers Paid and one more is free.
+
+- `www/worker/nymtc.ts`: same page check and `bot_id` thread matching as the Python script, in TS, over a small form-encoded Slack `fetch` helper rather than `@open-athena/thrds` (four calls don't need its thread store). The state is all in the channel: the thread's `reply_count` is the poll count, and the bot's own top-level "report published" post stops further checks (replacing the workflow's self-disable).
+- New: a reply flags a failed page fetch, or a page that no longer lists the 2024 report (the URL move that went unnoticed this time).
+- Tests: `www/worker/nymtc.test.ts` (vitest; the saved page fixture moved to `www/worker/fixtures/`). `deploy-worker.yml` runs `pnpm test` before deploying.
+- Removed: `check-nymtc-2025.yml`, `scripts/check_nymtc_2025.py`, its pytest tests, and the `dev` dependency group they needed.
+- Token: Worker secret `SLACK_BOT_TOKEN`, set with `wrangler secret put` on stdin; `www/.dev.vars` (mode 600, git-ignored) for `wrangler dev`.
+- Verified: fetching the page from a remote preview on Cloudflare's edge returns 200 with the 2024 entry (NYMTC doesn't block Workers IPs). A local `wrangler dev --test-scheduled` run started the new watch thread (`1797181807.779939`, "Polled 1x"), posted as `B0CRZ42DFFV`. In wrangler 4.141 the test endpoint is `/cdn-cgi/handler/scheduled`; `/__scheduled` falls through to the SPA's `index.html`.
+- Pending: the first deployed cron run, 2026-12-14 12:00 UTC, which should reply in that thread and bump it to "Polled 2x".

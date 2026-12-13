@@ -29,6 +29,8 @@ jobs:
           cache-dependency-path: www/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
         working-directory: www
+      - run: pnpm test
+        working-directory: www
       - run: pnpm typecheck:worker
         working-directory: www
       - run: pnpm deploy:worker

@@ -80,11 +80,19 @@ pnpm dev                # Dev server on port 3847
 
 ## New-report watcher
 
-[`check-nymtc-2025.yml`] checks the [NYMTC page][NYMTC HBT] daily for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). It keeps one "Watching NYMTC…" thread, adding a reply per poll, and disables itself once the report appears. Tests: `pytest` (after `uv sync`).
+A daily [cron trigger] on the `hbt-www` Worker ([`worker/nymtc.ts`], 12:00 UTC) checks the [NYMTC page][NYMTC HBT] for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). It keeps one "Watching NYMTC…" thread, adding a reply per check; once the report appears, it posts a top-level announcement and goes quiet. A reply flags it when the page can't be fetched or no longer lists the 2024 report. It used to be a GitHub Actions workflow, which GitHub disabled after 60 quiet days (Jul–Dec 2026).
 
-GitHub disables scheduled workflows after 60 days without repo activity; this one sat disabled from Jul to Dec 2026. If its thread goes quiet, check `gh workflow list --all` and run `gh workflow enable check-nymtc-2025.yml`.
+```bash
+cd www
+pnpm test                                     # vitest, incl. `worker/nymtc.test.ts`
+pnpm exec wrangler dev --test-scheduled       # port 3848; then:
+curl 'localhost:3848/cdn-cgi/handler/scheduled?cron=0+12+*+*+*'  # one real check + Slack post
+```
 
-[`check-nymtc-2025.yml`]: .github/workflows/check-nymtc-2025.yml
+The bot token is the Worker secret `SLACK_BOT_TOKEN`; `wrangler dev` reads it from `www/.dev.vars`.
+
+[cron trigger]: https://developers.cloudflare.com/workers/configuration/cron-triggers/
+[`worker/nymtc.ts`]: www/worker/nymtc.ts
 [`slack-manifest.yml`]: slack-manifest.yml
 
 ## License
