@@ -30,7 +30,7 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 
 ## Data
 
-8 normalized JSON files extracted from NYMTC AppendixII and AppendixIII Excel workbooks, totaling ~133k records. All extractions are idempotent, DVX-tracked, and cached to S3.
+8 normalized JSON files extracted from NYMTC AppendixII and AppendixIII Excel workbooks, totaling ~133k records. All extractions are idempotent, DVX-tracked, and cached to R2.
 
 | File | Records | Source | Description |
 |------|---------|--------|-------------|
@@ -65,7 +65,7 @@ Plotly charts support legend hover highlight and click-to-solo via [pltly]; the 
 ```bash
 pip install -e .
 ./extract.py extract    # Extract all tables → data/*.json
-dvx push                # Push to S3 cache
+dvx push                # Push to R2 cache
 ```
 
 Requires the source Excel files in `data/source/` (see `.dvc` files for provenance).
@@ -78,11 +78,20 @@ pnpm install
 pnpm dev                # Dev server on port 3847
 ```
 
+## New-report watcher
+
+[`check-nymtc-2025.yml`] checks the [NYMTC page][NYMTC HBT] daily for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). It keeps one "Watching NYMTC…" thread, adding a reply per poll, and disables itself once the report appears. Tests: `pytest` (after `uv sync`).
+
+GitHub disables scheduled workflows after 60 days without repo activity; this one sat disabled from Jul to Dec 2026. If its thread goes quiet, check `gh workflow list --all` and run `gh workflow enable check-nymtc-2025.yml`.
+
+[`check-nymtc-2025.yml`]: .github/workflows/check-nymtc-2025.yml
+[`slack-manifest.yml`]: slack-manifest.yml
+
 ## License
 
 Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT].
 
-[NYMTC HBT]: https://www.nymtc.org/Data-and-Modeling/Transportation-Data-and-Statistics/Publications/Hub-Bound-Travel
+[NYMTC HBT]: https://www.nymtc.org/hub-bound-travel
 [Hudson County Complete Streets]: https://hudcostreets.org
 [gdrive]: https://drive.google.com/drive/folders/16YYlcHoCA3scyvCNXfBKEf0P_41IRpJS
 [live]: https://hbt.hccs.dev

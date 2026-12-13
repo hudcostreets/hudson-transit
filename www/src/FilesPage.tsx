@@ -12,7 +12,7 @@ export default function FilesPage() {
       <div className="files-page">
         <p className="files-intro">
           <a href="/">Hub Bound Travel</a>: source reports and extracted data.{' '}
-          <code>raw/</code> mirrors the <a href="https://www.nymtc.org/Data-and-Modeling/Transportation-Data-and-Statistics/Publications/Hub-Bound-Travel">NYMTC Hub Bound Travel</a> PDFs
+          <code>raw/</code> mirrors the <a href="https://www.nymtc.org/hub-bound-travel">NYMTC Hub Bound Travel</a> PDFs
           and Excel appendices (2014&ndash;2024); <code>data/</code> is what this site's charts are built from.
         </p>
         <FileTree store={store} routeBase="/files" title="Files" />

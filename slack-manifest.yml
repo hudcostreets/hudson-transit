@@ -1,0 +1,24 @@
+# Slack app for this project's notifications (#hbt-data-bot in the HCCS
+# workspace): the NYMTC watcher's "still no new report" poll thread, and its
+# "report published" post. Create it via "Create New App" → "From a manifest"
+# at https://api.slack.com/apps, install it, then put its Bot User OAuth Token
+# in `$SLACK_BOT_TOKEN` (`.envrc` + the repo's Actions secret). Manifests can't
+# set the app icon: upload `www/public/slack/icon.png` under "Basic Information"
+# → "Display Information".
+display_information:
+  name: HBT Data
+  description: Hub Bound Travel data updates for hbt.hccs.dev
+  background_color: "#101a2c"
+features:
+  bot_user:
+    display_name: HBT Data
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write  # post / edit / delete own messages
+      - channels:history  # find the latest watch thread, read its replies
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

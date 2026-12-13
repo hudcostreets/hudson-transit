@@ -25,20 +25,28 @@ from zoneinfo import ZoneInfo
 
 from thrds import SlackClient, Thread
 
-NYMTC_URL = 'https://www.nymtc.org/Data-and-Modeling/Transportation-Data-and-Statistics/Publications/Hub-Bound-Travel'
-BOT_NAME = 'HBT Data'
-BOT_EMOJI = ':bullettrain_side:'
+NYMTC_URL = 'https://www.nymtc.org/hub-bound-travel'
 WATCH_MARKER = 'Watching NYMTC for 2025 HBT report'
 
-# Detection regex for the 2025 data report on the NYMTC page. Match either
-# anchor-text ("2025 Hub Bound Travel Report") or filename
-# ("Hub_Bound_Travel_2025") — folder paths like "/2025 Hub Bound/" are NOT
-# enough on their own, since NYMTC's 2025 folder currently houses the 2024
-# *data* report.
+# Separators seen between words in the page's anchor text and file URLs:
+# spaces, `&nbsp;`, URL-encoded spaces, `_`, `-`.
+_SEP = r'(?:\s|&nbsp;|%20|[_-])'
+# The 2025 report, as anchor text ("2025 Hub Bound Travel Report", "2025 Hub
+# Bound Excel Tables") or a file name ("2025 Hub Bound Report.pdf",
+# "DM_TDS_Hub_Bound_Travel_2025.zip", "HUBBOUND2025.zip"). A bare "2025 Hub
+# Bound" folder name doesn't count: the old site's 2025 folder held the 2024
+# report.
 FOUND_RE = re.compile(
-    r'2025[ _-]+Hub[ _-]+Bound[ _-]+Travel[ _-]+Report|Hub_Bound_Travel_2025',
+    rf'2025{_SEP}+Hub{_SEP}*Bound{_SEP}+(?:Travel|Report|Excel|Tables|Data)'
+    rf'|Hub{_SEP}*Bound{_SEP}*(?:Travel{_SEP}*)?2025',
     re.IGNORECASE,
 )
+
+
+def find_report(html: str) -> str | None:
+    """The text that shows a 2025 report on the NYMTC page, if any."""
+    m = FOUND_RE.search(html)
+    return m.group(0) if m else None
 
 
 def fetch_page() -> str:
@@ -69,15 +77,20 @@ def reply_text() -> str:
 
 
 def latest_watch_op(client: SlackClient) -> dict | None:
-    """Most recent top-level message from this bot whose text contains
-    `WATCH_MARKER`. `conversations.history` returns newest first."""
+    """Most recent top-level message from this app's bot whose text contains
+    `WATCH_MARKER`. `conversations.history` returns newest first.
+
+    Matches on `bot_id` (from `auth.test`), not the display name: messages
+    another app posted under the same name can't be edited with this token
+    (`cant_update_message`)."""
+    _, bot_id = client.bot_ids
     resp = client._request(
         'conversations.history',
         {'channel': client.channel, 'limit': 50},
         method='GET',
     )
     for msg in resp.get('messages', []):
-        if msg.get('username') != BOT_NAME:
+        if msg.get('bot_id') != bot_id:
             continue
         if WATCH_MARKER in (msg.get('text') or ''):
             return msg
@@ -97,25 +110,20 @@ def main(argv: list[str]) -> int:
 
     token = os.environ['SLACK_BOT_TOKEN']
     channel = os.environ['SLACK_CHANNEL_ID']
-    client = SlackClient(
-        token=token,
-        channel=channel,
-        username=BOT_NAME,
-        icon_emoji=BOT_EMOJI,
-    )
+    client = SlackClient(token=token, channel=channel)
 
     if test_post:
         msg = f':test_tube: HBT Data Bot smoke test ({now_et_label()} ET) — wiring works.'
         client.sync(Thread(messages=[msg]))
-        print(f'Posted smoke test')
+        print('Posted smoke test')
         gha_output('found', 'false')
         return 0
 
-    html = fetch_page()
-    if FOUND_RE.search(html):
+    found = find_report(fetch_page())
+    if found:
         msg = (
             f':rocket: *NYMTC 2025 Hub Bound Travel report* appears to be '
-            f'published! <{NYMTC_URL}|page>'
+            f'published! <{NYMTC_URL}|page> mentions `{found}`'
         )
         client.sync(Thread(messages=[msg]))
         print('Posted: 2025 report found')

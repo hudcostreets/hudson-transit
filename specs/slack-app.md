@@ -49,3 +49,18 @@ Written by the `path` session on 2026-12-12. Goal: HBT posts to #hbt-data-bot as
 [path-manifest]: https://github.com/hudcostreets/path/blob/main/slack-manifest.yml
 [path-3450a11]: https://github.com/hudcostreets/path/commit/3450a11
 [path-7c237f2]: https://github.com/hudcostreets/path/commit/7c237f2
+
+## Progress (2026-12-13)
+
+Done in the repo (not yet live; the workflow stays disabled until the new token is in):
+
+- `slack-manifest.yml`: "HBT Data", scopes `chat:write` and `channels:history`. No `chat:write.customize`: the script no longer overrides name or icon, so posts use the app's own.
+- Icon: `www/public/slack/icon.{svg,png}` (1024px), the site favicon's mode arrows crossing the Hudson, inset on a navy square. Checked at 36px on dark and light.
+- `latest_watch_op` matches the app's `bot_id`.
+- `NYMTC_URL` is `https://www.nymtc.org/hub-bound-travel` (README and site links too). `FOUND_RE` also matches `&nbsp;`/`%20` separators, "Hub Bound Report|Excel|Tables|Data" names, `HubBound`, and `HUBBOUND2025`; the old regex missed 4 of the 6 shapes in the tests. `find_report` returns the matched text, which the "found" post quotes.
+- Tests: `tests/test_check_nymtc_2025.py` (the saved 2026-12-13 page, synthetic hits and misses, `bot_id` matching), run with `pytest` after `uv sync`. Added a `dev` dependency group (`pytest`, the same `thrds` pin), and fixed the hatch wheel target, without which `uv sync` failed to build the project.
+- Keepalive: not automated. A self-re-enable API call per run is what `gautamkrishnar/keepalive-workflow` did, and GitHub staff have since disabled that repo for a terms-of-service violation. The README says to re-enable after quiet stretches. A Cloudflare cron trigger on `hbt-www` would avoid the 60-day rule entirely; not done.
+
+Also found: NYMTC re-uploaded the 2024 report on 2026-12-09 (`/sites/default/files/2026-12/2024 Hub Bound Report.pdf`, 5,936,923 bytes; ours in `2024/` is 5,786,891) and the tables (`DM_TDS_Hub_Bound_Travel_2024.zip`, 946,100 bytes). The PDF changed; whether the tables did is unchecked.
+
+Remaining: steps 3 (create and install), 4 (token rollout), `gh workflow enable`, and 7 (verify).
