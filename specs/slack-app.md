@@ -1,0 +1,51 @@
+# Dedicated Slack app for HBT, and revive the NYMTC watcher
+
+Written by the `path` session on 2026-12-12. Goal: HBT posts to #hbt-data-bot as its own Slack app instead of borrowing the nj-crashes "Crash Bot" app's token. Along the way, fix the NYMTC 2025-report watcher, which has been silently off since July.
+
+## Why
+
+`scripts/check_nymtc_2025.py` posts with the Crash Bot app's bot token (bot ID `B05HUMG4M35`, the same one #crash-bot posts with) and overrides `username='HBT Data'` / `icon_emoji=':bullettrain_side:'` per message. Slack's mobile Activity feed and push notifications show the *app's* identity, not the override, so HBT posts appear as "NJ Crash Bot" on phones. PATH had the same problem and moved to its own "PATH Data" app (see [PATH's implementation](#reference-paths-implementation)). Ryan's preference: more, more granular bots, one per project.
+
+## Current state (as of `h/main` `f631ad8`)
+
+- `.github/workflows/check-nymtc-2025.yml` runs daily, with secret `SLACK_BOT_TOKEN` and variable `SLACK_CHANNEL_ID` (#hbt-data-bot, `C0B4C1DUJGK`). It self-disables when the report is found.
+- `scripts/check_nymtc_2025.py` (`thrds` pinned at `3cb9a0f`) keeps one "Watching NYMTC for 2025 HBT report" thread. `latest_watch_op` finds that thread by **`username == 'HBT Data'`**, then edits the OP's "Polled Nx" count and appends a reply.
+- **The workflow is off.** `gh workflow list --all` shows it as `disabled_inactivity`, the state GitHub puts scheduled workflows in after 60 days without repo activity. The last run was 2026-07-30; the thread stopped at 77 polls.
+- **NYMTC changed its page.** The watched URL now redirects to `https://www.nymtc.org/hub-bound-travel`. On 2026-12-12 the page had no "2025" anywhere, and `FOUND_RE` matched nothing. But recent report PDFs are named like `2023 Hub Bound Report- 3.18.25.pdf`, with no "Travel", and `FOUND_RE` requires `2025 Hub Bound Travel Report` or `Hub_Bound_Travel_2025`. A "2025 Hub Bound Report…" PDF would be missed.
+- Also on the page now: `/sites/default/files/2026-12/DM_TDS_Hub_Bound_Travel_2024.zip`. It's in a 2026-12 upload folder, so it may be a re-upload from the site reorganization rather than new data; worth a look.
+
+## Plan
+
+1. **Manifest**: add `slack-manifest.yml` at the repo root, modeled on PATH's (below). The name is probably "HBT Data", matching today's override; confirm with Ryan.
+   - Scopes: `chat:write` (post and edit its own messages); `channels:history` (`conversations.history` for the watch OP, and reading thread replies).
+   - Add `chat:write.customize` only if HBT keeps per-message overrides. With no override, posts use the app's own name and icon.
+2. **Icon**: an original design (not NYMTC's logo), distinct from PATH's train-and-chart icon. Commit it as SVG plus a 1024px PNG, and check it at 36px on dark and light. The manifest can't set an icon, so it gets uploaded by hand under Basic Information → Display Information.
+3. **Create and install**: build a one-click create link, `https://api.slack.com/apps?new_app=1&manifest_yaml=<URL-encoded manifest>`, and give it to Ryan (or `/tee` it in the HCCS Chrome profile). Ryan clicks Create, then Install, then invites the bot to #hbt-data-bot. If thrds has `slck app create` by then (`$c/thrds/specs/slack-app-manifests.md`), use that instead of the link, and commit the header line it writes into `slack-manifest.yml`.
+4. **Token rollout**: Ryan puts the new bot token in HBT's `.envrc` (mode 600). Then pipe it, never pass it in argv, into the `hudcostreets/hudson-transit` Actions secret `SLACK_BOT_TOKEN`.
+5. **Match on the app, not the name**: change `latest_watch_op` to match the app's own `bot_id` (from `auth.test`; `thrds` `3cb9a0f` exposes it as `client.bot_ids`), as PATH's `latest_bot_message` does.
+   - Otherwise it finds the old OP that Crash Bot posted under the same username, and `chat.update` on it fails with `cant_update_message`.
+   - With `bot_id` matching, the new app finds no OP of its own and starts a fresh watch thread, which is the right result.
+6. **Fix and revive the watcher**:
+   - Point `NYMTC_URL` at the new page.
+   - Widen `FOUND_RE` so it also matches a `2025 Hub Bound Report` PDF name. Add a test against a saved copy of the current page (no match) and a synthetic hit.
+   - Re-enable the workflow with `gh workflow enable`.
+   - Decide how to stop the 60-day disable from recurring: a periodic keepalive commit or API call, or a note in the README that it needs re-enabling after quiet stretches.
+7. **Verify**: dispatch with `test_post=true`. The post should have the new `bot_id` (`conversations.history`), and the new name and icon on mobile. Then one real scheduled run should start the fresh watch thread.
+
+## Acceptance
+
+- `slack-manifest.yml` is committed and matches the live app.
+- The icon source and PNG are committed, and the icon is uploaded.
+- No HBT post uses `B05HUMG4M35`.
+- The watcher is enabled, points at the current NYMTC URL, and would detect the report under its current naming.
+- Its thread lookup matches on `bot_id`.
+
+## Reference: PATH's implementation
+
+- [`slack-manifest.yml`][path-manifest]: the manifest, with comments on scopes and the hand-uploaded icon
+- [`3450a11`][path-3450a11]: dedicated app, and the `latest_bot_message` switch from name matching to `bot_id` matching
+- [`7c237f2`][path-7c237f2]: icon plus badged per-message `icon_url` variants
+
+[path-manifest]: https://github.com/hudcostreets/path/blob/main/slack-manifest.yml
+[path-3450a11]: https://github.com/hudcostreets/path/commit/3450a11
+[path-7c237f2]: https://github.com/hudcostreets/path/commit/7c237f2
