@@ -1,11 +1,13 @@
-# Slack app for this project's notifications (#hbt-data-bot in the HCCS
-# workspace): the NYMTC watcher's (`www/worker/nymtc.ts`) "still no new report"
-# poll thread, and its "report published" post. Create it via "Create New App"
-# → "From a manifest" at https://api.slack.com/apps, install it, then put its
-# Bot User OAuth Token in `$SLACK_BOT_TOKEN` (`.envrc`, and the `hbt-www`
-# Worker secret via `wrangler secret put`). Manifests can't set the app icon:
-# upload `www/public/slack/icon.png` under "Basic Information" → "Display
-# Information".
+# thrds-slack-app: A0CS559A46N T028KKV6V4N
+# HBT Data, the Slack app for this project's notifications (#hbt-data-bot in the
+# HCCS workspace): the NYMTC watcher's (`www/worker/nymtc.ts`) "still no new
+# report" poll thread, and its "report published" post. This file is the app's
+# config, and the header line above ties it to the live app: edit it, then
+# `slck app diff` / `slck app apply` (thrds). A scope change also needs a
+# reinstall ("Install App" in the app's settings); the bot token stays the same.
+# The token lives in `$SLACK_BOT_TOKEN` (`.envrc`, and the `hbt-www` Worker
+# secret via `wrangler secret put`). Manifests can't set the app icon: upload
+# `www/public/slack/icon.png` under "Basic Information" → "Display Information".
 display_information:
   name: HBT Data
   description: Hub Bound Travel data updates for hbt.hccs.dev
