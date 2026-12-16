@@ -1,11 +1,13 @@
 /** Daily watch for NYMTC's 2025 Hub Bound Travel report (the Worker's cron trigger).
  *
- * Until the report appears, keep one "Watching NYMTC…" thread in #hbt-data-bot:
- * each run adds a reply and bumps the OP's "Polled Nx". When it appears, post a
- * top-level announcement; later runs see that post and do nothing.
+ * Quiet days stay quiet: until the report appears, one "Watching NYMTC…" thread in
+ * #hbt-data-bot holds a running log reply, and each check appends a line to it and
+ * bumps the OP's "Polled Nx, last …". Both are edits, which notify no one. Anything
+ * worth noticing is a new top-level post: the report appearing (🚀; later runs see
+ * that post and do nothing), or a check that failed (⚠️). Posts never unfurl links.
  *
  * A post's status emoji (⏳ watching, 🚀 published, ⚠️ couldn't check) is its sender
- * avatar, rather than leading its text; plain replies keep the app's icon.
+ * avatar, rather than leading its text; log replies keep the app's icon.
  *
  * All state lives in the channel: messages are matched by the app's own `bot_id`
  * (`auth.test`), so threads another app posted (Crash Bot, before HBT had its own
@@ -49,6 +51,7 @@ export interface SlackMessage {
   text?: string
   bot_id?: string
   reply_count?: number
+  latest_reply?: string
 }
 
 /** One Slack Web API call: form-encoded POST (every method accepts it), throwing
@@ -91,27 +94,49 @@ export function postFields({ emoji, text }: Post, canCustomize: boolean): Record
   return canCustomize ? { text, icon_emoji: emoji } : { text: `${emoji} ${text}` }
 }
 
-export const POLLED_RE = /Polled \d+x/
+export const POLLED_RE = /Polled (\d+)x/
 
-export const watchOp = (polls: number): Post => ({
+export const watchOp = (polls: number, now: Date): Post => ({
   emoji: ':hourglass_flowing_sand:',
-  text: `${WATCH_MARKER}. Polled ${polls}x :thread:`,
+  text: `${WATCH_MARKER}. Polled ${polls}x, last ${etLabel(now)} :thread:`,
 })
 
-export function reply(check: PageCheck | { kind: 'error', error: string }, now: Date): Post {
-  const label = `<${NYMTC_URL}|${etLabel(now)}>`
+/** Slack's text escapes, for text that isn't markup (an error message). */
+const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+export type Check = PageCheck | { kind: 'error', error: string }
+
+/** A log line: no links, so an edit can't unfurl anything. */
+export function logLine(check: Check, now: Date): string {
+  const label = etLabel(now)
   switch (check.kind) {
-    case 'absent': return { text: `${label} · Still no 2025 HBT report on NYMTC.` }
-    case 'unrecognized': return { emoji: ':warning:', text: `${label} · The NYMTC page doesn't list the 2024 report anymore, so this check can't tell whether 2025 is out. The page may have moved.` }
-    case 'error': return { emoji: ':warning:', text: `${label} · Couldn't check NYMTC: ${check.error}` }
-    case 'found': throw new Error('a found report gets a top-level post, not a reply')
+    case 'absent': return `${label} · no report`
+    case 'unrecognized': return `${label} · page doesn't list the 2024 report`
+    case 'error': return `${label} · couldn't check: ${esc(check.error)}`
+    case 'found': throw new Error('a found report gets a top-level post, not a log line')
+  }
+}
+
+export const LOG_LINE_RE = /^[A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M · /
+export const isLog = (text: string) => text.split('\n').every(line => LOG_LINE_RE.test(line))
+/** Past this, the next line starts a new log reply (Slack suggests ≤4,000 characters). */
+export const LOG_MAX = 3000
+
+const PAGE_LINK = `<${NYMTC_URL}|NYMTC's Hub Bound Travel page>`
+
+export function alert(check: Check, now: Date): Post | undefined {
+  const when = etLabel(now)
+  switch (check.kind) {
+    case 'error': return { emoji: ':warning:', text: `Couldn't check ${PAGE_LINK} (${when}): ${esc(check.error)}` }
+    case 'unrecognized': return { emoji: ':warning:', text: `${PAGE_LINK} doesn't list the 2024 report anymore (${when}), so the watcher can't tell whether 2025 is out. The page may have moved.` }
+    default: return undefined
   }
 }
 
 export type PollResult =
   | { action: 'already-announced' }
   | { action: 'announced', match: string }
-  | { action: 'replied', threadTs: string, polls: number, check: string }
+  | { action: 'logged', threadTs: string, logTs: string, polls: number, check: string, alertTs?: string }
 
 export async function poll({ slack, channel, fetchPage, now }: {
   slack: SlackCall
@@ -121,16 +146,17 @@ export async function poll({ slack, channel, fetchPage, now }: {
 }): Promise<PollResult> {
   const { bot_id: botId, scopes } = await slack('auth.test') as { bot_id: string, scopes: string[] }
   const canCustomize = scopes.includes('chat:write.customize')
-  const post = (p: Post, threadTs?: string) => slack('chat.postMessage', {
+  const post = async (p: Post, threadTs?: string) => (await slack('chat.postMessage', {
     channel, ...(threadTs ? { thread_ts: threadTs } : {}), ...postFields(p, canCustomize),
-  }) as Promise<{ ts: string }>
+    unfurl_links: 'false', unfurl_media: 'false',
+  }) as { ts: string }).ts
   const { messages } = await slack('conversations.history', { channel, limit: 50 }) as { messages: SlackMessage[] }
   const own = messages.filter(m => m.bot_id === botId)
   if (own.some(m => m.text?.includes(FOUND_MARKER))) {
     return { action: 'already-announced' }
   }
 
-  let check: PageCheck | { kind: 'error', error: string }
+  let check: Check
   try {
     check = checkPage(await fetchPage())
   } catch (e) {
@@ -144,20 +170,45 @@ export async function poll({ slack, channel, fetchPage, now }: {
     return { action: 'announced', match: check.match }
   }
 
+  const alertPost = alert(check, now)
+  const alertTs = alertPost && await post(alertPost)
+
   const op = own.find(m => m.text?.includes(WATCH_MARKER))
-  const polls = (op?.reply_count ?? 0) + 1
-  const threadTs = op ? op.ts : (await post(watchOp(polls))).ts
-  await post(reply(check, now), threadTs)
-  if (op?.text) {
-    // Only the count changes: an edit can't change the avatar, so an OP keeps the
-    // form it was posted in (status emoji as avatar, or leading its text).
-    await slack('chat.update', { channel, ts: threadTs, text: op.text.replace(POLLED_RE, `Polled ${polls}x`) })
+  const prev = op?.text?.match(POLLED_RE)
+  const polls = (prev ? Number(prev[1]) : op?.reply_count ?? 0) + 1
+  const line = logLine(check, now)
+  let threadTs: string
+  let logTs: string
+  if (!op) {
+    threadTs = await post(watchOp(polls, now))
+    logTs = await post({ text: line }, threadTs)
+  } else {
+    threadTs = op.ts
+    // The thread's newest reply, if it's this app's log and has room, gets the line.
+    let last: SlackMessage | undefined
+    if (op.latest_reply) {
+      const { messages: replies } = await slack('conversations.replies', {
+        channel, ts: op.ts, oldest: op.latest_reply, inclusive: 'true', limit: 1,
+      }) as { messages: SlackMessage[] }
+      last = replies.find(m => m.ts === op.latest_reply)
+    }
+    if (last?.bot_id === botId && last.text && isLog(last.text) && last.text.length + 1 + line.length <= LOG_MAX) {
+      logTs = last.ts
+      await slack('chat.update', { channel, ts: logTs, text: `${last.text}\n${line}` })
+    } else {
+      logTs = await post({ text: line }, threadTs)
+    }
+    // An edit can't change the avatar, so an OP keeps the form it was posted in
+    // (status emoji as avatar, or leading its text).
+    const { emoji, text } = watchOp(polls, now)
+    const lead = op.text?.startsWith(`${emoji} `) ? `${emoji} ` : ''
+    await slack('chat.update', { channel, ts: threadTs, text: lead + text })
   }
-  return { action: 'replied', threadTs, polls, check: check.kind }
+  return { action: 'logged', threadTs, logTs, polls, check: check.kind, ...(alertTs ? { alertTs } : {}) }
 }
 
 export async function fetchNymtcPage(fetcher: typeof fetch = fetch): Promise<string> {
   const res = await fetcher(NYMTC_URL, { headers: { 'User-Agent': 'hbt.hccs.dev NYMTC report watcher' } })
-  if (!res.ok) throw new Error(`GET ${NYMTC_URL}: HTTP ${res.status}`)
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
   return res.text()
 }

@@ -80,13 +80,13 @@ pnpm dev                # Dev server on port 3847
 
 ## New-report watcher
 
-A daily [cron trigger] on the `hbt-www` Worker ([`worker/nymtc.ts`], 12:00 UTC) checks the [NYMTC page][NYMTC HBT] for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). It keeps one "Watching NYMTC…" thread, adding a reply per check; once the report appears, it posts a top-level announcement and goes quiet. A reply flags it when the page can't be fetched or no longer lists the 2024 report. It used to be a GitHub Actions workflow, which GitHub disabled after 60 quiet days (Jul–Dec 2026).
+A daily [cron trigger] on the `hbt-www` Worker ([`worker/nymtc.ts`], 12:00 UTC) checks the [NYMTC page][NYMTC HBT] for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). Quiet days stay quiet: one "Watching NYMTC…" thread holds a running log reply, and each check appends a line to it and bumps the thread's "Polled Nx, last …" (edits, which notify no one). Anything worth noticing is a new top-level post: ⚠️ when the page can't be fetched or no longer lists the 2024 report, and 🚀 when the 2025 report appears, after which the watcher goes quiet. Posts don't unfurl links. It used to be a GitHub Actions workflow, which GitHub disabled after 60 quiet days (Jul–Dec 2026).
 
 ```bash
 cd www
 pnpm test                                     # vitest, incl. `worker/nymtc.test.ts`
 pnpm exec wrangler dev --test-scheduled       # port 3848; then:
-curl 'localhost:3848/cdn-cgi/handler/scheduled?cron=0+12+*+*+*'  # one real check + Slack post
+curl 'localhost:3848/cdn-cgi/handler/scheduled?cron=0+12+*+*+*'  # one real check, logged in Slack
 ```
 
 The bot token is the Worker secret `SLACK_BOT_TOKEN`; `wrangler dev` reads it from `www/.dev.vars`.

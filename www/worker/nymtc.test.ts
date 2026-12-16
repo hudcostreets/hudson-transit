@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { checkPage, etLabel, FOUND_MARKER, FOUND_RE, poll, slackCall, type SlackCall, type SlackMessage, WATCH_MARKER } from './nymtc'
+import { checkPage, etLabel, FOUND_MARKER, FOUND_RE, LOG_MAX, poll, slackCall, type SlackCall, type SlackMessage, WATCH_MARKER } from './nymtc'
 
 // https://www.nymtc.org/hub-bound-travel, saved 2026-12-13: reports through 2024.
 const PAGE = readFileSync(new URL('./fixtures/nymtc-hub-bound-travel-2026-12-13.html', import.meta.url), 'utf8')
@@ -46,15 +46,16 @@ it('etLabel', () => {
 const CHANNEL = 'C0B4C1DUJGK'
 const OLD_BOT = 'B05HUMG4M35' // nj-crashes "Crash Bot", which HBT used to post as
 const BOT = 'B0CRZ42DFFV'
-const NOW = new Date('2026-12-14T12:00:00Z')
-const LABEL = '<https://www.nymtc.org/hub-bound-travel|Dec 14, 7:00 AM>'
+const NOW = new Date('2026-12-17T12:00:00Z')
+const URL_ = 'https://www.nymtc.org/hub-bound-travel'
 
 type Call = [string, Record<string, string | number>]
 
 const SCOPES = ['chat:write', 'channels:history', 'chat:write.customize']
 
-/** Records calls; answers `conversations.history` with `history`, and each `chat.postMessage` with a fresh ts. */
-function fakeSlack(history: SlackMessage[], scopes = SCOPES): { slack: SlackCall, calls: Call[] } {
+/** Records calls; answers `conversations.history` with `history`, `conversations.replies`
+ * with `replies`, and each `chat.postMessage` with a fresh ts. */
+function fakeSlack(history: SlackMessage[], { replies = [], scopes = SCOPES }: { replies?: SlackMessage[], scopes?: string[] } = {}): { slack: SlackCall, calls: Call[] } {
   const calls: Call[] = []
   let posted = 0
   const slack: SlackCall = async (method, args = {}) => {
@@ -62,111 +63,147 @@ function fakeSlack(history: SlackMessage[], scopes = SCOPES): { slack: SlackCall
     switch (method) {
       case 'auth.test': return { ok: true, bot_id: BOT, scopes }
       case 'conversations.history': return { ok: true, messages: history }
-      case 'chat.postMessage': return { ok: true, ts: `1797300000.00000${++posted}` }
+      case 'conversations.replies': return { ok: true, messages: replies }
+      case 'chat.postMessage': return { ok: true, ts: `1797500000.00000${++posted}` }
       default: return { ok: true }
     }
   }
   return { slack, calls }
 }
 
-const op = (ts: string, bot_id: string, reply_count: number): SlackMessage => ({
-  ts, bot_id, reply_count, text: `:hourglass_flowing_sand: ${WATCH_MARKER}. Polled ${reply_count}x :thread:`,
+const OP_TS = '1797183781.603139'
+const LOG_TS = '1797336053.917469'
+const op = (polls: number, { bot_id = BOT, latest_reply = LOG_TS, text = `${WATCH_MARKER}. Polled ${polls}x, last Dec 16, 7:00 AM :thread:` }: Partial<SlackMessage> = {}): SlackMessage => ({
+  ts: OP_TS, bot_id, reply_count: 2, latest_reply, text,
 })
 const READS: Call[] = [['auth.test', {}], ['conversations.history', { channel: CHANNEL, limit: 50 }]]
-
-const WATCHING = `${WATCH_MARKER}. Polled 1x :thread:`
-const STILL_NONE = `${LABEL} · Still no 2025 HBT report on NYMTC.`
+const REPLIES: Call = ['conversations.replies', { channel: CHANNEL, ts: OP_TS, oldest: LOG_TS, inclusive: 'true', limit: 1 }]
+const NO_UNFURL = { unfurl_links: 'false', unfurl_media: 'false' }
+const LOG = 'Dec 15, 7:00 AM · no report\nDec 16, 7:00 AM · no report'
+const LINE = 'Dec 17, 7:00 AM · no report'
+const opUpdate = (polls: number, lead = ''): Call =>
+  ['chat.update', { channel: CHANNEL, ts: OP_TS, text: `${lead}${WATCH_MARKER}. Polled ${polls}x, last Dec 17, 7:00 AM :thread:` }]
+const run = (slack: SlackCall, page = PAGE) => poll({ slack, channel: CHANNEL, fetchPage: async () => page, now: NOW })
 
 describe('poll', () => {
-  it("extends its own thread, skipping the old app's newer one", async () => {
+  it('appends a line to its log reply, and bumps the OP', async () => {
+    const { slack, calls } = fakeSlack([op(6)], { replies: [op(6), { ts: LOG_TS, bot_id: BOT, text: LOG }] })
+    expect(await run(slack)).toEqual({ action: 'logged', threadTs: OP_TS, logTs: LOG_TS, polls: 7, check: 'absent' })
+    expect(calls).toEqual([
+      ...READS,
+      REPLIES,
+      ['chat.update', { channel: CHANNEL, ts: LOG_TS, text: `${LOG}\n${LINE}` }],
+      opUpdate(7),
+    ])
+  })
+
+  it('starts a log reply when the newest reply is an old one-per-day post', async () => {
+    const old = { ts: LOG_TS, bot_id: BOT, text: `<${URL_}|Dec 16, 7:00 AM> · Still no 2025 HBT report on NYMTC.` }
+    const { slack, calls } = fakeSlack([op(4, { text: `${WATCH_MARKER}. Polled 4x :thread:` })], { replies: [old] })
+    expect(await run(slack)).toEqual({ action: 'logged', threadTs: OP_TS, logTs: '1797500000.000001', polls: 5, check: 'absent' })
+    expect(calls).toEqual([
+      ...READS,
+      REPLIES,
+      ['chat.postMessage', { channel: CHANNEL, thread_ts: OP_TS, text: LINE, ...NO_UNFURL }],
+      opUpdate(5),
+    ])
+  })
+
+  it("starts a log reply after someone else's reply", async () => {
+    const { slack, calls } = fakeSlack([op(6)], { replies: [{ ts: LOG_TS, text: 'any news?' }] })
+    await run(slack)
+    expect(calls.slice(3)).toEqual([
+      ['chat.postMessage', { channel: CHANNEL, thread_ts: OP_TS, text: LINE, ...NO_UNFURL }],
+      opUpdate(7),
+    ])
+  })
+
+  it('starts a log reply when the current one is full', async () => {
+    const full = Array(Math.ceil(LOG_MAX / LINE.length)).fill(LINE).join('\n')
+    const { slack, calls } = fakeSlack([op(6)], { replies: [{ ts: LOG_TS, bot_id: BOT, text: full }] })
+    await run(slack)
+    expect(calls[3]).toEqual(['chat.postMessage', { channel: CHANNEL, thread_ts: OP_TS, text: LINE, ...NO_UNFURL }])
+  })
+
+  it("keeps a leading ⏳ on an OP posted before the app could set avatars", async () => {
+    const { slack, calls } = fakeSlack([op(6, { text: `:hourglass_flowing_sand: ${WATCH_MARKER}. Polled 6x :thread:` })], { replies: [{ ts: LOG_TS, bot_id: BOT, text: LOG }] })
+    await run(slack)
+    expect(calls.at(-1)).toEqual(opUpdate(7, ':hourglass_flowing_sand: '))
+  })
+
+  it("starts a thread, with a ⏳ avatar, skipping another app's", async () => {
     const { slack, calls } = fakeSlack([
-      { ts: '1797178994.966889', bot_id: BOT, text: ':test_tube: HBT Data Bot smoke test (Dec 13, 11:23 AM ET) — wiring works.' },
-      op('1797100000.000100', OLD_BOT, 77),
-      op('1797000000.000100', BOT, 3),
+      { ts: '1797178994.966889', bot_id: BOT, text: ':test_tube: HBT Data Bot smoke test — wiring works.' },
+      op(77, { bot_id: OLD_BOT }),
     ])
-    const result = await poll({ slack, channel: CHANNEL, fetchPage: async () => PAGE, now: NOW })
-    expect(result).toEqual({ action: 'replied', threadTs: '1797000000.000100', polls: 4, check: 'absent' })
+    expect(await run(slack)).toEqual({ action: 'logged', threadTs: '1797500000.000001', logTs: '1797500000.000002', polls: 1, check: 'absent' })
     expect(calls).toEqual([
       ...READS,
-      ['chat.postMessage', { channel: CHANNEL, thread_ts: '1797000000.000100', text: STILL_NONE }],
-      // Posted before the app could set avatars, so its ⏳ leads the text; the edit keeps that.
-      ['chat.update', { channel: CHANNEL, ts: '1797000000.000100', text: `:hourglass_flowing_sand: ${WATCH_MARKER}. Polled 4x :thread:` }],
+      ['chat.postMessage', { channel: CHANNEL, text: `${WATCH_MARKER}. Polled 1x, last Dec 17, 7:00 AM :thread:`, icon_emoji: ':hourglass_flowing_sand:', ...NO_UNFURL }],
+      ['chat.postMessage', { channel: CHANNEL, thread_ts: '1797500000.000001', text: LINE, ...NO_UNFURL }],
     ])
   })
 
-  it("bumps the count of an OP whose ⏳ is its avatar", async () => {
-    const { slack, calls } = fakeSlack([{ ts: '1797000000.000100', bot_id: BOT, reply_count: 1, text: WATCHING }])
-    await poll({ slack, channel: CHANNEL, fetchPage: async () => PAGE, now: NOW })
-    expect(calls.slice(2)).toEqual([
-      ['chat.postMessage', { channel: CHANNEL, thread_ts: '1797000000.000100', text: STILL_NONE }],
-      ['chat.update', { channel: CHANNEL, ts: '1797000000.000100', text: `${WATCH_MARKER}. Polled 2x :thread:` }],
-    ])
+  it("leads the text with the status emoji when the token can't set avatars", async () => {
+    const { slack, calls } = fakeSlack([], { scopes: ['chat:write', 'channels:history'] })
+    await run(slack)
+    expect(calls[2]).toEqual(['chat.postMessage', { channel: CHANNEL, text: `:hourglass_flowing_sand: ${WATCH_MARKER}. Polled 1x, last Dec 17, 7:00 AM :thread:`, ...NO_UNFURL }])
   })
 
-  it("starts a thread, with a ⏳ avatar, when only another app's exists", async () => {
-    const { slack, calls } = fakeSlack([op('1785400000.000100', OLD_BOT, 77)])
-    const result = await poll({ slack, channel: CHANNEL, fetchPage: async () => PAGE, now: NOW })
-    expect(result).toEqual({ action: 'replied', threadTs: '1797300000.000001', polls: 1, check: 'absent' })
-    expect(calls).toEqual([
-      ...READS,
-      ['chat.postMessage', { channel: CHANNEL, text: WATCHING, icon_emoji: ':hourglass_flowing_sand:' }],
-      ['chat.postMessage', { channel: CHANNEL, thread_ts: '1797300000.000001', text: STILL_NONE }],
-    ])
-  })
-
-  it('leads the text with the status emoji when the token can\'t set avatars', async () => {
-    const { slack, calls } = fakeSlack([], ['chat:write', 'channels:history'])
-    await poll({ slack, channel: CHANNEL, fetchPage: async () => PAGE, now: NOW })
-    expect(calls.slice(2)).toEqual([
-      ['chat.postMessage', { channel: CHANNEL, text: `:hourglass_flowing_sand: ${WATCHING}` }],
-      ['chat.postMessage', { channel: CHANNEL, thread_ts: '1797300000.000001', text: STILL_NONE }],
-    ])
-  })
-
-  it('announces the report, with a 🚀 avatar', async () => {
-    const { slack, calls } = fakeSlack([op('1797000000.000100', BOT, 3)])
+  it('announces the report in a new post, with a 🚀 avatar', async () => {
+    const { slack, calls } = fakeSlack([op(6)])
     const page = PAGE.replace('2024 Hub Bound Travel Report', '2025 Hub Bound Travel Report')
-    const result = await poll({ slack, channel: CHANNEL, fetchPage: async () => page, now: NOW })
-    expect(result).toEqual({ action: 'announced', match: '2025 Hub Bound Travel' })
+    expect(await run(slack, page)).toEqual({ action: 'announced', match: '2025 Hub Bound Travel' })
     expect(calls).toEqual([
       ...READS,
       ['chat.postMessage', {
         channel: CHANNEL,
-        text: `*${FOUND_MARKER}* appears to be published! <https://www.nymtc.org/hub-bound-travel|The page> mentions \`2025 Hub Bound Travel\`.`,
+        text: `*${FOUND_MARKER}* appears to be published! <${URL_}|The page> mentions \`2025 Hub Bound Travel\`.`,
         icon_emoji: ':rocket:',
+        ...NO_UNFURL,
       }],
     ])
   })
 
   it('does nothing once announced, without fetching the page', async () => {
     const { slack, calls } = fakeSlack([
-      { ts: '1797200000.000100', bot_id: BOT, text: `*${FOUND_MARKER}* appears to be published!` },
-      op('1797000000.000100', BOT, 3),
+      { ts: '1797600000.000100', bot_id: BOT, text: `*${FOUND_MARKER}* appears to be published!` },
+      op(6),
     ])
     const fetchPage = async (): Promise<string> => { throw new Error('should not fetch') }
     expect(await poll({ slack, channel: CHANNEL, fetchPage, now: NOW })).toEqual({ action: 'already-announced' })
     expect(calls).toEqual(READS)
   })
 
-  it('reports a failed fetch in the thread, with a ⚠️ avatar', async () => {
-    const { slack, calls } = fakeSlack([op('1797000000.000100', BOT, 3)])
-    const fetchPage = async (): Promise<string> => { throw new Error('GET https://www.nymtc.org/hub-bound-travel: HTTP 503') }
-    const result = await poll({ slack, channel: CHANNEL, fetchPage, now: NOW })
-    expect(result).toEqual({ action: 'replied', threadTs: '1797000000.000100', polls: 4, check: 'error' })
-    expect(calls[2]).toEqual(['chat.postMessage', {
-      channel: CHANNEL, thread_ts: '1797000000.000100', icon_emoji: ':warning:',
-      text: `${LABEL} · Couldn't check NYMTC: GET https://www.nymtc.org/hub-bound-travel: HTTP 503`,
-    }])
+  it('reports a failed fetch in a new ⚠️ post, and logs it', async () => {
+    const { slack, calls } = fakeSlack([op(6)], { replies: [{ ts: LOG_TS, bot_id: BOT, text: LOG }] })
+    const fetchPage = async (): Promise<string> => { throw new Error('HTTP 503 <Service Unavailable> & more') }
+    expect(await poll({ slack, channel: CHANNEL, fetchPage, now: NOW })).toEqual({
+      action: 'logged', threadTs: OP_TS, logTs: LOG_TS, polls: 7, check: 'error', alertTs: '1797500000.000001',
+    })
+    const error = 'HTTP 503 &lt;Service Unavailable&gt; &amp; more'
+    expect(calls).toEqual([
+      ...READS,
+      ['chat.postMessage', {
+        channel: CHANNEL, icon_emoji: ':warning:', ...NO_UNFURL,
+        text: `Couldn't check <${URL_}|NYMTC's Hub Bound Travel page> (Dec 17, 7:00 AM): ${error}`,
+      }],
+      REPLIES,
+      ['chat.update', { channel: CHANNEL, ts: LOG_TS, text: `${LOG}\nDec 17, 7:00 AM · couldn't check: ${error}` }],
+      opUpdate(7),
+    ])
   })
 
-  it("warns when the page doesn't list the 2024 report", async () => {
-    const { slack, calls } = fakeSlack([op('1797000000.000100', BOT, 3)])
-    const result = await poll({ slack, channel: CHANNEL, fetchPage: async () => '<html>Page not found</html>', now: NOW })
-    expect(result).toEqual({ action: 'replied', threadTs: '1797000000.000100', polls: 4, check: 'unrecognized' })
+  it("warns in a new ⚠️ post when the page doesn't list the 2024 report, and logs it", async () => {
+    const { slack, calls } = fakeSlack([op(6)], { replies: [{ ts: LOG_TS, bot_id: BOT, text: LOG }] })
+    expect(await run(slack, '<html>Page not found</html>')).toEqual({
+      action: 'logged', threadTs: OP_TS, logTs: LOG_TS, polls: 7, check: 'unrecognized', alertTs: '1797500000.000001',
+    })
     expect(calls[2]).toEqual(['chat.postMessage', {
-      channel: CHANNEL, thread_ts: '1797000000.000100', icon_emoji: ':warning:',
-      text: `${LABEL} · The NYMTC page doesn't list the 2024 report anymore, so this check can't tell whether 2025 is out. The page may have moved.`,
+      channel: CHANNEL, icon_emoji: ':warning:', ...NO_UNFURL,
+      text: `<${URL_}|NYMTC's Hub Bound Travel page> doesn't list the 2024 report anymore (Dec 17, 7:00 AM), so the watcher can't tell whether 2025 is out. The page may have moved.`,
     }])
+    expect(calls[4]).toEqual(['chat.update', { channel: CHANNEL, ts: LOG_TS, text: `${LOG}\nDec 17, 7:00 AM · page doesn't list the 2024 report` }])
   })
 })
 
