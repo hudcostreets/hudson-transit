@@ -90,8 +90,8 @@ importers:
         specifier: ^16.5.0
         version: 16.5.0
       pnpm-dep-source:
-        specifier: https://github.com/runsascoded/pnpm-dep-source#157b214d36963173721769447daefc65f7948ed1
-        version: https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/157b214d36963173721769447daefc65f7948ed1
+        specifier: https://github.com/runsascoded/pnpm-dep-source#e73beb3b5b5d29b22bf001b674bc22e266a49c96
+        version: https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/e73beb3b5b5d29b22bf001b674bc22e266a49c96
       sass:
         specifier: ^1.97.3
         version: 1.97.3
@@ -195,8 +195,16 @@ packages:
     resolution: {integrity: sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/helper-string-parser@7.29.20':
+    resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
+    engines: {node: '>=6.9.0'}
+
   '@babel/helper-validator-identifier@7.28.5':
     resolution: {integrity: sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/helper-validator-option@7.27.1':
@@ -209,6 +217,11 @@ packages:
 
   '@babel/parser@7.29.0':
     resolution: {integrity: sha512-IyDgFV5GeDUVX4YdF/3CPULtVGSXXMLh1xVIgdCgxApktqnQV0r7/8Nqthg+8YLGaAtdyIlo2qIdZrbCv4+7ww==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
+  '@babel/parser@7.29.20':
+    resolution: {integrity: sha512-hp/uLQa2Si2A8J2gOh0q6rWHuJq3krhqPS9NiTUKj4VNZrnvNd+Dicy+Ot0uJTVKc63XLZnny0Rg9KdUZLvHKQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -234,6 +247,10 @@ packages:
 
   '@babel/types@7.29.0':
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/types@7.29.20':
+    resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
   '@choojs/findup@0.2.1':
@@ -2901,9 +2918,6 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magicast@0.5.2:
-    resolution: {integrity: sha512-E3ZJh4J3S9KfwdjZhe2afj6R9lGIN5Pher1pF39UGrXRqq/VDaGVIGN13BjHd2u8B61hArAGOnso7nBOouW3TQ==}
-
   map-limit@0.0.1:
     resolution: {integrity: sha512-pJpcfLPnIF/Sk3taPW21G/RQsEEirGaFpCW3oXRwH9dnFHPHNGjNyvh++rdmC2fNqEaTw2MhYJraoJWAHx8kEg==}
 
@@ -3146,9 +3160,9 @@ packages:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
 
-  pnpm-dep-source@https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/157b214d36963173721769447daefc65f7948ed1:
-    resolution: {tarball: https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/157b214d36963173721769447daefc65f7948ed1}
-    version: 0.4.0-dist.d39d532
+  pnpm-dep-source@https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/e73beb3b5b5d29b22bf001b674bc22e266a49c96:
+    resolution: {tarball: https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/e73beb3b5b5d29b22bf001b674bc22e266a49c96}
+    version: 0.6.2-dist.ffa834d
     hasBin: true
 
   point-in-polygon@1.1.0:
@@ -4081,7 +4095,11 @@ snapshots:
 
   '@babel/helper-string-parser@7.27.1': {}
 
+  '@babel/helper-string-parser@7.29.20': {}
+
   '@babel/helper-validator-identifier@7.28.5': {}
+
+  '@babel/helper-validator-identifier@7.29.20': {}
 
   '@babel/helper-validator-option@7.27.1': {}
 
@@ -4093,6 +4111,10 @@ snapshots:
   '@babel/parser@7.29.0':
     dependencies:
       '@babel/types': 7.29.0
+
+  '@babel/parser@7.29.20':
+    dependencies:
+      '@babel/types': 7.29.20
 
   '@babel/plugin-transform-react-jsx-self@7.27.1(@babel/core@7.29.0)':
     dependencies:
@@ -4126,6 +4148,11 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
+
+  '@babel/types@7.29.20':
+    dependencies:
+      '@babel/helper-string-parser': 7.29.20
+      '@babel/helper-validator-identifier': 7.29.20
 
   '@choojs/findup@0.2.1':
     dependencies:
@@ -6621,12 +6648,6 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  magicast@0.5.2:
-    dependencies:
-      '@babel/parser': 7.29.0
-      '@babel/types': 7.29.0
-      source-map-js: 1.2.1
-
   map-limit@0.0.1:
     dependencies:
       once: 1.3.3
@@ -6980,10 +7001,10 @@ snapshots:
 
   pngjs@7.0.0: {}
 
-  pnpm-dep-source@https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/157b214d36963173721769447daefc65f7948ed1:
+  pnpm-dep-source@https://codeload.github.com/runsascoded/pnpm-dep-source/tar.gz/e73beb3b5b5d29b22bf001b674bc22e266a49c96:
     dependencies:
+      '@babel/parser': 7.29.20
       commander: 13.1.0
-      magicast: 0.5.2
 
   point-in-polygon@1.1.0: {}
 
