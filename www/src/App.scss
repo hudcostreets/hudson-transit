@@ -342,6 +342,18 @@ footer {
   color: var(--text-muted);
   font-size: 0.85rem;
   a { color: var(--link); }
+
+  nav.pages {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    font-size: 0.95rem;
+
+    [aria-current] {
+      color: var(--text);
+      font-weight: 600;
+    }
+  }
 }
 
 .hover-tooltip {

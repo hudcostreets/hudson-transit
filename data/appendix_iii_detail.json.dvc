@@ -3,3 +3,8 @@ outs:
   size: 20316990
   hash: md5
   path: appendix_iii_detail.json
+meta:
+  computation:
+    cmd: ./extract.py extract
+    git_deps:
+      ../extract.py: 3798b39a63c109ce01fbb91f90179df9d55a973b

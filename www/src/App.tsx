@@ -8,10 +8,14 @@ import hourlyData from './data/hourly.json'
 import peakData from './data/peak_accumulation.json'
 import appendixIiiData from './data/appendix_iii.json'
 import appendixIiiDetailData from './data/appendix_iii_detail.json'
+import historyData from './data/history.json'
+import employmentData from './data/employment.json'
+import crowdingData from './data/crowding.json'
 import type { CrossingRecord } from './lib/types'
 import type { HourlyRecord, PeakRecord } from './lib/hourly-types'
 import type { AppendixIIIRecord } from './lib/nyc-types'
 import type { AppendixIIIDetailRecord } from './lib/nyc-data'
+import type { CrowdingRecord, EmploymentRecord, HistoryRecord } from './lib/history-types'
 import UnifiedChart from './components/UnifiedChart'
 import SectorChart from './components/SectorChart'
 import HourlyChart from './components/HourlyChart'
@@ -20,6 +24,9 @@ import ModeShareChart from './components/ModeShareChart'
 import GeoSankey from './components/GeoSankey'
 import NycBubbleChart from './components/NycBubbleChart'
 import NycFlowMap from './components/NycFlowMap'
+import HistoryChart from './components/HistoryChart'
+import JobsChart from './components/JobsChart'
+import CrowdingChart from './components/CrowdingChart'
 import { SDTooltipRenderer } from './components/Tooltip'
 import './App.scss'
 
@@ -30,6 +37,9 @@ const hourly = hourlyData as HourlyRecord[]
 const peak = peakData as PeakRecord[]
 const appendixIii = appendixIiiData as AppendixIIIRecord[]
 const appendixIiiDetail = appendixIiiDetailData as AppendixIIIDetailRecord[]
+const history = historyData as HistoryRecord[]
+const employment = employmentData as EmploymentRecord[]
+const crowding = crowdingData as CrowdingRecord[]
 
 function GitHubIcon() {
   return (
@@ -65,7 +75,16 @@ const sdActions: SpeedDialAction[] = [
   },
 ]
 
-const showNyc = location.pathname.startsWith('/nyc')
+type Page = 'index' | 'nyc' | 'history'
+const page: Page = /^\/nyc\/?$/.test(location.pathname) ? 'nyc'
+  : /^\/history\/?$/.test(location.pathname) ? 'history'
+  : 'index'
+
+const PAGES: { page: Page, href: string, label: string }[] = [
+  { page: 'index', href: '/', label: 'NJ crossings' },
+  { page: 'nyc', href: '/nyc', label: 'All sectors' },
+  { page: 'history', href: '/history', label: 'History' },
+]
 const clean = new URLSearchParams(location.search).has('clean')
 
 function App() {
@@ -75,10 +94,11 @@ function App() {
       <div className="app">
         <main>
           {/* `/` shows the NJ-only headline charts; `/nyc` shows the
-              all-sector views. The bubble + flow map are NJ-only by data
-              construction (`crossings.json` is NJ sector); the NYC views
-              draw from `hourly`/`vehicles`/`peak` which span all sectors. */}
-          {!showNyc && <>
+              all-sector views; `/history` the long-run series (Appendix I).
+              The bubble + flow map are NJ-only by data construction
+              (`crossings.json` is NJ sector); the NYC views draw from
+              `hourly`/`vehicles`/`peak` which span all sectors. */}
+          {page === 'index' && <>
             <section id="map">
               <GeoSankey data={crossings} clean={clean} />
             </section>
@@ -86,7 +106,7 @@ function App() {
               <UnifiedChart data={crossings} clean={clean} />
             </section>
           </>}
-          {showNyc && <>
+          {page === 'nyc' && <>
             <section id="nyc-bubble">
               <NycBubbleChart appendixIii={appendixIii} vehicles={vehicles} />
             </section>
@@ -111,10 +131,26 @@ function App() {
               <PeakChart data={peak} />
             </section>
           </>}
+          {page === 'history' && <>
+            <section id="history">
+              <HistoryChart data={history} />
+            </section>
+            <section id="jobs">
+              <JobsChart data={employment} />
+            </section>
+            <section id="crowding">
+              <CrowdingChart data={crowding} />
+            </section>
+          </>}
         </main>
         <footer>
+          <nav className="pages">
+            {PAGES.map(p => p.page === page
+              ? <span key={p.page} aria-current="page">{p.label}</span>
+              : <a key={p.page} href={p.href}>{p.label}</a>)}
+          </nav>
           <p className="subtitle">
-            Travel into Manhattan&rsquo;s Central Business District (below 60th St), 2014&ndash;2024.
+            Travel into Manhattan&rsquo;s Central Business District (below 60th St), {page === 'history' ? '1932' : '2014'}&ndash;2024.
             From <a href="https://www.nymtc.org/hub-bound-travel">NYMTC Hub Bound Travel</a> reports
             (browse the source reports and extracted data under <a href="/files">/files</a>).
           </p>

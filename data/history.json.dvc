@@ -1,0 +1,10 @@
+outs:
+- md5: b06c0975601f55fbe721f3a86a556a6f
+  size: 77004
+  hash: md5
+  path: history.json
+meta:
+  computation:
+    cmd: ./extract.py extract
+    git_deps:
+      ../extract.py: 3798b39a63c109ce01fbb91f90179df9d55a973b

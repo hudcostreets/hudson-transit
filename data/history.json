@@ -1,0 +1,4860 @@
+[
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 516.0
+  },
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 40.0
+  },
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 85.0
+  },
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 216.0
+  },
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1752.0
+  },
+  {
+    "year": 1932,
+    "group": "mode",
+    "key": "Trolley",
+    "thousands": 88.0
+  },
+  {
+    "year": 1932,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1046.0
+  },
+  {
+    "year": 1932,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 946.0
+  },
+  {
+    "year": 1932,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 309.0
+  },
+  {
+    "year": 1932,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 355.0
+  },
+  {
+    "year": 1932,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 41.0
+  },
+  {
+    "year": 1932,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 150.0
+  },
+  {
+    "year": 1932,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 69.0
+  },
+  {
+    "year": 1932,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 26.0
+  },
+  {
+    "year": 1932,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 46.0
+  },
+  {
+    "year": 1932,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 619.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 150.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 68.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 206.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2169.0
+  },
+  {
+    "year": 1940,
+    "group": "mode",
+    "key": "Trolley",
+    "thousands": 59.0
+  },
+  {
+    "year": 1940,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1320.0
+  },
+  {
+    "year": 1940,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1074.0
+  },
+  {
+    "year": 1940,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 302.0
+  },
+  {
+    "year": 1940,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 538.0
+  },
+  {
+    "year": 1940,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 37.0
+  },
+  {
+    "year": 1940,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 191.0
+  },
+  {
+    "year": 1940,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 84.0
+  },
+  {
+    "year": 1940,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 35.0
+  },
+  {
+    "year": 1940,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 40.0
+  },
+  {
+    "year": 1940,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 657.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 290.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 48.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 283.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2389.0
+  },
+  {
+    "year": 1948,
+    "group": "mode",
+    "key": "Trolley",
+    "thousands": 24.0
+  },
+  {
+    "year": 1948,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1599.0
+  },
+  {
+    "year": 1948,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1124.0
+  },
+  {
+    "year": 1948,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 326.0
+  },
+  {
+    "year": 1948,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 602.0
+  },
+  {
+    "year": 1948,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 40.0
+  },
+  {
+    "year": 1948,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 209.0
+  },
+  {
+    "year": 1948,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 79.0
+  },
+  {
+    "year": 1948,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 43.0
+  },
+  {
+    "year": 1948,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 56.0
+  },
+  {
+    "year": 1948,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 828.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 243.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 36.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 233.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1970.0
+  },
+  {
+    "year": 1956,
+    "group": "mode",
+    "key": "Trolley",
+    "thousands": 3.0
+  },
+  {
+    "year": 1956,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1422.0
+  },
+  {
+    "year": 1956,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 950.0
+  },
+  {
+    "year": 1956,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 292.0
+  },
+  {
+    "year": 1956,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 613.0
+  },
+  {
+    "year": 1956,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 36.0
+  },
+  {
+    "year": 1956,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 259.0
+  },
+  {
+    "year": 1956,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 126.0
+  },
+  {
+    "year": 1956,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 61.0
+  },
+  {
+    "year": 1956,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 71.0
+  },
+  {
+    "year": 1956,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1960,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 954.0
+  },
+  {
+    "year": 1960,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 243.0
+  },
+  {
+    "year": 1960,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 36.0
+  },
+  {
+    "year": 1960,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 203.0
+  },
+  {
+    "year": 1960,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1913.0
+  },
+  {
+    "year": 1960,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1441.0
+  },
+  {
+    "year": 1960,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 922.0
+  },
+  {
+    "year": 1960,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 306.0
+  },
+  {
+    "year": 1960,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 641.0
+  },
+  {
+    "year": 1960,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 39.0
+  },
+  {
+    "year": 1960,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 293.0
+  },
+  {
+    "year": 1960,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 139.0
+  },
+  {
+    "year": 1960,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 69.0
+  },
+  {
+    "year": 1960,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 87.0
+  },
+  {
+    "year": 1960,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1963,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 846.0
+  },
+  {
+    "year": 1963,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 252.0
+  },
+  {
+    "year": 1963,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 38.0
+  },
+  {
+    "year": 1963,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 177.0
+  },
+  {
+    "year": 1963,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1977.0
+  },
+  {
+    "year": 1963,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1388.0
+  },
+  {
+    "year": 1963,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 919.0
+  },
+  {
+    "year": 1963,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 328.0
+  },
+  {
+    "year": 1963,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 615.0
+  },
+  {
+    "year": 1963,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 40.0
+  },
+  {
+    "year": 1963,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 273.0
+  },
+  {
+    "year": 1963,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 124.0
+  },
+  {
+    "year": 1963,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 71.0
+  },
+  {
+    "year": 1963,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 89.0
+  },
+  {
+    "year": 1963,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1971,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 914.0
+  },
+  {
+    "year": 1971,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 256.0
+  },
+  {
+    "year": 1971,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 36.0
+  },
+  {
+    "year": 1971,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 172.0
+  },
+  {
+    "year": 1971,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1789.0
+  },
+  {
+    "year": 1971,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1279.0
+  },
+  {
+    "year": 1971,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 876.0
+  },
+  {
+    "year": 1971,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 316.0
+  },
+  {
+    "year": 1971,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 659.0
+  },
+  {
+    "year": 1971,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 37.0
+  },
+  {
+    "year": 1971,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 310.0
+  },
+  {
+    "year": 1971,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 157.0
+  },
+  {
+    "year": 1971,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 75.0
+  },
+  {
+    "year": 1971,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 103.0
+  },
+  {
+    "year": 1971,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1975,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 895.0
+  },
+  {
+    "year": 1975,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 232.0
+  },
+  {
+    "year": 1975,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 31.0
+  },
+  {
+    "year": 1975,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 171.0
+  },
+  {
+    "year": 1975,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1679.0
+  },
+  {
+    "year": 1975,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1209.0
+  },
+  {
+    "year": 1975,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 806.0
+  },
+  {
+    "year": 1975,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 300.0
+  },
+  {
+    "year": 1975,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 661.0
+  },
+  {
+    "year": 1975,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 32.0
+  },
+  {
+    "year": 1975,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 288.0
+  },
+  {
+    "year": 1975,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 157.0
+  },
+  {
+    "year": 1975,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 78.0
+  },
+  {
+    "year": 1975,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 104.0
+  },
+  {
+    "year": 1975,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 930.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 253.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 29.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 218.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1579.0
+  },
+  {
+    "year": 1980,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1192.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 806.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 327.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 655.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.0
+  },
+  {
+    "year": 1980,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 29.0
+  },
+  {
+    "year": 1980,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 300.0
+  },
+  {
+    "year": 1980,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 159.0
+  },
+  {
+    "year": 1980,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 83.0
+  },
+  {
+    "year": 1980,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 105.0
+  },
+  {
+    "year": 1980,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 970.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 243.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 25.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 218.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1614.0
+  },
+  {
+    "year": 1981,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1217.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 831.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 342.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 654.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.0
+  },
+  {
+    "year": 1981,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 26.0
+  },
+  {
+    "year": 1981,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 320.0
+  },
+  {
+    "year": 1981,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 165.0
+  },
+  {
+    "year": 1981,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 88.0
+  },
+  {
+    "year": 1981,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 105.0
+  },
+  {
+    "year": 1981,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1069.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 275.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 39.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 214.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1632.0
+  },
+  {
+    "year": 1982,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1302.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 858.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 374.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 654.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.0
+  },
+  {
+    "year": 1982,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 41.0
+  },
+  {
+    "year": 1982,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 341.0
+  },
+  {
+    "year": 1982,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 166.0
+  },
+  {
+    "year": 1982,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 94.0
+  },
+  {
+    "year": 1982,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 99.0
+  },
+  {
+    "year": 1982,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1167.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 297.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 34.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 219.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1641.0
+  },
+  {
+    "year": 1985,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1337.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 903.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 401.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 683.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.0
+  },
+  {
+    "year": 1985,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 34.0
+  },
+  {
+    "year": 1985,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 363.0
+  },
+  {
+    "year": 1985,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 199.0
+  },
+  {
+    "year": 1985,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 97.0
+  },
+  {
+    "year": 1985,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 110.0
+  },
+  {
+    "year": 1985,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1137.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 267.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 34.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 224.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1727.0
+  },
+  {
+    "year": 1986,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1338.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 915.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 406.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 695.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.0
+  },
+  {
+    "year": 1986,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 35.0
+  },
+  {
+    "year": 1986,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 352.0
+  },
+  {
+    "year": 1986,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 192.0
+  },
+  {
+    "year": 1986,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 97.0
+  },
+  {
+    "year": 1986,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 111.0
+  },
+  {
+    "year": 1986,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1156.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 242.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 41.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 234.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1798.0
+  },
+  {
+    "year": 1988,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1405.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 924.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 403.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 700.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.0
+  },
+  {
+    "year": 1988,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 39.0
+  },
+  {
+    "year": 1988,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 361.0
+  },
+  {
+    "year": 1988,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 188.0
+  },
+  {
+    "year": 1988,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 99.0
+  },
+  {
+    "year": 1988,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 117.0
+  },
+  {
+    "year": 1988,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1112.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 238.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 44.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 228.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1698.0
+  },
+  {
+    "year": 1990,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1299.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 903.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 411.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 670.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1990,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 37.0
+  },
+  {
+    "year": 1990,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 349.0
+  },
+  {
+    "year": 1990,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 206.0
+  },
+  {
+    "year": 1990,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 101.0
+  },
+  {
+    "year": 1990,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 104.0
+  },
+  {
+    "year": 1990,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1146.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 225.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 41.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 223.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1699.0
+  },
+  {
+    "year": 1992,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1352.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 871.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 402.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 677.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1992,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 33.0
+  },
+  {
+    "year": 1992,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 382.0
+  },
+  {
+    "year": 1992,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 185.0
+  },
+  {
+    "year": 1992,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 101.0
+  },
+  {
+    "year": 1992,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 108.0
+  },
+  {
+    "year": 1992,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.254
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1124.073
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 218.903
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 41.596
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 226.29
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1712.216
+  },
+  {
+    "year": 1993,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 7.248
+  },
+  {
+    "year": 1993,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1341.143
+  },
+  {
+    "year": 1993,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 875.03
+  },
+  {
+    "year": 1993,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 407.749
+  },
+  {
+    "year": 1993,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 674.555
+  },
+  {
+    "year": 1993,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 31.85
+  },
+  {
+    "year": 1993,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 369.626
+  },
+  {
+    "year": 1993,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 181.844
+  },
+  {
+    "year": 1993,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 101.952
+  },
+  {
+    "year": 1993,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 106.935
+  },
+  {
+    "year": 1993,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1115.3
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 219.6
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 42.1
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 232.9
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1764.6
+  },
+  {
+    "year": 1994,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.6
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1358.525
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 868.437
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 427.453
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 695.892
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.607
+  },
+  {
+    "year": 1994,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.052
+  },
+  {
+    "year": 1994,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 358.183
+  },
+  {
+    "year": 1994,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 185.146
+  },
+  {
+    "year": 1994,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 103.754
+  },
+  {
+    "year": 1994,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 107.351
+  },
+  {
+    "year": 1994,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.254
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1137.5
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 215.8
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 42.4
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 235.9
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1770.0
+  },
+  {
+    "year": 1995,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.6
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1385.447
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 865.47
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 425.061
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 702.385
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.585
+  },
+  {
+    "year": 1995,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.259
+  },
+  {
+    "year": 1995,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 361.303
+  },
+  {
+    "year": 1995,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 189.475
+  },
+  {
+    "year": 1995,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 104.31
+  },
+  {
+    "year": 1995,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 117.087
+  },
+  {
+    "year": 1995,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.251
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1147.0
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 220.0
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 41.0
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 246.0
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1790.0
+  },
+  {
+    "year": 1996,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.0
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1376.302
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 883.0
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 437.0
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 705.0
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 1996,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.0
+  },
+  {
+    "year": 1996,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 375.0
+  },
+  {
+    "year": 1996,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 182.0
+  },
+  {
+    "year": 1996,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 100.0
+  },
+  {
+    "year": 1996,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 119.0
+  },
+  {
+    "year": 1996,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1233.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 8.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 238.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 43.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 251.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1772.0
+  },
+  {
+    "year": 1997,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1376.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 964.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 460.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 712.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1997,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 31.0
+  },
+  {
+    "year": 1997,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 377.0
+  },
+  {
+    "year": 1997,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 199.0
+  },
+  {
+    "year": 1997,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 101.0
+  },
+  {
+    "year": 1997,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 131.0
+  },
+  {
+    "year": 1997,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1316.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 8.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 231.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 43.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 254.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1817.0
+  },
+  {
+    "year": 1998,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1419.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 991.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 463.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 764.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1998,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 31.0
+  },
+  {
+    "year": 1998,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 389.0
+  },
+  {
+    "year": 1998,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 206.0
+  },
+  {
+    "year": 1998,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 102.0
+  },
+  {
+    "year": 1998,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 138.0
+  },
+  {
+    "year": 1998,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1302.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 14.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 237.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 57.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 274.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1905.0
+  },
+  {
+    "year": 1999,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.0
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1494.0
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 991.0
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 481.0
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 784.0
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.4
+  },
+  {
+    "year": 1999,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 39.0
+  },
+  {
+    "year": 1999,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 393.0
+  },
+  {
+    "year": 1999,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 203.0
+  },
+  {
+    "year": 1999,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 112.0
+  },
+  {
+    "year": 1999,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 135.0
+  },
+  {
+    "year": 1999,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1268.0
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 6.368
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 228.248
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 46.089
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 300.889
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1989.078
+  },
+  {
+    "year": 2000,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.442
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1484.0
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1040.0
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 497.0
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 787.0
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.442
+  },
+  {
+    "year": 2000,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.245
+  },
+  {
+    "year": 2000,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 387.0
+  },
+  {
+    "year": 2000,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 201.182
+  },
+  {
+    "year": 2000,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 105.0
+  },
+  {
+    "year": 2000,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 131.0
+  },
+  {
+    "year": 2000,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.356
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 998.093
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 5.95
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 256.74
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 30.04
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 287.859
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1891.406
+  },
+  {
+    "year": 2001,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.087
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1346.301
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 926.897
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 424.139
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 772.29
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.087
+  },
+  {
+    "year": 2001,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 2001,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 368.745
+  },
+  {
+    "year": 2001,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 132.727
+  },
+  {
+    "year": 2001,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 60.474
+  },
+  {
+    "year": 2001,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 126.733
+  },
+  {
+    "year": 2001,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1136.026
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 6.902
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 260.48
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 66.534
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 307.094
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1878.471
+  },
+  {
+    "year": 2002,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.14
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1395.334
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 986.533
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 475.819
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 765.112
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 2002,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 32.649
+  },
+  {
+    "year": 2002,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 376.833
+  },
+  {
+    "year": 2002,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 178.449
+  },
+  {
+    "year": 2002,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 96.818
+  },
+  {
+    "year": 2002,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 132.759
+  },
+  {
+    "year": 2002,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1179.482
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 9.383
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 260.725
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 61.637
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 287.74
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1820.682
+  },
+  {
+    "year": 2003,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.163
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1399.481
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 976.683
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 473.434
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 739.872
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.0
+  },
+  {
+    "year": 2003,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 29.93
+  },
+  {
+    "year": 2003,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 382.745
+  },
+  {
+    "year": 2003,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 185.013
+  },
+  {
+    "year": 2003,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 102.603
+  },
+  {
+    "year": 2003,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 139.237
+  },
+  {
+    "year": 2003,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1172.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 9.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 286.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 53.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 274.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1887.0
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1386.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1012.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 499.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 752.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 32.0
+  },
+  {
+    "year": 2004,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 384.0
+  },
+  {
+    "year": 2004,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 195.0
+  },
+  {
+    "year": 2004,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 102.0
+  },
+  {
+    "year": 2004,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 133.0
+  },
+  {
+    "year": 2004,
+    "group": "vehicles",
+    "key": "staten_island",
+    "thousands": 0.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1016.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 9.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 280.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 52.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 284.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1926.0
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1405.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 901.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 493.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 735.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.0
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 33.0
+  },
+  {
+    "year": 2005,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 377.0
+  },
+  {
+    "year": 2005,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 187.0
+  },
+  {
+    "year": 2005,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 101.0
+  },
+  {
+    "year": 2005,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 133.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 1009.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 12.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 284.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 49.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 299.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1944.0
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1401.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 909.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 515.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 742.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.0
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.0
+  },
+  {
+    "year": 2006,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 364.0
+  },
+  {
+    "year": 2006,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 186.0
+  },
+  {
+    "year": 2006,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 103.0
+  },
+  {
+    "year": 2006,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 141.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 993.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 15.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 291.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 49.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 305.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2085.0
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1406.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 986.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 536.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 779.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.0
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.0
+  },
+  {
+    "year": 2007,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 353.0
+  },
+  {
+    "year": 2007,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 192.0
+  },
+  {
+    "year": 2007,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 102.0
+  },
+  {
+    "year": 2007,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 136.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 939.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 15.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 284.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 53.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 310.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2195.0
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1465.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 989.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 528.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 778.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.0
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 35.0
+  },
+  {
+    "year": 2008,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 339.0
+  },
+  {
+    "year": 2008,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 176.0
+  },
+  {
+    "year": 2008,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 94.0
+  },
+  {
+    "year": 2008,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 131.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 951.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 21.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 274.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 54.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 300.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1994.0
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.0
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1366.0
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 944.0
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 515.0
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 737.0
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 36.0
+  },
+  {
+    "year": 2009,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 343.0
+  },
+  {
+    "year": 2009,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 182.0
+  },
+  {
+    "year": 2009,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 87.0
+  },
+  {
+    "year": 2009,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 137.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 974.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 24.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 269.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 55.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 300.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2066.0
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 0.0
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1385.0
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 981.0
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 537.0
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 748.0
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 37.0
+  },
+  {
+    "year": 2010,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 349.0
+  },
+  {
+    "year": 2010,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 186.0
+  },
+  {
+    "year": 2010,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 98.0
+  },
+  {
+    "year": 2010,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 134.0
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 951.414
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 24.811
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 263.106
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 50.438
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 301.791
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2066.96
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.037
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1389.78
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 963.797
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 517.782
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 756.774
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.037
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 30.387
+  },
+  {
+    "year": 2011,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 346.625
+  },
+  {
+    "year": 2011,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 174.437
+  },
+  {
+    "year": 2011,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 88.714
+  },
+  {
+    "year": 2011,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 138.123
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 940.157
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 22.061
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 267.904
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 51.884
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 303.365
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2165.719
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.421
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1404.92
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1010.611
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 520.524
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 779.505
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.421
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 35.53
+  },
+  {
+    "year": 2012,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 331.42
+  },
+  {
+    "year": 2012,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 178.188
+  },
+  {
+    "year": 2012,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 90.486
+  },
+  {
+    "year": 2012,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 140.212
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 934.471
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 28.511
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 268.236
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 49.265
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 309.766
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2222.742
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.502
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1432.003
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1042.979
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 524.06
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 779.691
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.502
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 34.258
+  },
+  {
+    "year": 2013,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 329.396
+  },
+  {
+    "year": 2013,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 184.497
+  },
+  {
+    "year": 2013,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 89.513
+  },
+  {
+    "year": 2013,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 132.235
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 912.617
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 28.037
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 262.671
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 44.354
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 318.335
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2252.428
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.855
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1432.651
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1058.804
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 520.97
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 776.675
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.855
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 29.342
+  },
+  {
+    "year": 2014,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 323.468
+  },
+  {
+    "year": 2014,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 178.706
+  },
+  {
+    "year": 2014,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 86.723
+  },
+  {
+    "year": 2014,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 130.124
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 918.434
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 29.218
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 278.954
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 54.072
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 328.255
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2318.041
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.779
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1430.036
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1074.655
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 567.675
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 817.438
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.779
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 37.17
+  },
+  {
+    "year": 2015,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 317.892
+  },
+  {
+    "year": 2015,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 176.402
+  },
+  {
+    "year": 2015,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 90.685
+  },
+  {
+    "year": 2015,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 139.191
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 897.239
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 31.988
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 278.693
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 59.541
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 338.616
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2299.4
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 4.521
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1418.719
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1080.164
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 580.867
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 784.666
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 4.521
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 41.061
+  },
+  {
+    "year": 2016,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 314.415
+  },
+  {
+    "year": 2016,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 180.424
+  },
+  {
+    "year": 2016,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 87.594
+  },
+  {
+    "year": 2016,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 126.467
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 882.006
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 33.502
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 282.278
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 61.896
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 336.353
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2286.887
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.686
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1407.051
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1073.409
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 591.075
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 774.639
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.686
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 36.748
+  },
+  {
+    "year": 2017,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 301.036
+  },
+  {
+    "year": 2017,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 184.822
+  },
+  {
+    "year": 2017,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 89.245
+  },
+  {
+    "year": 2017,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 122.986
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 877.978
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 33.634
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 279.735
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 66.932
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 338.449
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2241.712
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.528
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1375.388
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1054.146
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 587.431
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 779.353
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.528
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 42.122
+  },
+  {
+    "year": 2018,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 300.659
+  },
+  {
+    "year": 2018,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 181.781
+  },
+  {
+    "year": 2018,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 89.364
+  },
+  {
+    "year": 2018,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 126.916
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 909.782
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 32.51
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 276.226
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 61.021
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 344.461
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 2227.992
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.716
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1374.7
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 1075.958
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 590.217
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 776.591
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.716
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 34.526
+  },
+  {
+    "year": 2019,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 291.179
+  },
+  {
+    "year": 2019,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 216.481
+  },
+  {
+    "year": 2019,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 88.828
+  },
+  {
+    "year": 2019,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 131.446
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 726.636
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 40.459
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 86.706
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 20.148
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 74.758
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 738.345
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 1.252
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 653.909
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 480.912
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 203.755
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 335.002
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 1.252
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 13.474
+  },
+  {
+    "year": 2020,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 240.405
+  },
+  {
+    "year": 2020,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 166.249
+  },
+  {
+    "year": 2020,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 73.776
+  },
+  {
+    "year": 2020,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 99.13
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 757.169
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 35.082
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 136.283
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 32.692
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 148.886
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1253.027
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.278
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 912.91
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 664.319
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 324.848
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 443.409
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.278
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 17.653
+  },
+  {
+    "year": 2021,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 267.083
+  },
+  {
+    "year": 2021,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 160.167
+  },
+  {
+    "year": 2021,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 90.753
+  },
+  {
+    "year": 2021,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 79.298
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 801.742
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 39.377
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 201.875
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 40.35
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 234.922
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1455.511
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 2.608
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1012.08
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 757.976
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 421.984
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 559.453
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 2.608
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 22.284
+  },
+  {
+    "year": 2022,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 273.104
+  },
+  {
+    "year": 2022,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 171.969
+  },
+  {
+    "year": 2022,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 93.405
+  },
+  {
+    "year": 2022,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 94.86
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 800.403
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 42.012
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 214.782
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 46.109
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 296.57
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1494.259
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 5.152
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1071.235
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 761.855
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 471.56
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 570.029
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 5.152
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 24.608
+  },
+  {
+    "year": 2023,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 279.865
+  },
+  {
+    "year": 2023,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 163.916
+  },
+  {
+    "year": 2023,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 91.597
+  },
+  {
+    "year": 2023,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 94.511
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Auto",
+    "thousands": 785.354
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Bike",
+    "thousands": 49.304
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Bus",
+    "thousands": 237.432
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Ferry",
+    "thousands": 47.633
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Rail",
+    "thousands": 307.132
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Subway",
+    "thousands": 1764.595
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Tram",
+    "thousands": 3.526
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "60th_street",
+    "thousands": 1141.076
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "brooklyn",
+    "thousands": 850.62
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "nj",
+    "thousands": 512.869
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "queens",
+    "thousands": 660.623
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "thousands": 3.526
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "staten_island",
+    "thousands": 26.262
+  },
+  {
+    "year": 2024,
+    "group": "vehicles",
+    "key": "60th_street",
+    "thousands": 270.432,
+    "source": "Table 16"
+  },
+  {
+    "year": 2024,
+    "group": "vehicles",
+    "key": "brooklyn",
+    "thousands": 158.926,
+    "source": "Table 16"
+  },
+  {
+    "year": 2024,
+    "group": "vehicles",
+    "key": "nj",
+    "thousands": 93.154,
+    "source": "Table 16"
+  },
+  {
+    "year": 2024,
+    "group": "vehicles",
+    "key": "queens",
+    "thousands": 96.458,
+    "source": "Table 16"
+  }
+]

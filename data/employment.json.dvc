@@ -1,0 +1,10 @@
+outs:
+- md5: 5ec4fcdb1bf417abd60546c5cdf43dcc
+  size: 5060
+  hash: md5
+  path: employment.json
+meta:
+  computation:
+    cmd: ./extract.py extract
+    git_deps:
+      ../extract.py: 3798b39a63c109ce01fbb91f90179df9d55a973b

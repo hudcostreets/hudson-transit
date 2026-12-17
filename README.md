@@ -30,7 +30,7 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 
 ## Data
 
-8 normalized JSON files extracted from NYMTC AppendixII and AppendixIII Excel workbooks, totaling ~133k records. All extractions are idempotent, DVX-tracked, and cached to R2.
+11 normalized JSON files extracted from NYMTC Appendix I, II, and III Excel workbooks, totaling ~134k records. All extractions are idempotent, DVX-tracked, and cached to R2.
 
 | File | Records | Source | Description |
 |------|---------|--------|-------------|
@@ -42,12 +42,17 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 | `peak_accumulation.json` | 148 | Tables 21B-23B | Peak persons in Manhattan Hub, 1973–2024 |
 | `appendix_iii.json` | 17,606 | AppendixIII A-F | Sector-level hourly data (bus, subway, rail, ferry) |
 | `appendix_iii_detail.json` | 102,581 | AppendixIII B-G | Per-facility/line hourly data (subway lines, rail, roads, bikes) |
+| `history.json` | 809 | AppendixI Table 1A | 24hr persons by mode and by sector, and motor vehicles by sector, 1932–2024 (2024 vehicles from Table 16; see below) |
+| `employment.json` | 34 | AppendixI Table 3 | Persons entering (24hr, 7–10 AM, 8–9 AM) vs. jobs in the Hub, 1991–2024 |
+| `crowding.json` | 398 | AppendixI Table 8 | 8–9 AM sq ft per transit rider by sector and mode, 2004–2024 (merged across reports) |
 
 See [`specs/extraction.md`] for full schema documentation and extraction notes.
 
+The first 2024 release's Table 1A put persons in the 2024 motor-vehicle column; NYMTC's corrected release (Dec 2026) fixed it. `extract.py` checks Table 1A's vehicles against Table 16 and takes Table 16's sums (tagged `source: "Table 16"`) wherever they differ by more than 1%, so either release extracts the same (`2024/` still holds the first release).
+
 ## Visualizations
 
-The [web app][live] has 6 interactive views — the Plotly charts use [Plotly.js] / [pltly]; the flow map uses [MapLibre GL] + [geo-sankey]:
+The [web app][live] has 6 interactive views on the main pages, plus 3 on [`/history`][history-live] — the Plotly charts use [Plotly.js] / [pltly]; the flow map uses [MapLibre GL] + [geo-sankey]:
 
 | Chart | Description | Controls |
 |-------|-------------|----------|
@@ -57,6 +62,14 @@ The [web app][live] has 6 interactive views — the Plotly charts use [Plotly.js
 | **Mode Share** | Stacked bar of daily persons by mode across years | Absolute vs %, direction |
 | **Sector Vehicles** | Motor vehicles by sector (stacked or grouped bars) | View, direction, time period |
 | **Peak Accumulation** | 50-year timeline of max persons in Manhattan Hub | (annotated, no toggles) |
+
+On [`/history`][history-live]:
+
+| Chart | Description | Controls |
+|-------|-------------|----------|
+| **People entering the Hub, 1932–2024** | Stacked area of 24hr entries, with NYMTC's survey years ticked along the bottom | By mode / by sector / motor vehicles, total vs. % |
+| **Jobs vs. people entering** | Jobs and entries (24hr, 7–10 AM, 8–9 AM) indexed to 2019; jobs since 2021 are NYMTC forecasts | (annotated, no toggles) |
+| **Room per rider** | 8–9 AM sq ft per transit rider by sector, or by mode within a sector | Sectors / NJ / 60th St / Brooklyn / Queens |
 
 Plotly charts support legend hover highlight and click-to-solo via [pltly]; the flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top.
 
@@ -103,6 +116,7 @@ Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT]
 [Hudson County Complete Streets]: https://hudcostreets.org
 [gdrive]: https://drive.google.com/drive/folders/16YYlcHoCA3scyvCNXfBKEf0P_41IRpJS
 [live]: https://hbt.hccs.dev
+[history-live]: https://hbt.hccs.dev/history
 [Plotly.js]: https://plotly.com/javascript/
 [pltly]: https://github.com/runsascoded/pltly
 [MapLibre GL]: https://maplibre.org/

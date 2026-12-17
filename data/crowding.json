@@ -1,0 +1,2390 @@
+[
+  {
+    "year": 2004,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 6.4
+  },
+  {
+    "year": 2004,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.6
+  },
+  {
+    "year": 2004,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.4
+  },
+  {
+    "year": 2004,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.0
+  },
+  {
+    "year": 2004,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2004,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.9
+  },
+  {
+    "year": 2004,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 6.6
+  },
+  {
+    "year": 2004,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 7.4
+  },
+  {
+    "year": 2004,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 6.6
+  },
+  {
+    "year": 2004,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 8.6
+  },
+  {
+    "year": 2004,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.2
+  },
+  {
+    "year": 2004,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 7.6
+  },
+  {
+    "year": 2004,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 9.0
+  },
+  {
+    "year": 2004,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.1
+  },
+  {
+    "year": 2004,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 8.8
+  },
+  {
+    "year": 2004,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 5.1
+  },
+  {
+    "year": 2004,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.3
+  },
+  {
+    "year": 2004,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 6.2
+  },
+  {
+    "year": 2004,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.7
+  },
+  {
+    "year": 2005,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 6.26
+  },
+  {
+    "year": 2005,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.42
+  },
+  {
+    "year": 2005,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.34
+  },
+  {
+    "year": 2005,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.35
+  },
+  {
+    "year": 2005,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.76
+  },
+  {
+    "year": 2005,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 7.19
+  },
+  {
+    "year": 2005,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 7.42
+  },
+  {
+    "year": 2005,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.14
+  },
+  {
+    "year": 2005,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 7.33
+  },
+  {
+    "year": 2005,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 9.1
+  },
+  {
+    "year": 2005,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.22
+  },
+  {
+    "year": 2005,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.99
+  },
+  {
+    "year": 2005,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 10.0
+  },
+  {
+    "year": 2005,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.5
+  },
+  {
+    "year": 2005,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 8.94
+  },
+  {
+    "year": 2005,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.68
+  },
+  {
+    "year": 2005,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.84
+  },
+  {
+    "year": 2005,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 5.52
+  },
+  {
+    "year": 2005,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.89
+  },
+  {
+    "year": 2006,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 6.44
+  },
+  {
+    "year": 2006,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.59
+  },
+  {
+    "year": 2006,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.27
+  },
+  {
+    "year": 2006,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.31
+  },
+  {
+    "year": 2006,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 6.25
+  },
+  {
+    "year": 2006,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.77
+  },
+  {
+    "year": 2006,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 7.14
+  },
+  {
+    "year": 2006,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 7.59
+  },
+  {
+    "year": 2006,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 7.08
+  },
+  {
+    "year": 2006,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 8.31
+  },
+  {
+    "year": 2006,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.22
+  },
+  {
+    "year": 2006,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.54
+  },
+  {
+    "year": 2006,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 9.24
+  },
+  {
+    "year": 2006,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.17
+  },
+  {
+    "year": 2006,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 8.85
+  },
+  {
+    "year": 2006,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.39
+  },
+  {
+    "year": 2006,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.44
+  },
+  {
+    "year": 2006,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.72
+  },
+  {
+    "year": 2006,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 13.28
+  },
+  {
+    "year": 2007,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.74
+  },
+  {
+    "year": 2007,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.76
+  },
+  {
+    "year": 2007,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.15
+  },
+  {
+    "year": 2007,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.78
+  },
+  {
+    "year": 2007,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.59
+  },
+  {
+    "year": 2007,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.9
+  },
+  {
+    "year": 2007,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.71
+  },
+  {
+    "year": 2007,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 7.84
+  },
+  {
+    "year": 2007,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.59
+  },
+  {
+    "year": 2007,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.89
+  },
+  {
+    "year": 2007,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.22
+  },
+  {
+    "year": 2007,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.47
+  },
+  {
+    "year": 2007,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.34
+  },
+  {
+    "year": 2007,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.54
+  },
+  {
+    "year": 2007,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 8.88
+  },
+  {
+    "year": 2007,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.52
+  },
+  {
+    "year": 2007,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 4.97
+  },
+  {
+    "year": 2007,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.11
+  },
+  {
+    "year": 2007,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 17.73
+  },
+  {
+    "year": 2008,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.63
+  },
+  {
+    "year": 2008,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 11.8
+  },
+  {
+    "year": 2008,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.09
+  },
+  {
+    "year": 2008,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.5
+  },
+  {
+    "year": 2008,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.73
+  },
+  {
+    "year": 2008,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.0
+  },
+  {
+    "year": 2008,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.75
+  },
+  {
+    "year": 2008,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.76
+  },
+  {
+    "year": 2008,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.61
+  },
+  {
+    "year": 2008,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 7.03
+  },
+  {
+    "year": 2008,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.22
+  },
+  {
+    "year": 2008,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.97
+  },
+  {
+    "year": 2008,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.33
+  },
+  {
+    "year": 2008,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.78
+  },
+  {
+    "year": 2008,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 10.26
+  },
+  {
+    "year": 2008,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.5
+  },
+  {
+    "year": 2008,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.26
+  },
+  {
+    "year": 2008,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.21
+  },
+  {
+    "year": 2008,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.78
+  },
+  {
+    "year": 2009,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 6.5
+  },
+  {
+    "year": 2009,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 11.27
+  },
+  {
+    "year": 2009,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.3
+  },
+  {
+    "year": 2009,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.32
+  },
+  {
+    "year": 2009,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 7.0
+  },
+  {
+    "year": 2009,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.4
+  },
+  {
+    "year": 2009,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.5
+  },
+  {
+    "year": 2009,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.5
+  },
+  {
+    "year": 2009,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.4
+  },
+  {
+    "year": 2009,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 7.3
+  },
+  {
+    "year": 2009,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.2
+  },
+  {
+    "year": 2009,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.9
+  },
+  {
+    "year": 2009,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.9
+  },
+  {
+    "year": 2009,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.4
+  },
+  {
+    "year": 2009,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 10.7
+  },
+  {
+    "year": 2009,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.9
+  },
+  {
+    "year": 2009,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 6.0
+  },
+  {
+    "year": 2009,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.3
+  },
+  {
+    "year": 2009,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.7
+  },
+  {
+    "year": 2010,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.9
+  },
+  {
+    "year": 2010,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 11.0
+  },
+  {
+    "year": 2010,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.1
+  },
+  {
+    "year": 2010,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.9
+  },
+  {
+    "year": 2010,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2010,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.2
+  },
+  {
+    "year": 2010,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.6
+  },
+  {
+    "year": 2010,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 7.2
+  },
+  {
+    "year": 2010,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.5
+  },
+  {
+    "year": 2010,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 7.3
+  },
+  {
+    "year": 2010,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.2
+  },
+  {
+    "year": 2010,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 7.5
+  },
+  {
+    "year": 2010,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.8
+  },
+  {
+    "year": 2010,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.5
+  },
+  {
+    "year": 2010,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 10.6
+  },
+  {
+    "year": 2010,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.9
+  },
+  {
+    "year": 2010,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 6.2
+  },
+  {
+    "year": 2010,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.8
+  },
+  {
+    "year": 2011,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2011,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.2
+  },
+  {
+    "year": 2011,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.1
+  },
+  {
+    "year": 2011,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.7
+  },
+  {
+    "year": 2011,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2011,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2011,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.8
+  },
+  {
+    "year": 2011,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 7.8
+  },
+  {
+    "year": 2011,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.7
+  },
+  {
+    "year": 2011,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.96
+  },
+  {
+    "year": 2011,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.06
+  },
+  {
+    "year": 2011,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2011,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.87
+  },
+  {
+    "year": 2011,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.3
+  },
+  {
+    "year": 2011,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 9.7
+  },
+  {
+    "year": 2011,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 7.0
+  },
+  {
+    "year": 2011,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.9
+  },
+  {
+    "year": 2011,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.1
+  },
+  {
+    "year": 2011,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 14.9
+  },
+  {
+    "year": 2012,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.96
+  },
+  {
+    "year": 2012,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 9.55
+  },
+  {
+    "year": 2012,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.33
+  },
+  {
+    "year": 2012,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 5.07
+  },
+  {
+    "year": 2012,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.92
+  },
+  {
+    "year": 2012,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 6.21
+  },
+  {
+    "year": 2012,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.71
+  },
+  {
+    "year": 2012,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.0
+  },
+  {
+    "year": 2012,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.6
+  },
+  {
+    "year": 2012,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 7.0
+  },
+  {
+    "year": 2012,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.07
+  },
+  {
+    "year": 2012,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.24
+  },
+  {
+    "year": 2012,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.9
+  },
+  {
+    "year": 2012,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.32
+  },
+  {
+    "year": 2012,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 9.81
+  },
+  {
+    "year": 2012,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 7.06
+  },
+  {
+    "year": 2012,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.87
+  },
+  {
+    "year": 2012,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 3.04
+  },
+  {
+    "year": 2012,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 13.67
+  },
+  {
+    "year": 2013,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.35
+  },
+  {
+    "year": 2013,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 10.92
+  },
+  {
+    "year": 2013,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.15
+  },
+  {
+    "year": 2013,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.48
+  },
+  {
+    "year": 2013,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 4.86
+  },
+  {
+    "year": 2013,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.72
+  },
+  {
+    "year": 2013,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.36
+  },
+  {
+    "year": 2013,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.61
+  },
+  {
+    "year": 2013,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.21
+  },
+  {
+    "year": 2013,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.8
+  },
+  {
+    "year": 2013,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.1
+  },
+  {
+    "year": 2013,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.79
+  },
+  {
+    "year": 2013,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.57
+  },
+  {
+    "year": 2013,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.98
+  },
+  {
+    "year": 2013,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 10.68
+  },
+  {
+    "year": 2013,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 7.04
+  },
+  {
+    "year": 2013,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.35
+  },
+  {
+    "year": 2013,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 2.63
+  },
+  {
+    "year": 2013,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 13.67
+  },
+  {
+    "year": 2014,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.38
+  },
+  {
+    "year": 2014,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 11.59
+  },
+  {
+    "year": 2014,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.34
+  },
+  {
+    "year": 2014,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.41
+  },
+  {
+    "year": 2014,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 4.89
+  },
+  {
+    "year": 2014,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.85
+  },
+  {
+    "year": 2014,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.44
+  },
+  {
+    "year": 2014,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 9.27
+  },
+  {
+    "year": 2014,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.3
+  },
+  {
+    "year": 2014,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.64
+  },
+  {
+    "year": 2014,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 9.11
+  },
+  {
+    "year": 2014,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.39
+  },
+  {
+    "year": 2014,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.66
+  },
+  {
+    "year": 2014,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.08
+  },
+  {
+    "year": 2014,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 11.79
+  },
+  {
+    "year": 2014,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.97
+  },
+  {
+    "year": 2014,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.52
+  },
+  {
+    "year": 2014,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 3.48
+  },
+  {
+    "year": 2014,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 14.51
+  },
+  {
+    "year": 2015,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.22
+  },
+  {
+    "year": 2015,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 12.99
+  },
+  {
+    "year": 2015,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.24
+  },
+  {
+    "year": 2015,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 3.96
+  },
+  {
+    "year": 2015,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.09
+  },
+  {
+    "year": 2015,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.67
+  },
+  {
+    "year": 2015,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.38
+  },
+  {
+    "year": 2015,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 8.91
+  },
+  {
+    "year": 2015,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.25
+  },
+  {
+    "year": 2015,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.32
+  },
+  {
+    "year": 2015,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.25
+  },
+  {
+    "year": 2015,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.57
+  },
+  {
+    "year": 2015,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.38
+  },
+  {
+    "year": 2015,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.79
+  },
+  {
+    "year": 2015,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 12.26
+  },
+  {
+    "year": 2015,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.93
+  },
+  {
+    "year": 2015,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.13
+  },
+  {
+    "year": 2015,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 3.15
+  },
+  {
+    "year": 2015,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.7
+  },
+  {
+    "year": 2016,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.19
+  },
+  {
+    "year": 2016,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 13.97
+  },
+  {
+    "year": 2016,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.32
+  },
+  {
+    "year": 2016,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 3.86
+  },
+  {
+    "year": 2016,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.14
+  },
+  {
+    "year": 2016,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.58
+  },
+  {
+    "year": 2016,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.38
+  },
+  {
+    "year": 2016,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 9.02
+  },
+  {
+    "year": 2016,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.25
+  },
+  {
+    "year": 2016,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 5.81
+  },
+  {
+    "year": 2016,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.25
+  },
+  {
+    "year": 2016,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 4.5
+  },
+  {
+    "year": 2016,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.1
+  },
+  {
+    "year": 2016,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.8
+  },
+  {
+    "year": 2016,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 15.72
+  },
+  {
+    "year": 2016,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.89
+  },
+  {
+    "year": 2016,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.09
+  },
+  {
+    "year": 2016,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 2.74
+  },
+  {
+    "year": 2016,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 14.6
+  },
+  {
+    "year": 2017,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.44
+  },
+  {
+    "year": 2017,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 15.2
+  },
+  {
+    "year": 2017,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 7.03
+  },
+  {
+    "year": 2017,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.28
+  },
+  {
+    "year": 2017,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.22
+  },
+  {
+    "year": 2017,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.71
+  },
+  {
+    "year": 2017,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.53
+  },
+  {
+    "year": 2017,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 9.47
+  },
+  {
+    "year": 2017,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.4
+  },
+  {
+    "year": 2017,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 5.89
+  },
+  {
+    "year": 2017,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.25
+  },
+  {
+    "year": 2017,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.36
+  },
+  {
+    "year": 2017,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 3.83
+  },
+  {
+    "year": 2017,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.78
+  },
+  {
+    "year": 2017,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 12.73
+  },
+  {
+    "year": 2017,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.97
+  },
+  {
+    "year": 2017,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.08
+  },
+  {
+    "year": 2017,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 6.21
+  },
+  {
+    "year": 2017,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.8
+  },
+  {
+    "year": 2018,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.38
+  },
+  {
+    "year": 2018,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 15.49
+  },
+  {
+    "year": 2018,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 6.98
+  },
+  {
+    "year": 2018,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.43
+  },
+  {
+    "year": 2018,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 4.78
+  },
+  {
+    "year": 2018,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.57
+  },
+  {
+    "year": 2018,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.31
+  },
+  {
+    "year": 2018,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 9.09
+  },
+  {
+    "year": 2018,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.19
+  },
+  {
+    "year": 2018,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 5.76
+  },
+  {
+    "year": 2018,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.24
+  },
+  {
+    "year": 2018,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 4.94
+  },
+  {
+    "year": 2018,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 3.64
+  },
+  {
+    "year": 2018,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 5.63
+  },
+  {
+    "year": 2018,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 14.36
+  },
+  {
+    "year": 2018,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.97
+  },
+  {
+    "year": 2018,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 4.86
+  },
+  {
+    "year": 2018,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.06
+  },
+  {
+    "year": 2018,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 12.64
+  },
+  {
+    "year": 2019,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 5.43
+  },
+  {
+    "year": 2019,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 12.64
+  },
+  {
+    "year": 2019,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 6.99
+  },
+  {
+    "year": 2019,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 4.35
+  },
+  {
+    "year": 2019,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 5.23
+  },
+  {
+    "year": 2019,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 5.71
+  },
+  {
+    "year": 2019,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 5.29
+  },
+  {
+    "year": 2019,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 9.84
+  },
+  {
+    "year": 2019,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 5.15
+  },
+  {
+    "year": 2019,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 5.82
+  },
+  {
+    "year": 2019,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.34
+  },
+  {
+    "year": 2019,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 5.0
+  },
+  {
+    "year": 2019,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 3.75
+  },
+  {
+    "year": 2019,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.06
+  },
+  {
+    "year": 2019,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 14.27
+  },
+  {
+    "year": 2019,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 6.98
+  },
+  {
+    "year": 2019,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 5.44
+  },
+  {
+    "year": 2019,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.27
+  },
+  {
+    "year": 2019,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 17.37
+  },
+  {
+    "year": 2020,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 22.51
+  },
+  {
+    "year": 2020,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 36.53
+  },
+  {
+    "year": 2020,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 26.15
+  },
+  {
+    "year": 2020,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 17.62
+  },
+  {
+    "year": 2020,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 27.51
+  },
+  {
+    "year": 2020,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 24.49
+  },
+  {
+    "year": 2020,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 24.32
+  },
+  {
+    "year": 2020,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 35.95
+  },
+  {
+    "year": 2020,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 23.85
+  },
+  {
+    "year": 2020,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 28.98
+  },
+  {
+    "year": 2020,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 29.36
+  },
+  {
+    "year": 2020,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 36.24
+  },
+  {
+    "year": 2020,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 23.85
+  },
+  {
+    "year": 2020,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 23.28
+  },
+  {
+    "year": 2020,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 47.19
+  },
+  {
+    "year": 2020,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 37.61
+  },
+  {
+    "year": 2020,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 18.62
+  },
+  {
+    "year": 2020,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 4.27
+  },
+  {
+    "year": 2020,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 65.15
+  },
+  {
+    "year": 2021,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 10.57
+  },
+  {
+    "year": 2021,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 22.61
+  },
+  {
+    "year": 2021,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 12.45
+  },
+  {
+    "year": 2021,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 8.96
+  },
+  {
+    "year": 2021,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 10.6
+  },
+  {
+    "year": 2021,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 11.55
+  },
+  {
+    "year": 2021,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 11.71
+  },
+  {
+    "year": 2021,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 20.71
+  },
+  {
+    "year": 2021,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 11.4
+  },
+  {
+    "year": 2021,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 11.36
+  },
+  {
+    "year": 2021,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 12.39
+  },
+  {
+    "year": 2021,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 13.17
+  },
+  {
+    "year": 2021,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 9.09
+  },
+  {
+    "year": 2021,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 11.78
+  },
+  {
+    "year": 2021,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 30.21
+  },
+  {
+    "year": 2021,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 15.36
+  },
+  {
+    "year": 2021,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 10.33
+  },
+  {
+    "year": 2021,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 6.89
+  },
+  {
+    "year": 2021,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 36.6
+  },
+  {
+    "year": 2022,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 8.71
+  },
+  {
+    "year": 2022,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 15.98
+  },
+  {
+    "year": 2022,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 10.08
+  },
+  {
+    "year": 2022,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 7.86
+  },
+  {
+    "year": 2022,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 8.07
+  },
+  {
+    "year": 2022,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 8.73
+  },
+  {
+    "year": 2022,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 9.06
+  },
+  {
+    "year": 2022,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 14.91
+  },
+  {
+    "year": 2022,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 8.85
+  },
+  {
+    "year": 2022,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 7.64
+  },
+  {
+    "year": 2022,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 7.82
+  },
+  {
+    "year": 2022,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 11.39
+  },
+  {
+    "year": 2022,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 5.59
+  },
+  {
+    "year": 2022,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 8.4
+  },
+  {
+    "year": 2022,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 21.6
+  },
+  {
+    "year": 2022,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 8.28
+  },
+  {
+    "year": 2022,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 8.03
+  },
+  {
+    "year": 2022,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 6.89
+  },
+  {
+    "year": 2022,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 30.22
+  },
+  {
+    "year": 2023,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 8.93
+  },
+  {
+    "year": 2023,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 14.64
+  },
+  {
+    "year": 2023,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 8.85
+  },
+  {
+    "year": 2023,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 8.28
+  },
+  {
+    "year": 2023,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 9.03
+  },
+  {
+    "year": 2023,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 8.66
+  },
+  {
+    "year": 2023,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 9.42
+  },
+  {
+    "year": 2023,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 13.17
+  },
+  {
+    "year": 2023,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 9.24
+  },
+  {
+    "year": 2023,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 6.32
+  },
+  {
+    "year": 2023,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 8.08
+  },
+  {
+    "year": 2023,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.19
+  },
+  {
+    "year": 2023,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.54
+  },
+  {
+    "year": 2023,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 8.93
+  },
+  {
+    "year": 2023,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 18.17
+  },
+  {
+    "year": 2023,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 8.7
+  },
+  {
+    "year": 2023,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 8.62
+  },
+  {
+    "year": 2023,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 3.63
+  },
+  {
+    "year": 2023,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 27.55
+  },
+  {
+    "year": 2024,
+    "sector": "60th_street",
+    "mode": "All",
+    "sq_ft": 7.72
+  },
+  {
+    "year": 2024,
+    "sector": "60th_street",
+    "mode": "Bus",
+    "sq_ft": 14.43
+  },
+  {
+    "year": 2024,
+    "sector": "60th_street",
+    "mode": "Rail",
+    "sq_ft": 8.21
+  },
+  {
+    "year": 2024,
+    "sector": "60th_street",
+    "mode": "Subway express",
+    "sq_ft": 6.75
+  },
+  {
+    "year": 2024,
+    "sector": "60th_street",
+    "mode": "Subway local",
+    "sq_ft": 7.84
+  },
+  {
+    "year": 2024,
+    "sector": "all",
+    "mode": "All",
+    "sq_ft": 7.34
+  },
+  {
+    "year": 2024,
+    "sector": "brooklyn",
+    "mode": "All",
+    "sq_ft": 7.77
+  },
+  {
+    "year": 2024,
+    "sector": "brooklyn",
+    "mode": "Bus",
+    "sq_ft": 14.33
+  },
+  {
+    "year": 2024,
+    "sector": "brooklyn",
+    "mode": "Subway",
+    "sq_ft": 7.58
+  },
+  {
+    "year": 2024,
+    "sector": "nj",
+    "mode": "All",
+    "sq_ft": 5.98
+  },
+  {
+    "year": 2024,
+    "sector": "nj",
+    "mode": "Bus",
+    "sq_ft": 6.83
+  },
+  {
+    "year": 2024,
+    "sector": "nj",
+    "mode": "Rail",
+    "sq_ft": 6.41
+  },
+  {
+    "year": 2024,
+    "sector": "nj",
+    "mode": "Subway",
+    "sq_ft": 4.67
+  },
+  {
+    "year": 2024,
+    "sector": "queens",
+    "mode": "All",
+    "sq_ft": 6.89
+  },
+  {
+    "year": 2024,
+    "sector": "queens",
+    "mode": "Bus",
+    "sq_ft": 17.62
+  },
+  {
+    "year": 2024,
+    "sector": "queens",
+    "mode": "Rail",
+    "sq_ft": 7.66
+  },
+  {
+    "year": 2024,
+    "sector": "queens",
+    "mode": "Subway",
+    "sq_ft": 6.25
+  },
+  {
+    "year": 2024,
+    "sector": "roosevelt_island",
+    "mode": "Tram",
+    "sq_ft": 3.63
+  },
+  {
+    "year": 2024,
+    "sector": "staten_island",
+    "mode": "Ferry",
+    "sq_ft": 27.78
+  }
+]

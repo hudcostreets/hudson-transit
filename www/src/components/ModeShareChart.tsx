@@ -4,21 +4,9 @@ import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import type { HourlyRecord } from '../lib/hourly-types'
 import type { Direction } from '../lib/types'
+import { MODE_COLORS, MODE_ORDER } from '../lib/mode-share-colors'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
-
-const MODE_COLORS: Record<string, string> = {
-  Subway: '#3366cc',
-  Auto: '#dc3912',
-  Rail: '#ff9900',
-  Bus: '#109618',
-  Ferry: '#0099c6',
-  Bicycle: '#66aa00',
-  Tramway: '#990099',
-}
-
-// Bottom-to-top stacking order (most dominant at bottom)
-const MODE_ORDER = ['Subway', 'Auto', 'Rail', 'Bus', 'Ferry', 'Bicycle', 'Tramway']
 
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
   { value: 'entering', label: 'Entering' },

@@ -1612,6 +1612,237 @@ def load_peak_accumulation(year: int, year_dir: Path, table_b: str, measure: str
     return records
 
 
+# Appendix I ("time series tables") row labels
+HISTORY_GROUPS = {
+    'PERSONS BY MODE': 'mode',
+    'PERSONS BY SECTOR': 'sector',
+    'MOTOR VEHICLES BY SECTOR': 'vehicles',
+}
+HISTORY_MODES = {
+    'AUTO, TAXI, VAN & TRUCK': 'Auto',
+    'BUS': 'Bus',
+    'TROLLEY/TRAM': 'Trolley',
+    'SUBWAY': 'Subway',
+    'RAILROAD': 'Rail',
+    'PASSENGER FERRY': 'Ferry',
+    'TRAMWAY': 'Tram',
+    'BICYCLE': 'Bike',
+}
+HISTORY_SECTORS = {
+    'NORTH OF 60TH STREET': '60th_street',
+    'BROOKLYN': 'brooklyn',
+    'QUEENS': 'queens',
+    'NEW JERSEY': 'nj',
+    'STATEN ISLAND': 'staten_island',
+    'ROOSEVELT ISLAND': 'roosevelt_island',
+}
+HISTORY_SKIP = {'TOTAL', '(AUTOS, TAXIS, VANS, TRUCKS)'}
+
+CROWDING_SECTORS = {
+    '60TH STREET SECTOR': '60th_street',
+    'BROOKLYN SECTOR': 'brooklyn',
+    'QUEENS SECTOR': 'queens',
+    'NEW JERSEY SECTOR': 'nj',
+}
+CROWDING_MODES = {
+    'SUBWAY-EXPRESS': 'Subway express',
+    'SUBWAY-LOCAL': 'Subway local',
+    'SUBWAY': 'Subway',  # PATH, in the NJ sector
+    'SUBURBAN RAIL': 'Rail',
+    'BUS': 'Bus',
+    'SECTOR AVERAGE': 'All',
+}
+# Rows that stand outside any sector block: label → (sector, mode)
+CROWDING_STANDALONE = {
+    'STATEN ISLAND FERRY': ('staten_island', 'Ferry'),
+    'ROOSEVELT ISLAND TRAMWAY': ('roosevelt_island', 'Tram'),
+    'ALL TRANSIT MODES': ('all', 'All'),
+}
+
+EMPLOYMENT_COLUMNS = {
+    '24 HOURS': 'entries_24hr',
+    'PEAK PERIOD': 'entries_peak_period',
+    'PEAK HOUR': 'entries_peak_hour',
+    'HUB EMPLOYMENT': 'hub_jobs',
+}
+
+
+def _label(cell) -> str:
+    """A row label: upper-cased, whitespace runs collapsed, footnote markers like `(2)` dropped."""
+    if isna(cell):
+        return ''
+    return re.sub(r'\s*\(\d\)\s*$', '', re.sub(r'\s+', ' ', str(cell))).strip().upper()
+
+
+def _year_columns(row) -> dict[int, int]:
+    """Column index → year, if `row` is a header of years: ≥3 year cells (ints or strings) and no
+    other numbers. (Data rows can hold year-like counts, e.g. 1,970 thousand subway riders.)"""
+    cols = {}
+    for ci, cell in enumerate(row):
+        if isna(cell):
+            continue
+        s = str(cell).strip()
+        if re.fullmatch(r'(19|20)\d\d(\.0)?', s):
+            cols[ci] = int(float(s))
+        elif not isinstance(cell, str):
+            return {}
+    return cols if len(cols) >= 3 else {}
+
+
+def _number(cell) -> float | None:
+    """A numeric cell's value; None for blanks and placeholders like `-` or `N/A`."""
+    if isna(cell) or isinstance(cell, str):
+        return None
+    return float(cell)
+
+
+def appendix_i_files(years: dict[int, Path]) -> list[tuple[int, Path]]:
+    """Each report's Appendix I workbook, newest report first."""
+    files = []
+    for year, year_dir in sorted(years.items(), reverse=True):
+        path = find_excel(year_dir, r'AppendixI_')
+        if path is not None:
+            files.append((year, path))
+    return files
+
+
+def load_history(xl_path: Path) -> list[dict]:
+    """Parse Table 1A (all its sheets): people entering the Hub by mode and by sector, and motor
+    vehicles entering by sector, for each survey year since 1932, in thousands.
+
+    Totals are left out: they're sums of the rows, except where NYMTC's totals are wrong (2023).
+    """
+    sheets = read_excel(xl_path, sheet_name=None, header=None)
+    names = [n for n in sheets if re.fullmatch(r'Table ?1A( \(\d\))?', n)]
+    if not names:
+        raise ValueError(f"No Table 1A sheets in {xl_path}")
+    records: dict[tuple, dict] = {}
+    for name in names:
+        ws = sheets[name]
+        cols: dict[int, int] = {}
+        group = None
+        for ri in range(len(ws)):
+            row = list(ws.iloc[ri])
+            header = _year_columns(row)
+            if header:
+                cols = header
+                continue
+            label = _label(row[0]) or next((_label(c) for c in row if isinstance(c, str) and c.strip()), '')
+            if label in HISTORY_GROUPS:
+                group = HISTORY_GROUPS[label]
+                continue
+            values = {yr: _number(row[ci]) for ci, yr in cols.items()}
+            values = {yr: v for yr, v in values.items() if v is not None}
+            if not values or label in HISTORY_SKIP:
+                continue
+            keys = HISTORY_MODES if group == 'mode' else HISTORY_SECTORS
+            if group is None or label not in keys:
+                raise ValueError(f"{xl_path.name} {name} row {ri}: unrecognized label {label!r} (group {group})")
+            for yr, v in values.items():
+                key = keys[label]
+                # One "TROLLEY/TRAM" row: streetcars (gone by 1957), then the Roosevelt Island
+                # Tramway (opened 1976)
+                if key == 'Trolley' and yr >= 1976:
+                    key = 'Tram'
+                rec = {'year': yr, 'group': group, 'key': key, 'thousands': round(v, 3)}
+                k = (yr, group, rec['key'])
+                if k in records and records[k] != rec:
+                    raise ValueError(f"{xl_path.name}: conflicting {k}: {records[k]} vs {rec}")
+                records[k] = rec
+    return sorted(records.values(), key=lambda r: (r['year'], r['group'], r['key']))
+
+
+def fix_history_vehicles(history: list[dict], vehicles: list[dict]) -> list[str]:
+    """Replace Table 1A's motor-vehicle counts with Table 16's where they disagree by >1%.
+
+    The first release of the 2024 report's Table 1A held vehicle *occupants* in its 2024 vehicles
+    column (NJ: 120,307, exactly Table 14C's occupants); NYMTC's corrected release (Dec 2026) has
+    Table 16's 93,154. Table 16 agrees with Table 1A for every other year. Returns a line per
+    replaced value.
+    """
+    t16: dict[tuple[int, str], float] = {}
+    for r in vehicles:
+        if r['mode'] == 'Auto' and r['direction'] == 'entering' and r['time_period'] == '24hr':
+            k = (r['year'], r['sector'])
+            t16[k] = t16.get(k, 0) + r['passengers']
+    fixes = []
+    for rec in history:
+        if rec['group'] != 'vehicles':
+            continue
+        k = (rec['year'], rec['key'])
+        if k not in t16:
+            continue
+        thousands = round(t16[k] / 1000, 3)
+        if abs(rec['thousands'] - thousands) > 0.01 * thousands:
+            fixes.append(f"{rec['year']} {rec['key']}: Table 1A {rec['thousands']}k → Table 16 {thousands}k")
+            rec['thousands'] = thousands
+            rec['source'] = 'Table 16'
+    return fixes
+
+
+def load_employment(xl_path: Path) -> list[dict]:
+    """Parse Table 3: people entering the Hub (24 hours, 7–10 AM, 8–9 AM) and Hub jobs, by year."""
+    ws = read_excel(xl_path, sheet_name='Table3', header=None)
+    header_ri = cols = None
+    for ri in range(min(15, len(ws))):
+        labels = {ci: _label(c) for ci, c in enumerate(ws.iloc[ri])}
+        if 'YEAR' in labels.values():
+            header_ri = ri
+            year_col = next(ci for ci, lab in labels.items() if lab == 'YEAR')
+            cols = {
+                ci: field
+                for ci, lab in labels.items()
+                for prefix, field in EMPLOYMENT_COLUMNS.items()
+                if lab.startswith(prefix)
+            }
+            break
+    if header_ri is None or sorted(cols.values()) != sorted(EMPLOYMENT_COLUMNS.values()):
+        raise ValueError(f"Table 3 header not found in {xl_path} (columns: {cols})")
+    records = []
+    for ri in range(header_ri + 1, len(ws)):
+        yr = _number(ws.iloc[ri, year_col])
+        if yr is None or not 1900 < yr < 2100:
+            continue
+        rec = {'year': int(yr)}
+        for ci, field in cols.items():
+            v = _number(ws.iloc[ri, ci])
+            rec[field] = None if v is None else round(v)
+        records.append(rec)
+    return records
+
+
+def load_crowding(xl_path: Path) -> list[dict]:
+    """Parse Table 8: average floor space per passenger (sq ft) entering the Hub at 8–9 AM,
+    by sector and mode."""
+    ws = read_excel(xl_path, sheet_name='Table8', header=None)
+    cols: dict[int, int] = {}
+    sector = None
+    records = []
+    for ri in range(len(ws)):
+        row = list(ws.iloc[ri])
+        header = _year_columns(row)
+        if header:
+            cols = header
+            continue
+        label = next((_label(c) for c in row if isinstance(c, str) and c.strip()), '')
+        if label in CROWDING_SECTORS:
+            sector = CROWDING_SECTORS[label]
+            continue
+        values = {yr: _number(row[ci]) for ci, yr in cols.items()}
+        values = {yr: v for yr, v in values.items() if v is not None}
+        if not values:
+            continue
+        if label in CROWDING_STANDALONE:
+            rec_sector, mode = CROWDING_STANDALONE[label]
+        elif sector is not None and label in CROWDING_MODES:
+            rec_sector, mode = sector, CROWDING_MODES[label]
+        else:
+            raise ValueError(f"{xl_path.name} Table8 row {ri}: unrecognized label {label!r} (sector {sector})")
+        for yr, v in values.items():
+            records.append({'year': yr, 'sector': rec_sector, 'mode': mode, 'sq_ft': round(v, 2)})
+    return records
+
+
 @group()
 def cli():
     """Extract NYMTC Hub Bound Travel data."""
@@ -1824,6 +2055,37 @@ def extract(output_dir: str, years_filter: tuple[int, ...]):
         json.dump(all_detail, f, indent=2)
         f.write('\n')
     print(f"Wrote {len(all_detail)} AppendixIII detail records to {detail_path}")
+
+    # Appendix I time series. Tables 1A and 3 span every survey year, so the newest report's
+    # suffice; Table 8 spans 11 years per report, so merge them, newest report first.
+    appendix_i = appendix_i_files(years)
+    if not appendix_i:
+        raise FileNotFoundError("No Appendix I workbooks found")
+    newest_year, newest = appendix_i[0]
+
+    history = load_history(newest)
+    for fix in fix_history_vehicles(history, all_vehicles):
+        print(f"  Table1A {newest_year}: {fix}")
+    employment = load_employment(newest)
+
+    crowding: dict[tuple, dict] = {}
+    for year, xl_path in appendix_i:
+        records = load_crowding(xl_path)
+        new = [r for r in records if (r['year'], r['sector'], r['mode']) not in crowding]
+        for r in new:
+            crowding[(r['year'], r['sector'], r['mode'])] = r
+        print(f"  Table8 {year}: {len(records)} records ({len(new)} new)")
+
+    for name, records in [
+        ('history', history),
+        ('employment', employment),
+        ('crowding', sorted(crowding.values(), key=lambda r: (r['year'], r['sector'], r['mode']))),
+    ]:
+        path = join(output_dir, f'{name}.json')
+        with open(path, 'w') as f:
+            json.dump(records, f, indent=2)
+            f.write('\n')
+        print(f"Wrote {len(records)} {name} records to {path}")
 
 
 if __name__ == '__main__':

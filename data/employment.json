@@ -1,0 +1,240 @@
+[
+  {
+    "year": 1991,
+    "entries_24hr": 3331600,
+    "entries_peak_period": 1420300,
+    "entries_peak_hour": 652700,
+    "hub_jobs": 1858000
+  },
+  {
+    "year": 1992,
+    "entries_24hr": 3336000,
+    "entries_peak_period": 1404000,
+    "entries_peak_hour": 629400,
+    "hub_jobs": 1810000
+  },
+  {
+    "year": 1993,
+    "entries_24hr": 3330000,
+    "entries_peak_period": 1380800,
+    "entries_peak_hour": 622000,
+    "hub_jobs": 1805000
+  },
+  {
+    "year": 1994,
+    "entries_24hr": 3382500,
+    "entries_peak_period": 1396200,
+    "entries_peak_hour": 619800,
+    "hub_jobs": 1821000
+  },
+  {
+    "year": 1995,
+    "entries_24hr": 3410200,
+    "entries_peak_period": 1384100,
+    "entries_peak_hour": 616500,
+    "hub_jobs": 1828000
+  },
+  {
+    "year": 1996,
+    "entries_24hr": 3455700,
+    "entries_peak_period": 1403800,
+    "entries_peak_hour": 629600,
+    "hub_jobs": 1850000
+  },
+  {
+    "year": 1997,
+    "entries_24hr": 3545460,
+    "entries_peak_period": 1412700,
+    "entries_peak_hour": 638100,
+    "hub_jobs": 1879600
+  },
+  {
+    "year": 1998,
+    "entries_24hr": 3670000,
+    "entries_peak_period": 1415000,
+    "entries_peak_hour": 630900,
+    "hub_jobs": 1940000
+  },
+  {
+    "year": 1999,
+    "entries_24hr": 3790000,
+    "entries_peak_period": null,
+    "entries_peak_hour": null,
+    "hub_jobs": 2005000
+  },
+  {
+    "year": 2000,
+    "entries_24hr": 3840000,
+    "entries_peak_period": 1524000,
+    "entries_peak_hour": 661680,
+    "hub_jobs": 2152000
+  },
+  {
+    "year": 2001,
+    "entries_24hr": 3471000,
+    "entries_peak_period": 1367200,
+    "entries_peak_hour": 593500,
+    "hub_jobs": 2128000
+  },
+  {
+    "year": 2002,
+    "entries_24hr": 3658919,
+    "entries_peak_period": 1461540,
+    "entries_peak_hour": 633000,
+    "hub_jobs": 1971000
+  },
+  {
+    "year": 2003,
+    "entries_24hr": 3620813,
+    "entries_peak_period": 1384803,
+    "entries_peak_hour": 602987,
+    "hub_jobs": 2010000
+  },
+  {
+    "year": 2004,
+    "entries_24hr": 3682207,
+    "entries_peak_period": 1372142,
+    "entries_peak_hour": 598138,
+    "hub_jobs": 2064000
+  },
+  {
+    "year": 2005,
+    "entries_24hr": 3568742,
+    "entries_peak_period": 1345676,
+    "entries_peak_hour": 574161,
+    "hub_jobs": 2217000
+  },
+  {
+    "year": 2006,
+    "entries_24hr": 3599747,
+    "entries_peak_period": 1326241,
+    "entries_peak_hour": 569355,
+    "hub_jobs": 2241000
+  },
+  {
+    "year": 2007,
+    "entries_24hr": 3739966,
+    "entries_peak_period": 1459848,
+    "entries_peak_hour": 639984,
+    "hub_jobs": 2265000
+  },
+  {
+    "year": 2008,
+    "entries_24hr": 3798984,
+    "entries_peak_period": 1445679,
+    "entries_peak_hour": 633704,
+    "hub_jobs": 2288477
+  },
+  {
+    "year": 2009,
+    "entries_24hr": 3598327,
+    "entries_peak_period": 1327128,
+    "entries_peak_hour": 575127,
+    "hub_jobs": 2275090
+  },
+  {
+    "year": 2010,
+    "entries_24hr": 3688432,
+    "entries_peak_period": 1352456,
+    "entries_peak_hour": 580733,
+    "hub_jobs": 2259803
+  },
+  {
+    "year": 2011,
+    "entries_24hr": 3661557,
+    "entries_peak_period": 1367959,
+    "entries_peak_hour": 593517,
+    "hub_jobs": 1898000
+  },
+  {
+    "year": 2012,
+    "entries_24hr": 3754511,
+    "entries_peak_period": 1397355,
+    "entries_peak_hour": 600132,
+    "hub_jobs": 1910000
+  },
+  {
+    "year": 2013,
+    "entries_24hr": 3816493,
+    "entries_peak_period": 1422360,
+    "entries_peak_hour": 622269,
+    "hub_jobs": 1943000
+  },
+  {
+    "year": 2014,
+    "entries_24hr": 3821297,
+    "entries_peak_period": 1426496,
+    "entries_peak_hour": 611738,
+    "hub_jobs": 1943000
+  },
+  {
+    "year": 2015,
+    "entries_24hr": 3930753,
+    "entries_peak_period": 1451984,
+    "entries_peak_hour": 625817,
+    "hub_jobs": 1954000
+  },
+  {
+    "year": 2016,
+    "entries_24hr": 3909998,
+    "entries_peak_period": 1448039,
+    "entries_peak_hour": 625878,
+    "hub_jobs": 1970000
+  },
+  {
+    "year": 2017,
+    "entries_24hr": 3885608,
+    "entries_peak_period": 1433954,
+    "entries_peak_hour": 615885,
+    "hub_jobs": 2162000
+  },
+  {
+    "year": 2018,
+    "entries_24hr": 3841968,
+    "entries_peak_period": 1420851,
+    "entries_peak_hour": 614967,
+    "hub_jobs": 2170000
+  },
+  {
+    "year": 2019,
+    "entries_24hr": 3855708,
+    "entries_peak_period": 1443555,
+    "entries_peak_hour": 619503,
+    "hub_jobs": 2177000
+  },
+  {
+    "year": 2020,
+    "entries_24hr": 1688304,
+    "entries_peak_period": 444871,
+    "entries_peak_hour": 166395,
+    "hub_jobs": 2185000
+  },
+  {
+    "year": 2021,
+    "entries_24hr": 2365417,
+    "entries_peak_period": 714775,
+    "entries_peak_hour": 288520,
+    "hub_jobs": 2008452
+  },
+  {
+    "year": 2022,
+    "entries_24hr": 2776385,
+    "entries_peak_period": 920123,
+    "entries_peak_hour": 385538,
+    "hub_jobs": 2060528
+  },
+  {
+    "year": 2023,
+    "entries_24hr": 2899287,
+    "entries_peak_period": 944168,
+    "entries_peak_hour": 380082,
+    "hub_jobs": 2073373
+  },
+  {
+    "year": 2024,
+    "entries_24hr": 3194976,
+    "entries_peak_period": 1070426,
+    "entries_peak_hour": 452075,
+    "hub_jobs": 2086218
+  }
+]

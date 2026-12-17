@@ -186,6 +186,19 @@ Notes:
 - Section A detail (bus routes by corridor/operator) extracted: 28,512 records, 51 facilities.
 - Cross-validated: subway passengers sum matches Table 24 and III summary (280,381 at 8am 2024).
 
+### Phase 4: AppendixI (long-run history, jobs, crowding) ✅
+
+One Appendix I workbook per report year (`DM_TDS_Hub_Bound_Travel_AppendixI_<year>.xlsx`, 2014–2024). Unlike Appendix II, each table is a multi-year series, so the newest workbook covers most of it:
+
+- **Table 1A → `history.json`**: 24hr persons entering by mode and by sector, and motor vehicles by sector, 1932–2024, in survey years only (every 3–8 years until 1980, annual since 1992). Split over five sheets `Table1A (1)`…`(5)`; value and share columns side by side, and only the values are kept. Records: `{year, group: "mode" | "sector" | "vehicles", key, thousands}`; no totals (sum the keys).
+  - Mode keys: Auto, Bus, Trolley, Tram, Subway, Rail, Ferry, Bike. NYMTC's "TROLLEY/TRAM" row is streetcars until they ended (1957) and the Roosevelt Island Tramway from its 1976 opening, so it's split at 1976.
+  - Sector keys: `60th_street`, `brooklyn`, `queens`, `nj`, `staten_island`, `roosevelt_island`.
+  - Year-header rows need ≥3 year cells and no other numbers, so data rows holding year-like counts (1913, 1970) aren't taken as headers.
+  - The first 2024 release had persons in the 2024 vehicles column; the corrected release (Dec 2026) fixed it. `fix_history_vehicles` compares each year's vehicles with Table 16's entering 24hr Auto sums and takes Table 16's (tagged `source: "Table 16"`) where they differ by >1%. `2024/` still holds the first release, so this currently replaces the four 2024 sector values (sum 619k, matching the corrected release's total); with the corrected workbook it would change nothing.
+  - Still wrong in the corrected release (not used, since we drop totals): the 2023 motor-vehicle total (699,294, vs. 629,889 summed) and the 2023 persons-by-sector total (2,904,439, vs. 2,899,287).
+- **Table 3 → `employment.json`**: `{year, entries_24hr, entries_peak_period, entries_peak_hour, hub_jobs}`, 1991–2024. 1999's peak values are blank. NYMTC changed its jobs source in 2011, and jobs since 2021 are forecasts.
+- **Table 8 → `crowding.json`**: 8–9 AM sq ft per transit rider, `{year, sector, mode, sq_ft}`. Each report covers 11 years, so reports are merged newest-first for 2004–2024. Across overlapping reports, only 2 of 398 values were revised (2013 60th St Bus and All); the newest wins.
+
 ## Data quality
 
 ### isna-mask verification (existing, extend)
@@ -231,6 +244,9 @@ Sector values: `60th_street`, `brooklyn`, `queens`, `nj`, `staten_island`.
 | `peak_accumulation.json` | 148 |
 | `appendix_iii.json` | 17,606 |
 | `appendix_iii_detail.json` | 102,581 |
-| **Total** | **133,113** |
+| `history.json` | 809 |
+| `employment.json` | 34 |
+| `crowding.json` | 398 |
+| **Total** | **134,354** |
 
 All files served as static JSON imports in the web app.

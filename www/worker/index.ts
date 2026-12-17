@@ -92,6 +92,16 @@ export function resolveOgMeta(url: URL, version: string): OgMeta {
     }
   }
 
+  if (/^\/history\/?$/.test(url.pathname)) {
+    return {
+      title: `History — ${SITE_TITLE}`,
+      description: `People entering Manhattan's Central Business District by mode and sector since 1932, jobs vs. entries since 1991, and transit crowding since 2004. ${SOURCE}`,
+      url: pageUrl,
+      image: staticImage,
+      imageAlt: STATIC_IMAGE_ALT,
+    }
+  }
+
   const params = url.searchParams
   const page: OgPage = /^\/nyc\/?$/.test(url.pathname) ? 'nyc' : 'index'
   const view = ogView(page, params)
