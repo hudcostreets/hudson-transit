@@ -1,4 +1,4 @@
-import { useMemo, useCallback, useEffect, useRef } from 'react'
+import { useMemo, useCallback, useRef } from 'react'
 import { Plot } from 'pltly/react'
 import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState, codeParam } from 'use-prms'
@@ -11,6 +11,7 @@ import { mobileSafeConfig, mobileSafeLayout } from 'pltly/mobile'
 import type { PlotTheme } from 'pltly/plotly'
 import type { CrossingRecord, ViewMode, Direction, TimePeriod, Granularity } from '../lib/types'
 import { COLOR_SCHEMES } from '../lib/colors'
+import { themeParam } from '../lib/theme'
 import { filterCrossings, crossingSeriesArrays, aggregateByMode, toPercentages } from '../lib/transform'
 import { repelLabels } from 'pltly/plotly'
 import type { RepelPoint, RepelObstacle } from 'pltly/plotly'
@@ -51,10 +52,6 @@ const annParam: Param<boolean> = {
   decode: (e) => e === undefined,
 }
 
-type Theme = 'dark' | 'light' | 'system'
-const themeParam = codeParam<Theme>('dark', [
-  ['dark', 'd'], ['light', 'l'], ['system', 's'],
-])
 const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
   { value: 'scatter', label: <BubbleIcon />, tooltip: 'Bubble chart' },
   { value: 'bar', label: '#', tooltip: 'Grouped bars' },
@@ -122,14 +119,9 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
   const [granularity, setGranularity] = useUrlState('g', granParam)
   const [showAnnotations, setShowAnnotations] = useUrlState('A', annParam)
   const [schemeName, setSchemeName] = useUrlState('s', schemeParam)
-  const [theme, setTheme] = useUrlState('T', themeParam)
+  const [theme] = useUrlState('T', themeParam)
   const colors = COLOR_SCHEMES.find(s => s.name === schemeName) ?? COLOR_SCHEMES[0]
   const { ref, width } = useContainerWidth()
-
-  // Sync theme to <html> data-theme attribute
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
 
   const TIMES: TimePeriod[] = ['peak_1hr', 'peak_period', '24hr']
 
@@ -150,10 +142,6 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
     const delta = reverse ? names.length - 1 : 1
     setSchemeName(names[(names.indexOf(schemeName) + delta) % names.length])
   }, [schemeName, setSchemeName])
-  const THEMES: Theme[] = ['dark', 'light', 'system']
-  const cycleTheme = useCallback(() => {
-    setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])
-  }, [theme, setTheme])
 
   useActions({
     'view:scatter': { label: 'Bubble view', group: 'View', defaultBindings: ['1'], handler: () => setView('scatter') },
@@ -166,7 +154,6 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
     'ann:toggle': { label: 'Toggle annotations', group: 'Controls', defaultBindings: ['a'], handler: toggleAnnotations },
     'scheme:cycle': { label: 'Cycle color scheme', group: 'Controls', defaultBindings: ['c'], handler: () => cycleScheme() },
     'scheme:cycle-rev': { label: 'Cycle color scheme (reverse)', group: 'Controls', defaultBindings: ['shift+c'], handler: () => cycleScheme(true) },
-    'theme:cycle': { label: 'Cycle theme', group: 'Controls', defaultBindings: ['shift+t'], handler: cycleTheme },
   })
 
   const filtered = useMemo(

@@ -149,6 +149,64 @@ body {
   a { color: var(--link); }
 }
 
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+
+  .brand {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav.pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    font-size: 0.9rem;
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+    [aria-current] {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 2px solid var(--toggle-active-bg);
+    }
+  }
+}
+
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chart-notes {
+  max-width: 46rem;
+  margin: 0.5rem auto 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  summary {
+    cursor: pointer;
+    text-align: center;
+    color: var(--link);
+  }
+  strong { color: var(--text); }
+  ul { padding-left: 1.25rem; }
+}
+
 main {
   display: flex;
   flex-direction: column;

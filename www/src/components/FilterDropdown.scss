@@ -1,0 +1,117 @@
+.filter-dropdown {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+
+  summary {
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--toggle-border);
+    border-radius: 4px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-size: 0.85rem;
+    user-select: none;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: ' \25BE';
+      font-size: 0.8em;
+    }
+    &:hover { background: var(--toggle-hover); }
+  }
+  &[open] summary::after { content: ' \25B4'; }
+  &.filtered summary {
+    border-color: var(--toggle-active-bg);
+    color: var(--text);
+  }
+  &.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+// Positioned by `@floating-ui`
+.filter-list {
+  z-index: 1000;
+  background: var(--bg-surface);
+  border: 1px solid var(--toggle-border);
+  border-radius: 4px;
+  padding: 0.3em 0;
+  min-width: 190px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  text-align: left;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2em 0.5em;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  input:disabled { cursor: default; }
+
+  .select-all {
+    border-bottom: 1px solid var(--toggle-border);
+    margin-bottom: 0.3em;
+    padding-bottom: 0.3em;
+  }
+  .color-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    &.solo-target {
+      cursor: pointer;
+      &:hover {
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+      }
+    }
+  }
+  .dropdown-row {
+    display: flex;
+    align-items: center;
+    padding-right: 0.4em;
+    &:hover {
+      background: var(--toggle-hover);
+      .solo-link { opacity: 1; }
+    }
+    label {
+      flex: 1;
+    }
+  }
+  .solo-link {
+    opacity: 0;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    background: var(--toggle-bg);
+    &:hover {
+      color: var(--text);
+      background: var(--toggle-active-bg);
+    }
+  }
+  // Touch and narrow screens can't hover to reveal "only"
+  @media (hover: none), (max-width: 600px) {
+    .solo-link { opacity: 1; }
+  }
+  .group-section:not(:last-child) {
+    border-bottom: 1px solid var(--toggle-border);
+    padding-bottom: 0.2em;
+    margin-bottom: 0.2em;
+  }
+  .group-heading {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0.2em 0.5em 0;
+  }
+}

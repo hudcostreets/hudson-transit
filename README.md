@@ -67,11 +67,13 @@ On [`/history`][history-live]:
 
 | Chart | Description | Controls |
 |-------|-------------|----------|
-| **People entering the Hub, 1932–2024** | Stacked area of 24hr entries, with NYMTC's survey years ticked along the bottom | By mode / by sector / motor vehicles, total vs. % |
-| **Jobs vs. people entering** | Jobs and entries (24hr, 7–10 AM, 8–9 AM) indexed to 2019; jobs since 2021 are NYMTC forecasts | (annotated, no toggles) |
-| **Room per rider** | 8–9 AM sq ft per transit rider by sector, or by mode within a sector | Sectors / NJ / 60th St / Brooklyn / Queens |
+| **People entering the Hub, 1932–2024** | Stacked area of 24hr entries; survey years ticked along the bottom, the spans between them faded. Expandable notes on methods and history | By mode / by sector / motor vehicles, total vs. % |
+| **Jobs vs. people entering / leaving** | Jobs and crossings (24hr, AM or PM peak period and hour) indexed to 2019; jobs since 2021 are NYMTC forecasts; 1999's peak counts were lost on 9/11 | Entering (Table 3, 1991–) / leaving (Table 21A, 2012–) |
+| **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits in a band above an axis break | By sector / by mode, sector and mode filters |
 
 Plotly charts support legend hover highlight and click-to-solo via [pltly]; the flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top.
+
+Every page has a header linking the others, and keyboard actions via [use-kbd]: `g j` / `g s` / `g h` / `g f` go to NJ crossings / all sectors / history / data, `shift+t` cycles the theme, and each chart registers its own (e.g. `c b`: room per rider on buses, by sector). `⌘K` opens the command palette; `?` lists all bindings.
 
 ## Extraction
 
@@ -119,6 +121,7 @@ Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT]
 [history-live]: https://hbt.hccs.dev/history
 [Plotly.js]: https://plotly.com/javascript/
 [pltly]: https://github.com/runsascoded/pltly
+[use-kbd]: https://github.com/runsascoded/use-kbd
 [MapLibre GL]: https://maplibre.org/
 [geo-sankey]: https://github.com/runsascoded/geo-sankey
 [`specs/extraction.md`]: specs/done/extraction.md

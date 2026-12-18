@@ -1,4 +1,4 @@
-import { HotkeysProvider, LookupModal, Omnibar, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
+import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
 import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
 import crossingsData from './data/crossings.json'
@@ -27,6 +27,8 @@ import NycFlowMap from './components/NycFlowMap'
 import HistoryChart from './components/HistoryChart'
 import JobsChart from './components/JobsChart'
 import CrowdingChart from './components/CrowdingChart'
+import { SiteActions, SiteHeader } from './components/SiteNav'
+import { PAGES, pageOf } from './lib/pages'
 import { SDTooltipRenderer } from './components/Tooltip'
 import './App.scss'
 
@@ -75,23 +77,16 @@ const sdActions: SpeedDialAction[] = [
   },
 ]
 
-type Page = 'index' | 'nyc' | 'history'
-const page: Page = /^\/nyc\/?$/.test(location.pathname) ? 'nyc'
-  : /^\/history\/?$/.test(location.pathname) ? 'history'
-  : 'index'
-
-const PAGES: { page: Page, href: string, label: string }[] = [
-  { page: 'index', href: '/', label: 'NJ crossings' },
-  { page: 'nyc', href: '/nyc', label: 'All sectors' },
-  { page: 'history', href: '/history', label: 'History' },
-]
+const page = pageOf(location.pathname)
 const clean = new URLSearchParams(location.search).has('clean')
 
 function App() {
   return (
     <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => (m as any).default ?? m)} deferAutoMargin>
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
+      <SiteActions />
       <div className="app">
+        {!clean && <SiteHeader page={page} />}
         <main>
           {/* `/` shows the NJ-only headline charts; `/nyc` shows the
               all-sector views; `/history` the long-run series (Appendix I).
@@ -136,7 +131,7 @@ function App() {
               <HistoryChart data={history} />
             </section>
             <section id="jobs">
-              <JobsChart data={employment} />
+              <JobsChart data={employment} hourly={hourly} />
             </section>
             <section id="crowding">
               <CrowdingChart data={crowding} />
@@ -160,6 +155,7 @@ function App() {
         </footer>
       </div>
       <Omnibar />
+      <SequenceModal />
       <ShortcutsModal editable />
       <LookupModal />
       {!clean && <SpeedDial actions={sdActions} chevronMode="badge" TooltipRenderer={SDTooltipRenderer} />}

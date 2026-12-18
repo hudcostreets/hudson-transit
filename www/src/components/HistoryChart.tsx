@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
-import type { Annotations, Layout, PlotData } from 'plotly.js'
+import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
+import { useActions } from 'use-kbd'
 import { codeParam, useUrlState } from 'use-prms'
 import type { HistoryRecord } from '../lib/history-types'
 import { MODE_COLORS } from '../lib/mode-share-colors'
@@ -60,6 +61,16 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
 
+  useActions({
+    'history:by-mode': { label: 'History: people by mode', group: 'History', defaultBindings: ['h m'], handler: () => setBy('mode') },
+    'history:by-sector': { label: 'History: people by sector', group: 'History', defaultBindings: ['h s'], handler: () => setBy('sector') },
+    'history:vehicles': { label: 'History: motor vehicles by sector', group: 'History', defaultBindings: ['h v'], handler: () => setBy('vehicles') },
+    'history:units': {
+      label: 'History: toggle totals / %', group: 'History', keywords: ['percent', 'share'], defaultBindings: ['h p'],
+      handler: () => setUnits(units === 'pct' ? 'count' : 'pct'),
+    },
+  })
+
   const group = by === 'vehicles' ? 'vehicles' : by
   const seriesDefs = by === 'mode' ? MODE_SERIES : SECTOR_SERIES
   const noun = by === 'vehicles' ? 'Vehicles' : 'People'
@@ -95,7 +106,15 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     return { years, traces, totals }
   }, [data, group, seriesDefs, units])
 
-  // Survey years are irregular before 1992: mark them along the bottom.
+  // Survey years are irregular before 1992: mark them along the bottom, and fade the spans between
+  // them, where the areas are straight lines between counts. Each survey year keeps a full-strength
+  // strip a year wide.
+  const gapShapes: Partial<Shape>[] = years.slice(1).flatMap((y, i) => y - years[i] > 1
+    ? [{
+      type: 'rect', xref: 'x', yref: 'paper', x0: years[i] + 0.5, x1: y - 0.5, y0: 0, y1: 1,
+      fillcolor: theme.bg, opacity: 0.6, line: { width: 0 }, layer: 'above',
+    }]
+    : [])
   const surveyTicks: Partial<PlotData> = {
     type: 'scatter',
     x: years,
@@ -151,6 +170,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
       font: { color: theme.font, size: 11 },
     },
     annotations,
+    shapes: gapShapes,
     margin: { t: 30, r: 15, b: 50, l: narrow ? 50 : 65 },
     autosize: true,
     showlegend: true,
@@ -168,7 +188,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
         {by === 'vehicles' ? 'Motor vehicles' : 'People'} entering the <Abbr title="NYMTC's term for Manhattan's Central Business District, below 60th St">Hub</Abbr>, {years[0]}&ndash;{years[years.length - 1]}
       </h2>
       <p className="chart-subtitle">
-        24 hours on a fall business day, in NYMTC&rsquo;s survey years (ticks along the bottom)
+        24 hours on a fall business day. Ticks along the bottom mark the years with counts; the faded spans between them are straight lines, not data.
       </p>
       <Plot
         data={[...traces, surveyTicks]}
@@ -179,6 +199,37 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
         <Toggle options={BY_OPTIONS} value={by} onChange={setBy} />
         <Toggle options={UNITS_OPTIONS} value={units} onChange={setUnits} />
       </div>
+      <HistoryNotes />
     </div>
+  )
+}
+
+/** Methodology and history, from the 2024 report's "History" section and Appendix I's notes. Figures
+ *  are Table 1A's, as charted above. */
+function HistoryNotes() {
+  return (
+    <details className="chart-notes">
+      <summary>About these counts: methods and history, 1924&ndash;2024</summary>
+      <p>
+        Each year&rsquo;s figure counts everyone who crossed into Manhattan below 60th Street on a typical fall business day (in 2024, mostly October 16): by subway, commuter rail, bus, car, taxi, truck, ferry, tram and bicycle.
+        NYMTC compiles it from counts by the agencies that run each crossing (MTA, NJ Transit, the Port Authority, NYC DOT, Amtrak and others).
+        Sectors are where people crossed into the Hub, not where their trips began.
+      </p>
+      <ul>
+        <li><strong>1924:</strong> the Regional Plan Association ran the first survey, and its report named the district &ldquo;the Hub.&rdquo;</li>
+        <li><strong>Until 1963:</strong> surveys came every eight years. The Tri-State Regional Planning Commission then took over, and published every year from 1971.</li>
+        <li><strong>Since 1982:</strong> NYMTC has sponsored and published it. Its long-run table (Table 1A) starts in 1932 and has only some years before 1992, the gaps faded above.</li>
+        <li><strong>1999:</strong> NYMTC lost its files and databases on September 11, 2001, so 1999 survives only in part. Its all-day totals are here, but no peak-hour counts (see the jobs chart below).</li>
+      </ul>
+      <p>
+        NYMTC cautions that collection methods and standards have changed over the years, so compare across decades with care.
+        Modes come and go too: trolleys last appear in 1956, the Roosevelt Island tram from 1980, and bicycles from 1997.
+      </p>
+      <p>
+        <strong>The long view.</strong> 1948&rsquo;s 3.69 million entries weren&rsquo;t surpassed until 1999; the low was 1975&rsquo;s 3.01 million.
+        Between 1948 and 1980, subway entries fell by a third (2.39 to 1.58 million) while cars, taxis and trucks carried more people (0.66 to 0.93 million, peaking at 1.32 million in 1998).
+        The record is 2015&rsquo;s 3.93 million. In 2024, 1.76 million people came in by subway, about as many as in 1932.
+      </p>
+    </details>
   )
 }
