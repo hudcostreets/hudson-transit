@@ -150,7 +150,7 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
     'view:recovery': { label: 'Recovery view', group: 'View', defaultBindings: ['4'], handler: () => setView('recovery') },
     'dir:toggle': { label: 'Toggle direction', group: 'Controls', defaultBindings: ['d'], handler: toggleDirection },
     'time:cycle': { label: 'Cycle time period', group: 'Controls', defaultBindings: ['t'], handler: cycleTime },
-    'gran:toggle': { label: 'Toggle granularity', group: 'Controls', defaultBindings: ['g'], handler: toggleGranularity },
+    'gran:toggle': { label: 'Toggle granularity (crossing / mode)', group: 'Controls', defaultBindings: ['m'], handler: toggleGranularity },
     'ann:toggle': { label: 'Toggle annotations', group: 'Controls', defaultBindings: ['a'], handler: toggleAnnotations },
     'scheme:cycle': { label: 'Cycle color scheme', group: 'Controls', defaultBindings: ['c'], handler: () => cycleScheme() },
     'scheme:cycle-rev': { label: 'Cycle color scheme (reverse)', group: 'Controls', defaultBindings: ['shift+c'], handler: () => cycleScheme(true) },

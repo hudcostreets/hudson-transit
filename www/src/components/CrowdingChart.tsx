@@ -75,6 +75,8 @@ const sectorsParam: Param<SectorKey[]> = {
     ? MAIN_SECTORS
     : SECTORS.filter(s => e.includes(SECTOR_CODES[s])),
 }
+/** `c <key>` shows one sector by mode; Brooklyn takes `k`, since `c b` is buses. */
+const SECTOR_KEYS: Partial<Record<SectorKey, string>> = { nj: 'j', '60th_street': '6', brooklyn: 'k', queens: 'q' }
 const modesParam = codesParam<ModeKey>(MODES, { subway: 's', rail: 'r', bus: 'b', ferry: 'f', tram: 't' })
 const groupByParam = codeParam<GroupBy>('sector', [['sector', 's'], ['mode', 'm']])
 
@@ -165,7 +167,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     ...Object.fromEntries(MAIN_SECTORS.map(s => [`crowding:sector-${s}`, {
       label: `Room per rider: ${SECTOR_INFO[s].label}, by mode`,
       group: 'Room per rider',
-      defaultBindings: [`c ${SECTOR_CODES[s]}`],
+      defaultBindings: [`c ${SECTOR_KEYS[s]}`],
       handler: preset('mode', [s], MODES),
     }])),
   })
