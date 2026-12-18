@@ -3,7 +3,7 @@ import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import { useActions } from 'use-kbd'
-import { codeParam, useUrlState } from 'use-prms'
+import { codeParam, floatParam, useUrlState } from 'use-prms'
 import type { HistoryRecord } from '../lib/history-types'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
@@ -52,11 +52,15 @@ const SECTOR_SERIES: Series[] = [
   { label: 'Staten Is. & Roosevelt Is.', color: '#8c8c8c', keys: ['staten_island', 'roosevelt_island'] },
 ]
 
+/** How much of the stacked areas shows between survey years: 1 = no fade, 0 = hidden. */
+const gapParam = floatParam({ default: 0.4, encoding: 'string', decimals: 2 })
+
 const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 
 export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const [by, setBy] = useUrlState('by', byParam)
   const [units, setUnits] = useUrlState('u', unitsParam)
+  const [gapShow, setGapShow] = useUrlState('gv', gapParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
@@ -109,10 +113,10 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   // Survey years are irregular before 1992: mark them along the bottom, and fade the spans between
   // them, where the areas are straight lines between counts. Each survey year keeps a full-strength
   // strip a year wide.
-  const gapShapes: Partial<Shape>[] = years.slice(1).flatMap((y, i) => y - years[i] > 1
+  const gapShapes: Partial<Shape>[] = gapShow >= 1 ? [] : years.slice(1).flatMap((y, i) => y - years[i] > 1
     ? [{
       type: 'rect', xref: 'x', yref: 'paper', x0: years[i] + 0.5, x1: y - 0.5, y0: 0, y1: 1,
-      fillcolor: theme.bg, opacity: 0.6, line: { width: 0 }, layer: 'above',
+      fillcolor: theme.bg, opacity: 1 - gapShow, line: { width: 0 }, layer: 'above',
     }]
     : [])
   const surveyTicks: Partial<PlotData> = {
@@ -195,9 +199,18 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
         layout={layout}
         style={{ height: narrow ? 420 : 520 }}
       />
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
+      <div className="chart-controls">
         <Toggle options={BY_OPTIONS} value={by} onChange={setBy} />
         <Toggle options={UNITS_OPTIONS} value={units} onChange={setUnits} />
+        <label className="slider-control">
+          <span>Gap years</span>
+          <input
+            type="range" min={0} max={1} step={0.05}
+            value={gapShow}
+            onChange={e => setGapShow(parseFloat(e.target.value))}
+          />
+          <span className="slider-value">{Math.round(gapShow * 100)}%</span>
+        </label>
       </div>
       <HistoryNotes />
     </div>

@@ -191,6 +191,23 @@ body {
   margin-top: 8px;
 }
 
+.slider-control {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  input {
+    width: 100px;
+  }
+  .slider-value {
+    min-width: 2.5em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .chart-notes {
   max-width: 46rem;
   margin: 0.5rem auto 0;
