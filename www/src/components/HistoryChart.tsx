@@ -53,7 +53,7 @@ const SECTOR_SERIES: Series[] = [
 ]
 
 /** How much of the stacked areas shows between survey years: 1 = no fade, 0 = hidden. */
-const gapParam = floatParam({ default: 0.4, encoding: 'string', decimals: 2 })
+const gapParam = floatParam({ default: 0.2, encoding: 'string', decimals: 2 })
 
 const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 

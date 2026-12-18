@@ -69,7 +69,7 @@ On [`/history`][history-live]:
 |-------|-------------|----------|
 | **People entering the Hub, 1932–2024** | Stacked area of 24hr entries; survey years ticked along the bottom, the spans between them faded. Expandable notes on methods and history | By mode / by sector / motor vehicles, total vs. % |
 | **Jobs vs. people entering / leaving** | Jobs and crossings (24hr, AM or PM peak period and hour) indexed to 2019; jobs since 2021 are NYMTC forecasts; 1999's peak counts were lost on 9/11 | Entering (Table 3, 1991–) / leaving (Table 21A, 2012–) |
-| **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits in a band above an axis break | By sector / by mode, sector and mode filters |
+| **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits above an axis break (same scale on both sides), or off the top | By sector / by mode, sector and mode filters, axis break / clip 2020 |
 
 Plotly charts support legend hover highlight and click-to-solo via [pltly]; the flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top.
 
