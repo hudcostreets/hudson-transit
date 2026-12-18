@@ -706,13 +706,28 @@ def load_hourly_totals(year: int, year_dir: Path, table: str, measure: str):
                 pass
         if len(found_years) >= 2:
             years_row = ri
-            # Each year has 3 columns: inbound, outbound, total
-            for ci, y in found_years:
-                year_cols[y] = (ci, ci + 1, ci + 2)
             break
 
     if years_row is None:
         raise ValueError(f"Could not find year headers in {table} for {year}")
+
+    # Each year spans 3 columns (INBOUND, OUTBOUND, TOTAL). Its label sits over INBOUND through
+    # the 2022 report, and over OUTBOUND from 2023, so anchor on the INBOUND headers instead.
+    hdr = next(
+        (
+            [_label(c) for c in ws.iloc[ri]]
+            for ri in range(years_row + 1, min(years_row + 3, len(ws)))
+            if 'INBOUND' in [_label(c) for c in ws.iloc[ri]]
+        ),
+        None,
+    )
+    if hdr is None:
+        raise ValueError(f"No INBOUND header under the years in {table} for {year}")
+    for ci, y in found_years:
+        in_col = max((c for c, lab in enumerate(hdr) if lab == 'INBOUND' and c <= ci), default=None)
+        if in_col is None or hdr[in_col + 1:in_col + 3] != ['OUTBOUND', 'TOTAL']:
+            raise ValueError(f"No INBOUND/OUTBOUND/TOTAL columns under {y} in {table} for {year}")
+        year_cols[y] = (in_col, in_col + 1, in_col + 2)
 
     # Find data start: first row after years_row with an hour value
     data_start = None

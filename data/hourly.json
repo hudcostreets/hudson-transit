@@ -4229,7 +4229,7 @@
     "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 50004
+    "persons": 22672
   },
   {
     "year": 2023,
@@ -4237,751 +4237,751 @@
     "direction": "leaving",
     "category": "total_persons",
     "key": "all",
-    "persons": 72676
+    "persons": 50004
   },
   {
     "year": 2023,
     "hour": 1,
     "direction": "entering",
+    "category": "total_persons",
+    "key": "all",
+    "persons": 13433
+  },
+  {
+    "year": 2023,
+    "hour": 1,
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 24351
   },
   {
     "year": 2023,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 37784
+    "persons": 10082
   },
   {
     "year": 2023,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 14246
   },
   {
     "year": 2023,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 24328
+    "persons": 11156
   },
   {
     "year": 2023,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 11030
   },
   {
     "year": 2023,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 22186
+    "persons": 25110
   },
   {
     "year": 2023,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 15418
   },
   {
     "year": 2023,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 40528
+    "persons": 84775
   },
   {
     "year": 2023,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 38066
   },
   {
     "year": 2023,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 122841
+    "persons": 179967
   },
   {
     "year": 2023,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 80366
   },
   {
     "year": 2023,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 260333
+    "persons": 304698
   },
   {
     "year": 2023,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 118068
   },
   {
     "year": 2023,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 422766
+    "persons": 380082
   },
   {
     "year": 2023,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 122300
   },
   {
     "year": 2023,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 502382
+    "persons": 259388
   },
   {
     "year": 2023,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 102856
   },
   {
     "year": 2023,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 362244
+    "persons": 159209
   },
   {
     "year": 2023,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 87439
   },
   {
     "year": 2023,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 246648
+    "persons": 125781
   },
   {
     "year": 2023,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 87463
   },
   {
     "year": 2023,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 213244
+    "persons": 117424
   },
   {
     "year": 2023,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 95473
   },
   {
     "year": 2023,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 212897
+    "persons": 119139
   },
   {
     "year": 2023,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 112272
   },
   {
     "year": 2023,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 231411
+    "persons": 130843
   },
   {
     "year": 2023,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 145710
   },
   {
     "year": 2023,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 276553
+    "persons": 144965
   },
   {
     "year": 2023,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 192677
   },
   {
     "year": 2023,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 337642
+    "persons": 159483
   },
   {
     "year": 2023,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 270380
   },
   {
     "year": 2023,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 429863
+    "persons": 169146
   },
   {
     "year": 2023,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 360482
   },
   {
     "year": 2023,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 529628
+    "persons": 142582
   },
   {
     "year": 2023,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 285397
   },
   {
     "year": 2023,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 427979
+    "persons": 99283
   },
   {
     "year": 2023,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 189933
   },
   {
     "year": 2023,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 289216
+    "persons": 77309
   },
   {
     "year": 2023,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 149014
   },
   {
     "year": 2023,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 226323
+    "persons": 63865
   },
   {
     "year": 2023,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 122822
   },
   {
     "year": 2023,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 186687
+    "persons": 59333
   },
   {
     "year": 2023,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 112108
   },
   {
     "year": 2023,
-    "hour": 22,
-    "direction": "leaving",
+    "hour": 23,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 171441
+    "persons": 39562
   },
   {
     "year": 2023,
     "hour": 23,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 78668
   },
   {
-    "year": 2023,
-    "hour": 23,
-    "direction": "leaving",
+    "year": 2024,
+    "hour": 0,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 118230
+    "persons": 25448
   },
   {
     "year": 2024,
     "hour": 0,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 55442
   },
   {
     "year": 2024,
-    "hour": 0,
-    "direction": "leaving",
+    "hour": 1,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 80890
+    "persons": 13583
   },
   {
     "year": 2024,
     "hour": 1,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 24807
   },
   {
     "year": 2024,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 38390
+    "persons": 9157
   },
   {
     "year": 2024,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 14078
   },
   {
     "year": 2024,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 23235
+    "persons": 10451
   },
   {
     "year": 2024,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 11083
   },
   {
     "year": 2024,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 21534
+    "persons": 21604
   },
   {
     "year": 2024,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 15300
   },
   {
     "year": 2024,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 36904
+    "persons": 80250
   },
   {
     "year": 2024,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 32962
   },
   {
     "year": 2024,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 113212
+    "persons": 181035
   },
   {
     "year": 2024,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 80107
   },
   {
     "year": 2024,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 261142
+    "persons": 319027
   },
   {
     "year": 2024,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 121297
   },
   {
     "year": 2024,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 440324
+    "persons": 452075
   },
   {
     "year": 2024,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 138740
   },
   {
     "year": 2024,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 590815
+    "persons": 299324
   },
   {
     "year": 2024,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 111881
   },
   {
     "year": 2024,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 411205
+    "persons": 176655
   },
   {
     "year": 2024,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 95497
   },
   {
     "year": 2024,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 272152
+    "persons": 141478
   },
   {
     "year": 2024,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 94270
   },
   {
     "year": 2024,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 235748
+    "persons": 132677
   },
   {
     "year": 2024,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 108955
   },
   {
     "year": 2024,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 241632
+    "persons": 130914
   },
   {
     "year": 2024,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 122631
   },
   {
     "year": 2024,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 253545
+    "persons": 140759
   },
   {
     "year": 2024,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 157345
   },
   {
     "year": 2024,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 298104
+    "persons": 165019
   },
   {
     "year": 2024,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 215475
   },
   {
     "year": 2024,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 380494
+    "persons": 173465
   },
   {
     "year": 2024,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 290594
   },
   {
     "year": 2024,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 464059
+    "persons": 187762
   },
   {
     "year": 2024,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 406390
   },
   {
     "year": 2024,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 594152
+    "persons": 160020
   },
   {
     "year": 2024,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 326169
   },
   {
     "year": 2024,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 486189
+    "persons": 113046
   },
   {
     "year": 2024,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 215222
   },
   {
     "year": 2024,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 328268
+    "persons": 82541
   },
   {
     "year": 2024,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 164893
   },
   {
     "year": 2024,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 247434
+    "persons": 69165
   },
   {
     "year": 2024,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 131466
   },
   {
     "year": 2024,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 200631
+    "persons": 60111
   },
   {
     "year": 2024,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "total_persons",
     "key": "all",
     "persons": 116787
   },
   {
     "year": 2024,
-    "hour": 22,
-    "direction": "leaving",
-    "category": "total_persons",
-    "key": "all",
-    "persons": 176898
-  },
-  {
-    "year": 2024,
     "hour": 23,
     "direction": "entering",
     "category": "total_persons",
     "key": "all",
-    "persons": 88026
+    "persons": 49410
   },
   {
     "year": 2024,
@@ -4989,7 +4989,7 @@
     "direction": "leaving",
     "category": "total_persons",
     "key": "all",
-    "persons": 137436
+    "persons": 88026
   },
   {
     "year": 2012,
@@ -9221,7 +9221,7 @@
     "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 24217
+    "persons": 7088
   },
   {
     "year": 2023,
@@ -9229,751 +9229,751 @@
     "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 31305
+    "persons": 24217
   },
   {
     "year": 2023,
     "hour": 1,
     "direction": "entering",
+    "category": "transit_passengers",
+    "key": "all",
+    "persons": 3427
+  },
+  {
+    "year": 2023,
+    "hour": 1,
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 9352
   },
   {
     "year": 2023,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 12779
+    "persons": 2924
   },
   {
     "year": 2023,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 4176
   },
   {
     "year": 2023,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 7100
+    "persons": 3755
   },
   {
     "year": 2023,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 2782
   },
   {
     "year": 2023,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 6537
+    "persons": 13029
   },
   {
     "year": 2023,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 4646
   },
   {
     "year": 2023,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 17675
+    "persons": 55650
   },
   {
     "year": 2023,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 20013
   },
   {
     "year": 2023,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 75663
+    "persons": 135766
   },
   {
     "year": 2023,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 50443
   },
   {
     "year": 2023,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 186209
+    "persons": 254848
   },
   {
     "year": 2023,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 80753
   },
   {
     "year": 2023,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 335601
+    "persons": 326886
   },
   {
     "year": 2023,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 84861
   },
   {
     "year": 2023,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 411747
+    "persons": 210289
   },
   {
     "year": 2023,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 67934
   },
   {
     "year": 2023,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 278223
+    "persons": 114346
   },
   {
     "year": 2023,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 51432
   },
   {
     "year": 2023,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 165778
+    "persons": 84176
   },
   {
     "year": 2023,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 49056
   },
   {
     "year": 2023,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 133232
+    "persons": 75728
   },
   {
     "year": 2023,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 54980
   },
   {
     "year": 2023,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 130708
+    "persons": 78216
   },
   {
     "year": 2023,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 68876
   },
   {
     "year": 2023,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 147092
+    "persons": 88815
   },
   {
     "year": 2023,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 97979
   },
   {
     "year": 2023,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 186794
+    "persons": 102110
   },
   {
     "year": 2023,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 142128
   },
   {
     "year": 2023,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 244238
+    "persons": 115833
   },
   {
     "year": 2023,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 217123
   },
   {
     "year": 2023,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 332956
+    "persons": 122858
   },
   {
     "year": 2023,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 306813
   },
   {
     "year": 2023,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 429671
+    "persons": 97250
   },
   {
     "year": 2023,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 232768
   },
   {
     "year": 2023,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 330018
+    "persons": 56677
   },
   {
     "year": 2023,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 138521
   },
   {
     "year": 2023,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 195198
+    "persons": 38964
   },
   {
     "year": 2023,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 101766
   },
   {
     "year": 2023,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 140730
+    "persons": 28665
   },
   {
     "year": 2023,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 78528
   },
   {
     "year": 2023,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 107193
+    "persons": 26446
   },
   {
     "year": 2023,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 68985
   },
   {
     "year": 2023,
-    "hour": 22,
-    "direction": "leaving",
+    "hour": 23,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 95431
+    "persons": 13415
   },
   {
     "year": 2023,
     "hour": 23,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 42635
   },
   {
-    "year": 2023,
-    "hour": 23,
-    "direction": "leaving",
+    "year": 2024,
+    "hour": 0,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 56050
+    "persons": 9967
   },
   {
     "year": 2024,
     "hour": 0,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 30167
   },
   {
     "year": 2024,
-    "hour": 0,
-    "direction": "leaving",
+    "hour": 1,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 40134
+    "persons": 3863
   },
   {
     "year": 2024,
     "hour": 1,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 10170
   },
   {
     "year": 2024,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 14033
+    "persons": 2183
   },
   {
     "year": 2024,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 4658
   },
   {
     "year": 2024,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 6841
+    "persons": 3052
   },
   {
     "year": 2024,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 3093
   },
   {
     "year": 2024,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 6145
+    "persons": 8662
   },
   {
     "year": 2024,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 4245
   },
   {
     "year": 2024,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 12907
+    "persons": 50503
   },
   {
     "year": 2024,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 14199
   },
   {
     "year": 2024,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 64702
+    "persons": 137313
   },
   {
     "year": 2024,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 49586
   },
   {
     "year": 2024,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 186899
+    "persons": 269269
   },
   {
     "year": 2024,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 84261
   },
   {
     "year": 2024,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 353530
+    "persons": 398580
   },
   {
     "year": 2024,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 102229
   },
   {
     "year": 2024,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 500809
+    "persons": 250215
   },
   {
     "year": 2024,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 76998
   },
   {
     "year": 2024,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 327213
+    "persons": 133885
   },
   {
     "year": 2024,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 58915
   },
   {
     "year": 2024,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 192800
+    "persons": 100408
   },
   {
     "year": 2024,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 56542
   },
   {
     "year": 2024,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 156950
+    "persons": 91941
   },
   {
     "year": 2024,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 68682
   },
   {
     "year": 2024,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 160623
+    "persons": 90517
   },
   {
     "year": 2024,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 79691
   },
   {
     "year": 2024,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 170208
+    "persons": 98459
   },
   {
     "year": 2024,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 110480
   },
   {
     "year": 2024,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 208939
+    "persons": 121677
   },
   {
     "year": 2024,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 164094
   },
   {
     "year": 2024,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 285771
+    "persons": 130121
   },
   {
     "year": 2024,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 238285
   },
   {
     "year": 2024,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 368406
+    "persons": 142861
   },
   {
     "year": 2024,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 353475
   },
   {
     "year": 2024,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 496336
+    "persons": 115878
   },
   {
     "year": 2024,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 273423
   },
   {
     "year": 2024,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 389301
+    "persons": 71257
   },
   {
     "year": 2024,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 164798
   },
   {
     "year": 2024,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 236055
+    "persons": 45267
   },
   {
     "year": 2024,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 118704
   },
   {
     "year": 2024,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 163971
+    "persons": 33502
   },
   {
     "year": 2024,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 87879
   },
   {
     "year": 2024,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 121381
+    "persons": 27380
   },
   {
     "year": 2024,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
     "persons": 74042
   },
   {
     "year": 2024,
-    "hour": 22,
-    "direction": "leaving",
-    "category": "transit_passengers",
-    "key": "all",
-    "persons": 101422
-  },
-  {
-    "year": 2024,
     "hour": 23,
     "direction": "entering",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 52660
+    "persons": 24110
   },
   {
     "year": 2024,
@@ -9981,7 +9981,7 @@
     "direction": "leaving",
     "category": "transit_passengers",
     "key": "all",
-    "persons": 76770
+    "persons": 52660
   },
   {
     "year": 2012,
@@ -14213,7 +14213,7 @@
     "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 19185
+    "persons": 12133
   },
   {
     "year": 2023,
@@ -14221,751 +14221,751 @@
     "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 31318
+    "persons": 19185
   },
   {
     "year": 2023,
     "hour": 1,
     "direction": "entering",
+    "category": "motor_vehicles",
+    "key": "all",
+    "persons": 7817
+  },
+  {
+    "year": 2023,
+    "hour": 1,
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 11155
   },
   {
     "year": 2023,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 18972
+    "persons": 5598
   },
   {
     "year": 2023,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 7470
   },
   {
     "year": 2023,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 13068
+    "persons": 5787
   },
   {
     "year": 2023,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 6127
   },
   {
     "year": 2023,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 11914
+    "persons": 9473
   },
   {
     "year": 2023,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 7992
   },
   {
     "year": 2023,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 17465
+    "persons": 22787
   },
   {
     "year": 2023,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 13521
   },
   {
     "year": 2023,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 36308
+    "persons": 35558
   },
   {
     "year": 2023,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 22110
   },
   {
     "year": 2023,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57668
+    "persons": 38584
   },
   {
     "year": 2023,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 27231
   },
   {
     "year": 2023,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 65815
+    "persons": 38955
   },
   {
     "year": 2023,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 26913
   },
   {
     "year": 2023,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 65868
+    "persons": 36329
   },
   {
     "year": 2023,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 24940
   },
   {
     "year": 2023,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 61269
+    "persons": 33629
   },
   {
     "year": 2023,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 25996
   },
   {
     "year": 2023,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 59625
+    "persons": 30979
   },
   {
     "year": 2023,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 27626
   },
   {
     "year": 2023,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 58605
+    "persons": 30481
   },
   {
     "year": 2023,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 28706
   },
   {
     "year": 2023,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 59187
+    "persons": 30036
   },
   {
     "year": 2023,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 31425
   },
   {
     "year": 2023,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 61461
+    "persons": 31060
   },
   {
     "year": 2023,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 34400
   },
   {
     "year": 2023,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 65460
+    "persons": 32219
   },
   {
     "year": 2023,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 37034
   },
   {
     "year": 2023,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 69253
+    "persons": 32188
   },
   {
     "year": 2023,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 37815
   },
   {
     "year": 2023,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 70003
+    "persons": 33125
   },
   {
     "year": 2023,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 36671
   },
   {
     "year": 2023,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 69796
+    "persons": 32670
   },
   {
     "year": 2023,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 35450
   },
   {
     "year": 2023,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 68120
+    "persons": 30924
   },
   {
     "year": 2023,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 35623
   },
   {
     "year": 2023,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 66547
+    "persons": 28345
   },
   {
     "year": 2023,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 33420
   },
   {
     "year": 2023,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 61765
+    "persons": 26447
   },
   {
     "year": 2023,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 31446
   },
   {
     "year": 2023,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57893
+    "persons": 24900
   },
   {
     "year": 2023,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 31025
   },
   {
     "year": 2023,
-    "hour": 22,
-    "direction": "leaving",
+    "hour": 23,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 55925
+    "persons": 19865
   },
   {
     "year": 2023,
     "hour": 23,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 25985
   },
   {
-    "year": 2023,
-    "hour": 23,
-    "direction": "leaving",
+    "year": 2024,
+    "hour": 0,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 45850
+    "persons": 12044
   },
   {
     "year": 2024,
     "hour": 0,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 18589
   },
   {
     "year": 2024,
-    "hour": 0,
-    "direction": "leaving",
+    "hour": 1,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 30633
+    "persons": 7580
   },
   {
     "year": 2024,
     "hour": 1,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 10787
   },
   {
     "year": 2024,
-    "hour": 1,
-    "direction": "leaving",
+    "hour": 2,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 18367
+    "persons": 5458
   },
   {
     "year": 2024,
     "hour": 2,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 6965
   },
   {
     "year": 2024,
-    "hour": 2,
-    "direction": "leaving",
+    "hour": 3,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 12423
+    "persons": 5815
   },
   {
     "year": 2024,
     "hour": 3,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 5896
   },
   {
     "year": 2024,
-    "hour": 3,
-    "direction": "leaving",
+    "hour": 4,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 11711
+    "persons": 10191
   },
   {
     "year": 2024,
     "hour": 4,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 8159
   },
   {
     "year": 2024,
-    "hour": 4,
-    "direction": "leaving",
+    "hour": 5,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 18350
+    "persons": 23310
   },
   {
     "year": 2024,
     "hour": 5,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 14007
   },
   {
     "year": 2024,
-    "hour": 5,
-    "direction": "leaving",
+    "hour": 6,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 37317
+    "persons": 35270
   },
   {
     "year": 2024,
     "hour": 6,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 22531
   },
   {
     "year": 2024,
-    "hour": 6,
-    "direction": "leaving",
+    "hour": 7,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57801
+    "persons": 38501
   },
   {
     "year": 2024,
     "hour": 7,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 26937
   },
   {
     "year": 2024,
-    "hour": 7,
-    "direction": "leaving",
+    "hour": 8,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 65438
+    "persons": 38787
   },
   {
     "year": 2024,
     "hour": 8,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 25975
   },
   {
     "year": 2024,
-    "hour": 8,
-    "direction": "leaving",
+    "hour": 9,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 64762
+    "persons": 35921
   },
   {
     "year": 2024,
     "hour": 9,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 24742
   },
   {
     "year": 2024,
-    "hour": 9,
-    "direction": "leaving",
+    "hour": 10,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 60663
+    "persons": 31526
   },
   {
     "year": 2024,
     "hour": 10,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 26399
   },
   {
     "year": 2024,
-    "hour": 10,
-    "direction": "leaving",
+    "hour": 11,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57925
+    "persons": 30194
   },
   {
     "year": 2024,
     "hour": 11,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 26986
   },
   {
     "year": 2024,
-    "hour": 11,
-    "direction": "leaving",
+    "hour": 12,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57180
+    "persons": 29499
   },
   {
     "year": 2024,
     "hour": 12,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 28447
   },
   {
     "year": 2024,
-    "hour": 12,
-    "direction": "leaving",
+    "hour": 13,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57946
+    "persons": 29432
   },
   {
     "year": 2024,
     "hour": 13,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 30878
   },
   {
     "year": 2024,
-    "hour": 13,
-    "direction": "leaving",
+    "hour": 14,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 60310
+    "persons": 30996
   },
   {
     "year": 2024,
     "hour": 14,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 33431
   },
   {
     "year": 2024,
-    "hour": 14,
-    "direction": "leaving",
+    "hour": 15,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 64427
+    "persons": 32308
   },
   {
     "year": 2024,
     "hour": 15,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 37160
   },
   {
     "year": 2024,
-    "hour": 15,
-    "direction": "leaving",
+    "hour": 16,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 69468
+    "persons": 31487
   },
   {
     "year": 2024,
     "hour": 16,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 36543
   },
   {
     "year": 2024,
-    "hour": 16,
-    "direction": "leaving",
+    "hour": 17,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 68030
+    "persons": 31510
   },
   {
     "year": 2024,
     "hour": 17,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 35157
   },
   {
     "year": 2024,
-    "hour": 17,
-    "direction": "leaving",
+    "hour": 18,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 66667
+    "persons": 31293
   },
   {
     "year": 2024,
     "hour": 18,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 34835
   },
   {
     "year": 2024,
-    "hour": 18,
-    "direction": "leaving",
+    "hour": 19,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 66128
+    "persons": 30189
   },
   {
     "year": 2024,
     "hour": 19,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 34386
   },
   {
     "year": 2024,
-    "hour": 19,
-    "direction": "leaving",
+    "hour": 20,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 64575
+    "persons": 27333
   },
   {
     "year": 2024,
     "hour": 20,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 32372
   },
   {
     "year": 2024,
-    "hour": 20,
-    "direction": "leaving",
+    "hour": 21,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 59705
+    "persons": 26612
   },
   {
     "year": 2024,
     "hour": 21,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 30766
   },
   {
     "year": 2024,
-    "hour": 21,
-    "direction": "leaving",
+    "hour": 22,
+    "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 57378
+    "persons": 24639
   },
   {
     "year": 2024,
     "hour": 22,
-    "direction": "entering",
+    "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
     "persons": 30319
   },
   {
     "year": 2024,
-    "hour": 22,
-    "direction": "leaving",
-    "category": "motor_vehicles",
-    "key": "all",
-    "persons": 54958
-  },
-  {
-    "year": 2024,
     "hour": 23,
     "direction": "entering",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 25078
+    "persons": 19075
   },
   {
     "year": 2024,
@@ -14973,7 +14973,7 @@
     "direction": "leaving",
     "category": "motor_vehicles",
     "key": "all",
-    "persons": 44153
+    "persons": 25078
   },
   {
     "year": 2014,

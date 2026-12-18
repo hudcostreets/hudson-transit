@@ -98,6 +98,7 @@ Schema:
 
 Notes:
 - Tables 21A–23A provide 3-year rolling windows; deduplication prefers earliest publication year.
+- Each year spans 3 columns (INBOUND, OUTBOUND, TOTAL). Through the 2022 report the year label sits over INBOUND; from 2023 it's centered over OUTBOUND, so columns are anchored on the INBOUND header row. (Anchoring on the year label once shifted 2023–2024 by a column: "entering" held outbound counts, "leaving" the two-way totals.) `www/src/lib/hourly-totals.test.ts` checks Table 21A's entering totals against Table 3 for 2012–2024.
 - Table 23A pre-2017 sheets (`Table23A-23B`) not available in 2014–2016 files.
 - Tables 26–27 have split-row headers in 2017+; matched via keyword search.
 - 7 modes: Auto, Subway, Bus, Rail, Ferry, Tramway, Bicycle.
