@@ -18,6 +18,10 @@ import {
 } from '../lib/nyc-types'
 import { buildNycRecords } from '../lib/nyc-data'
 import { MODE_COLORS, SECTOR_COLORS, SECTOR_ORDER } from '../lib/nyc-colors'
+import { legendBelow } from '../lib/legend'
+import { marginL, yTitle } from '../lib/plot-layout'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import Toggle, { type ToggleOption } from './Toggle'
 import JitteredPlot, { type JitterOffsets } from './JitteredPlot'
 
@@ -34,8 +38,8 @@ const granParam = codeParam<Granularity>('mode', [
 ])
 
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'NJ→NY', tooltip: 'Entering CBD' },
-  { value: 'leaving', label: 'NY→NJ', tooltip: 'Leaving CBD' },
+  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD, from every sector' },
+  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD, to every sector' },
 ]
 const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
   { value: 'peak_1hr', label: '1hr' },
@@ -57,6 +61,7 @@ const MODE_JITTER_VALS: Record<NycMode, number> = {
   Rail: -0.18,
   Ferry: 0.18,
 }
+const MAX_JITTER = 0.18
 const SECTOR_JITTER_VALS: Record<Sector, number> = {
   '60th_street': 0,
   brooklyn: -0.09,
@@ -135,19 +140,32 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
   }, [records, direction, timePeriod, granularity])
 
   const maxSize = narrow ? 60 : 90
-  const chartHeight = narrow ? 480 : 620
+  const plotHeight = narrow ? 400 : 540
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
   // Dynamic Y-axis range. Pad above the largest share by enough to fit the
   // largest bubble's radius — a 90-px bubble at 63 % share extends ~5 % in
   // y-axis units, so a flat 3 % pad clipped the top of the bubble.
-  // Solve `yMax = maxShare + (maxSize/2 / chartHeight) * yMax` for yMax,
+  // Solve `yMax = maxShare + (maxSize/2 / plotHeight) * yMax` for yMax,
   // then round up to the next 2 %.
   const yRange: [number, number] = useMemo(() => {
     const maxPct = labels.length ? Math.max(...labels.flatMap(l => pct[l])) : 0.5
-    const radiusFrac = (maxSize / 2) / chartHeight  // bubble radius as fraction of chart height
+    const radiusFrac = (maxSize / 2) / plotHeight  // bubble radius as fraction of plot height
     const ymax = maxPct / (1 - radiusFrac) + 0.01    // +1 % visual breathing room
     return [0, Math.ceil(ymax * 50) / 50]
-  }, [labels, pct, maxSize, chartHeight])
+  }, [labels, pct, maxSize, plotHeight])
+
+  // x padding (years) past the first and last year: just room for the widest bubble's radius plus its jitter.
+  // Solve `pad * pxPerYear = radius`, with `pxPerYear = plotWidth / (years - 1 + 2 * pad)`.
+  const xPad = useMemo(() => {
+    const r = maxSize / 2 + 4
+    const n = years.length
+    return MAX_JITTER + r * (n - 1) / Math.max(plotWidth - 2 * r, 1)
+  }, [maxSize, years.length, plotWidth])
+  const xRange: [number, number] = [years[0] - xPad, years[years.length - 1] + xPad]
+  const margin = { t: 8, r: narrow ? 4 : 10, l: marginL(narrow) }
+  const { legend, marginB } = legendBelow({ names: labels, plotWidth, plotHeight })
 
   // Custom hover wired through pltly's `useCustomHover` — same setup as
   // `/`'s UnifiedChart so the tooltip is a React-rendered, dark-themed
@@ -168,10 +186,10 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
 
   const hoverYear = hover.isActive && hover.x != null ? Math.round(Number(hover.x)) : null
   const yearIdx = hoverYear !== null ? years.indexOf(hoverYear) : -1
-  const chartMarginRef = useRef({ l: narrow ? 50 : 65, r: narrow ? 20 : 60 })
-  const xRangeRef = useRef<[number, number]>([years[0] - 0.9, years[years.length - 1] + 1.2])
-  chartMarginRef.current = { l: narrow ? 50 : 65, r: narrow ? 20 : 60 }
-  xRangeRef.current = [years[0] - 0.9, years[years.length - 1] + 1.2]
+  const chartMarginRef = useRef({ l: margin.l, r: margin.r })
+  const xRangeRef = useRef<[number, number]>(xRange)
+  chartMarginRef.current = { l: margin.l, r: margin.r }
+  xRangeRef.current = xRange
 
   const hoverPos = useMemo(() => {
     if (hoverYear == null || !chartRef.current) return { x: 0, y: 0 }
@@ -210,34 +228,29 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
     ...baseLayout,
     xaxis: {
       ...baseLayout.xaxis,
-      tickvals: years,
-      ticktext: years.map(y => `'${String(y).slice(2)}`),
       tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth, years.length - 1 + 2 * xPad),
+      tickangle: 0,
       hoverformat: 'd',
-      range: [years[0] - 0.9, years[years.length - 1] + 1.2],
+      range: xRange,
       fixedrange: true,
     },
     yaxis: {
       ...baseLayout.yaxis,
-      title: { text: narrow ? '' : 'Share of CBD-bound persons', font: { size: 12 } },
+      title: yTitle('Share of CBD-bound persons', narrow),
       tickformat: '.0%',
       range: yRange,
       fixedrange: true,
     },
-    legend: {
-      orientation: 'h',
-      x: 0.5, y: -0.12,
-      xanchor: 'center',
-      font: { color: theme.font, size: 11 },
-    },
-    margin: { t: 8, r: chartMarginRef.current.r, b: 50, l: chartMarginRef.current.l },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
+    margin: { ...margin, b: marginB },
     autosize: true,
     showlegend: true,
     hovermode: 'x',
     clickmode: 'event',
   }
 
-  const dirLabel = direction === 'entering' ? 'NJ→NY (entering)' : 'NY→NJ (leaving)'
+  const dirLabel = direction === 'entering' ? 'Entering' : 'Leaving'
   const timeLabel = timePeriod === 'peak_1hr' ? (direction === 'entering' ? '8-9am' : '5-6pm') :
                     timePeriod === 'peak_period' ? (direction === 'entering' ? '7-10am' : '4-7pm') : '24hr'
 
@@ -245,14 +258,14 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
     <div ref={ref}>
       <h2>CBD-bound persons by {granularity}</h2>
       <p className="chart-subtitle">{dirLabel}, {timeLabel}, all sectors</p>
-      <div ref={chartRef} onMouseLeave={hover.handleMouseLeave} style={{ position: 'relative' }}>
+      <div ref={el => { chartRef.current = el; plotRef.current = el }} className="chart-bleed" onMouseLeave={hover.handleMouseLeave} style={{ position: 'relative' }}>
         <JitteredPlot
           data={traces}
           highlight={highlight}
           jitter={jitter}
           layout={layout}
           customHover={plotHover}
-          style={{ height: narrow ? 480 : 620 }}
+          style={{ height: margin.t + plotHeight + marginB }}
         />
         {hoverYear != null && chartRef.current && (() => {
           const { l, r } = chartMarginRef.current

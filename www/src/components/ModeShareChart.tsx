@@ -1,113 +1,82 @@
-import { useMemo, useState } from 'react'
-import type { Layout, PlotData } from 'plotly.js'
+import { useMemo, useRef } from 'react'
+import type { Layout } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
-import { themedLayout } from 'pltly/plotly'
+import { codeParam, useUrlState } from 'use-prms'
 import type { HourlyRecord } from '../lib/hourly-types'
 import type { Direction } from '../lib/types'
+import { legendBelow } from '../lib/legend'
 import { MODE_COLORS, MODE_ORDER } from '../lib/mode-share-colors'
+import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
+import { modeParam, resolveMode, valueParam, type PlotMode } from '../lib/plot-modes'
+import { seriesTraces } from '../lib/series-traces'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
+import { ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
 
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering' },
-  { value: 'leaving', label: 'Leaving' },
+  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD' },
+  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD' },
 ]
 
-type ShareView = 'absolute' | 'pct'
-const VIEW_OPTIONS: ToggleOption<ShareView>[] = [
-  { value: 'absolute', label: 'Total' },
-  { value: 'pct', label: '%' },
-]
+/** Seven modes over 13 years: too many bars to group. */
+const MODES: PlotMode[] = ['stack', 'lines']
+const dirParam = codeParam<Direction>('entering', [['entering', 'e'], ['leaving', 'l']])
 
 export default function ModeShareChart({ data }: { data: HourlyRecord[] }) {
-  const [direction, setDirection] = useState<Direction>('entering')
-  const [viewMode, setViewMode] = useState<ShareView>('absolute')
+  const [direction, setDirection] = useUrlState('md', dirParam)
+  const [requestedMode, setMode] = useUrlState('mm', modeParam)
+  const [value, setValue] = useUrlState('mv', valueParam)
+  const mode = resolveMode(requestedMode, MODES)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
-  const { years, traces } = useMemo(() => {
-    // Sum all hours per mode/year/direction to get daily totals
+  // Each mode's daily total: its 24 hours summed
+  const { years, series } = useMemo(() => {
     const filtered = data.filter(r => r.category === 'mode' && r.direction === direction)
-    const yearSet = new Set(filtered.map(r => r.year))
-    const years = [...yearSet].sort()
-
-    const modeTotals: Record<string, number[]> = {}
-    for (const mode of MODE_ORDER) {
-      modeTotals[mode] = years.map(y =>
-        filtered
-          .filter(r => r.key === mode && r.year === y)
-          .reduce((sum, r) => sum + r.persons, 0)
-      )
-    }
-
-    // For pct view, compute year totals
-    const yearTotals = years.map((_y, i) =>
-      MODE_ORDER.reduce((sum, mode) => sum + modeTotals[mode][i], 0)
-    )
-
-    const isPct = viewMode === 'pct'
-
-    const traces: Partial<PlotData>[] = MODE_ORDER.map(mode => ({
-      type: 'bar' as const,
-      name: mode,
-      x: years,
-      y: isPct
-        ? modeTotals[mode].map((v, i) => yearTotals[i] > 0 ? 100 * v / yearTotals[i] : 0)
-        : modeTotals[mode],
-      marker: { color: MODE_COLORS[mode] },
-      hovertemplate: isPct
-        ? `%{y:.1f}%<extra>${mode}</extra>`
-        : `%{y:,.0f}<extra>${mode}</extra>`,
+    const years = [...new Set(filtered.map(r => r.year))].sort()
+    const series = MODE_ORDER.map(m => ({
+      name: m,
+      color: MODE_COLORS[m],
+      values: years.map(y => filtered.filter(r => r.key === m && r.year === y).reduce((sum, r) => sum + r.persons, 0)),
     }))
+    return { years, series }
+  }, [data, direction])
 
-    return { years, traces }
-  }, [data, direction, viewMode])
+  const { traces, barmode, yaxis } = seriesTraces(years, series, { mode, value })
 
-  const baseLayout = themedLayout(theme)
+  const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
+  const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
+  const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
+  const base = chartLayout(theme)
   const layout: Partial<Layout> = {
-    ...baseLayout,
-    barmode: 'stack' as const,
-    title: { text: '' },
+    ...base,
+    barmode,
     xaxis: {
-      ...baseLayout.xaxis,
-      tickvals: years,
-      ticktext: years.map(y => `'${String(y).slice(2)}`),
+      ...base.xaxis,
+      tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth),
+      tickangle: 0,
     },
-    yaxis: {
-      ...baseLayout.yaxis,
-      title: { text: viewMode === 'pct' ? 'Share (%)' : 'Persons', font: { size: 12 } },
-      tickformat: viewMode === 'pct' ? '.0f' : ',',
-      ...(viewMode === 'pct' ? { range: [0, 100] } : {}),
-    },
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, y: -0.08,
-      xanchor: 'center' as const,
-      font: { color: theme.font, size: 11 },
-    },
-    margin: { t: 10, r: 10, b: 45, l: narrow ? 50 : 65 },
-    autosize: true,
-    showlegend: true,
-    hovermode: 'x unified' as const,
-    hoverlabel: {
-      bgcolor: theme.annBg,
-      bordercolor: theme.grid,
-      font: { color: theme.font, size: 12 },
-    },
+    yaxis: { ...base.yaxis, ...yaxis, title: yTitle(value === 'pct' ? 'Share of persons' : 'Persons', narrow) },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
+    margin,
   }
 
   return (
     <div ref={ref}>
       <h2>Daily persons {direction} the <Abbr title="Central Business District — Manhattan below 60th St">CBD</Abbr> by mode</h2>
-      <p className="chart-subtitle">All sectors, 24hr total, Fall business day</p>
-      <Plot
-        data={traces}
-        layout={layout}
-        style={{ height: narrow ? 400 : 500 }}
-      />
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
-        <Toggle options={VIEW_OPTIONS} value={viewMode} onChange={setViewMode} />
+      <p className="chart-subtitle">All sectors, 24hr total, Fall business day{value === 'pct' && ', share of all modes'}</p>
+      <div ref={plotRef} className="chart-bleed">
+        <Plot data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
+      </div>
+      <div className="chart-controls">
+        <ModeToggle modes={MODES} value={mode} onChange={setMode} />
+        <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
@@ -7,6 +7,10 @@ import { codeParam, useUrlState } from 'use-prms'
 import type { EmploymentRecord } from '../lib/history-types'
 import type { HourlyRecord } from '../lib/hourly-types'
 import { hourlyTotals, PEAKS, type Direction } from '../lib/hourly-totals'
+import { legendBelow } from '../lib/legend'
+import { marginL, yTitle } from '../lib/plot-layout'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
 
@@ -49,6 +53,8 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
   useActions({
     'jobs:entering': { label: 'Jobs chart: people entering', group: 'Jobs vs. people', defaultBindings: ['j e'], handler: () => setDirection('entering') },
@@ -142,26 +148,32 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
     { type: 'line', x0: records[0]?.year, x1: latest.year, y0: 100, y1: 100, line: { color: theme.grid, width: 1 } },
   ]
 
+  // Room past the last year for the lines' end labels
+  const xRange: [number, number] = [records[0].year - 1, latest.year + (narrow ? 5 : 3.5)]
+  const plotHeight = narrow ? 320 : 400
+  const { legend, marginB } = legendBelow({ names: traces.filter(t => t.showlegend !== false).map(t => String(t.name)), plotWidth, plotHeight })
+  const margin = { t: 25, r: 10, l: marginL(narrow), b: marginB }
   const baseLayout = themedLayout(theme)
   const layout: Partial<Layout> = {
     ...baseLayout,
     title: { text: '' },
-    xaxis: { ...baseLayout.xaxis, dtick: 5, range: [records[0].year - 1, latest.year + (narrow ? 5 : 3.5)] },
+    xaxis: {
+      ...baseLayout.xaxis,
+      tickmode: 'array',
+      ...yearTicks(records[0].year, latest.year, plotWidth, xRange[1] - xRange[0]),
+      tickangle: 0,
+      range: xRange,
+    },
     yaxis: {
       ...baseLayout.yaxis,
-      title: { text: `% of ${BASE_YEAR}`, font: { size: 12 } },
+      title: yTitle(`% of ${BASE_YEAR}`, narrow),
       ticksuffix: '%',
       rangemode: 'tozero' as const,
     },
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, y: -0.1,
-      xanchor: 'center' as const,
-      font: { color: theme.font, size: 11 },
-    },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     annotations,
     shapes,
-    margin: { t: 25, r: 10, b: 50, l: narrow ? 50 : 65 },
+    margin,
     autosize: true,
     showlegend: true,
     hovermode: 'x unified' as const,
@@ -179,11 +191,13 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
         Each as a percentage of {BASE_YEAR}. Jobs since {FORECAST_FROM} (dotted) are NYMTC forecasts, not counts.
         {direction === 'leaving' && <> Hourly counts of people leaving start in 2012.</>}
       </p>
-      <Plot
-        data={traces}
-        layout={layout}
-        style={{ height: narrow ? 400 : 480 }}
-      />
+      <div ref={plotRef} className="chart-bleed">
+        <Plot
+          data={traces}
+          layout={layout}
+          style={{ height: margin.t + plotHeight + marginB }}
+        />
+      </div>
       <div className="chart-controls">
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
       </div>

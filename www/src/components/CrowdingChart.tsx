@@ -1,10 +1,13 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import { useActions } from 'use-kbd'
 import { codeParam, codesParam, useUrlState, type Param } from 'use-prms'
 import type { CrowdingRecord } from '../lib/history-types'
+import { legendBelow } from '../lib/legend'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
 import FilterDropdown, { type FilterItem } from './FilterDropdown'
@@ -97,13 +100,20 @@ const SCALE_OPTIONS: ToggleOption<Scale>[] = [
 ]
 const scaleParam = codeParam<Scale>('break', [['break', 'b'], ['clip', 'c']])
 
+type YRange = 'fit' | 'zero'
+const Y_RANGE_OPTIONS: ToggleOption<YRange>[] = [
+  { value: 'fit', label: 'Fit', tooltip: 'Fit the y-axis to the data' },
+  { value: 'zero', label: 'From 0', tooltip: 'Start the y-axis at 0, so heights compare as ratios' },
+]
+const yRangeParam = codeParam<YRange>('fit', [['fit', 'f'], ['zero', '0']])
+
 /** Plot-area heights (px): the main panel, the gap holding the tear, and the room kept around 2020's
  *  points inside the band. */
-const MAIN_PX = { break: { wide: 330, narrow: 280 }, clip: { wide: 435, narrow: 355 } }
+const MAIN_PX = { break: { wide: 360, narrow: 300 }, clip: { wide: 435, narrow: 355 } }
 const GAP_PX = 28
-const BAND_PAD_PX = 12
-/** The legend sits this far below the x-axis, under its tick labels. */
-const LEGEND_PX = 30
+const BAND_PAD_PX = 10
+/** The band is drawn at the main panel's scale up to this share of its height; past that, at a smaller scale. */
+const BAND_MAX_FRAC = 0.3
 
 /** A round tick step (1, 2 or 5 × a power of 10), at least `raw`. */
 function niceStep(raw: number) {
@@ -165,7 +175,10 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   const [sectors, setSectors] = useUrlState('cs', sectorsParam)
   const [modes, setModes] = useUrlState('cm', modesParam)
   const [scale, setScale] = useUrlState('cb', scaleParam)
+  const [yRange, setYRange] = useUrlState('cy', yRangeParam)
   const { ref, width } = useContainerWidth()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
 
@@ -176,6 +189,10 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     'crowding:scale': {
       label: 'Room per rider: axis break / clip 2020', group: 'Room per rider', keywords: ['cut', 'scale'], defaultBindings: ['c x'],
       handler: () => setScale(scale === 'break' ? 'clip' : 'break'),
+    },
+    'crowding:y-range': {
+      label: 'Room per rider: y-axis from 0 / fit', group: 'Room per rider', keywords: ['zero', 'auto', 'range'], defaultBindings: ['c y'],
+      handler: () => setYRange(yRange === 'fit' ? 'zero' : 'fit'),
     },
     'crowding:reset': { label: 'Room per rider: reset', group: 'Room per rider', defaultBindings: ['c 0'], handler: preset('sector', MAIN_SECTORS, MODES) },
     'crowding:buses': {
@@ -201,7 +218,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   const lines = useMemo(() => buildLines(groupBy, sectors, modes, theme.font), [groupBy, sectors, modes, theme.font])
   const years = useMemo(() => [...new Set(data.map(r => r.year))].sort((a, b) => a - b), [data])
 
-  const { series, top, outliers } = useMemo(() => {
+  const { series, bottom, top, outliers } = useMemo(() => {
     const series = lines
       .map(line => ({
         line,
@@ -209,27 +226,35 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       }))
       .filter(({ rs }) => rs.length)
     const regular = series.flatMap(({ rs }) => rs.filter(r => !OUTLIER_YEARS.includes(r.year)).map(r => r.sq_ft))
-    const top = Math.ceil(Math.max(...regular) * 1.1)
+    const lo = Math.min(...regular), hi = Math.max(...regular)
+    // From 0: headroom of 10%. Fit: 8% of the data's spread each side.
+    const spread = hi - lo
+    const bottom = yRange === 'zero' ? 0 : Math.max(0, lo - spread * 0.08)
+    const top = yRange === 'zero' ? Math.ceil(hi * 1.1) : hi + spread * 0.08
     const outliers = series.flatMap(({ rs }) => rs.filter(r => r.sq_ft > top).map(r => r.sq_ft))
-    return { series, top, outliers }
-  }, [data, lines])
+    return { series, bottom, top, outliers }
+  }, [data, lines, yRange])
 
-  // Above the break, a band just tall enough for the outliers, at the main panel's scale: lines keep
-  // their slopes across the break, and 2020's spread reads true.
+  // Above the break, a band just tall enough for the outliers, at the main panel's scale (lines keep their slopes
+  // across the break, and 2020's spread reads true) unless that's taller than `BAND_MAX_FRAC` of the main panel;
+  // then at a smaller scale.
   const mainPx = MAIN_PX[scale][narrow ? 'narrow' : 'wide']
-  const pxPerUnit = mainPx / top
-  const pad = BAND_PAD_PX / pxPerUnit
-  const band: [number, number] | null = scale === 'break' && outliers.length && Math.min(...outliers) - pad > top
-    ? [Math.min(...outliers) - pad, Math.max(...outliers) + pad]
+  const pxPerUnit = mainPx / (top - bottom)
+  const oLo = outliers.length ? Math.min(...outliers) : 0, oHi = outliers.length ? Math.max(...outliers) : 0
+  const bandPx = scale === 'break' && outliers.length
+    ? Math.min((oHi - oLo) * pxPerUnit + 2 * BAND_PAD_PX, BAND_MAX_FRAC * mainPx)
+    : 0
+  const bandPxPerUnit = oHi > oLo ? (bandPx - 2 * BAND_PAD_PX) / (oHi - oLo) : pxPerUnit
+  const band: [number, number] | null = bandPx
+    ? [Math.max(top, oLo - BAND_PAD_PX / bandPxPerUnit), oHi + BAND_PAD_PX / bandPxPerUnit]
     : null
-  // Never taller than the main panel (it isn't, in any view so far); past that, the band's scale shrinks
-  const bandPx = band ? Math.min(mainPx, (band[1] - band[0]) * pxPerUnit) : 0
-  const bandPxPerUnit = band ? bandPx / (band[1] - band[0]) : 0
+  const sameScale = bandPxPerUnit >= pxPerUnit * 0.99
   const plotPx = mainPx + (band ? GAP_PX + bandPx : 0)
   const mainTop = mainPx / plotPx
   const bandBottom = (mainPx + GAP_PX) / plotPx
   const tearY = (mainPx + GAP_PX / 2) / plotPx
-  const dtick = niceStep(top / 7)
+  const dtick = niceStep((top - bottom) / 7)
+  const bandDtick = band ? sameScale ? dtick : niceStep((band[1] - band[0]) / 5) : dtick
 
   const traces: Partial<PlotData>[] = series.flatMap(({ line, rs }) => {
     const trace: Partial<PlotData> = {
@@ -248,8 +273,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   })
 
   // The tear: a zigzag across the plot, midway through the gap
-  const margin = { t: 15, r: 10, l: narrow ? 45 : 60 }
-  const plotWidth = Math.max(width - margin.l - margin.r, 100)
+  const margin = { t: 15, r: 10, l: narrow ? 36 : 60 }
   const zigs = Math.round(plotWidth / 8)
   const tear: Partial<Shape>[] = band
     ? [{
@@ -289,18 +313,23 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     }))
     : []
 
-  const legendRows = Math.ceil(lines.length / (narrow ? 3 : 7))
-  const marginB = LEGEND_PX + legendRows * 20 + 6
+  const { legend, marginB } = legendBelow({ names: series.map(({ line }) => line.label), plotWidth, plotHeight: plotPx })
 
   const baseLayout = themedLayout(theme)
   const layout: Partial<Layout> = {
     ...baseLayout,
     title: { text: '' },
-    xaxis: { ...baseLayout.xaxis, dtick: 2, range: [years[0] - 0.5, years[years.length - 1] + 0.5] },
+    xaxis: {
+      ...baseLayout.xaxis,
+      tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth),
+      tickangle: 0,
+      range: [years[0] - 0.5, years[years.length - 1] + 0.5],
+    },
     yaxis: {
       ...baseLayout.yaxis,
-      title: { text: 'Sq ft per rider', font: { size: 12 } },
-      range: [0, top],
+      title: { text: narrow ? '' : 'Sq ft per rider', font: { size: 12 } },
+      range: [bottom, top],
       dtick,
       tick0: 0,
       domain: band ? [0, mainTop] : [0, 1],
@@ -309,7 +338,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       yaxis2: {
         ...baseLayout.yaxis,
         range: band,
-        dtick,
+        dtick: bandDtick,
         tick0: 0,
         domain: [bandBottom, 1],
         anchor: 'x' as const,
@@ -317,12 +346,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     } : {}),
     shapes: [...tear, ...stubs],
     annotations,
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, xanchor: 'center' as const,
-      y: -LEGEND_PX / plotPx, yanchor: 'top' as const,
-      font: { color: theme.font, size: 11 },
-    },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     margin: { ...margin, b: marginB },
     autosize: true,
     showlegend: true,
@@ -341,17 +365,20 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       <h2>Room per rider at 8&ndash;9 AM, {years[0]}&ndash;{years[years.length - 1]}</h2>
       <p className="chart-subtitle">
         Average floor space per transit rider entering the Hub, in square feet. Lower means more crowded.
-        {band && <> 2020 sits above a break in the axis, at the same scale.</>}
+        {band && <> 2020 sits above a break in the axis, {sameScale ? 'at the same scale' : 'at a smaller scale'}.</>}
       </p>
-      <Plot
-        data={traces}
-        layout={layout}
-        style={{ height: margin.t + plotPx + marginB }}
-      />
+      <div ref={plotRef} className="chart-bleed">
+        <Plot
+          data={traces}
+          layout={layout}
+          style={{ height: margin.t + plotPx + marginB }}
+        />
+      </div>
       <div className="chart-controls">
         <Toggle options={GROUP_OPTIONS} value={groupBy} onChange={setGroupBy} />
         <FilterDropdown label="Sectors" items={SECTOR_ITEMS} selected={sectors} onChange={setSectors} />
         <FilterDropdown label="Modes" items={MODE_ITEMS} selected={modes} onChange={setModes} />
+        <Toggle options={Y_RANGE_OPTIONS} value={yRange} onChange={setYRange} />
         <Toggle options={SCALE_OPTIONS} value={scale} onChange={setScale} />
       </div>
     </div>

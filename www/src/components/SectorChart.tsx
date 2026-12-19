@@ -1,8 +1,15 @@
-import { useMemo, useState } from 'react'
-import type { Layout, PlotData } from 'plotly.js'
+import { useMemo, useRef } from 'react'
+import type { Layout } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
-import { themedLayout } from 'pltly/plotly'
+import { codeParam, useUrlState } from 'use-prms'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
+import { legendBelow } from '../lib/legend'
+import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
+import { modeParam, resolveMode, valueParam, type PlotMode } from '../lib/plot-modes'
+import { seriesTraces } from '../lib/series-traces'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
+import { ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
 
@@ -23,8 +30,8 @@ const SECTOR_LABELS: Record<string, string> = {
 const SECTORS = ['60th_street', 'brooklyn', 'queens', 'nj'] as const
 
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'NJ\u2192NY' },
-  { value: 'leaving', label: 'NY\u2192NJ' },
+  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD' },
+  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD' },
 ]
 
 const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
@@ -33,44 +40,36 @@ const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
   { value: '24hr', label: 'day' },
 ]
 
-type SectorView = 'stacked' | 'grouped'
-const VIEW_OPTIONS: ToggleOption<SectorView>[] = [
-  { value: 'stacked', label: 'Stacked' },
-  { value: 'grouped', label: 'Grouped' },
-]
+const MODES: PlotMode[] = ['stack', 'group', 'lines']
+const dirParam = codeParam<Direction>('entering', [['entering', 'e'], ['leaving', 'l']])
+const timeParam = codeParam<TimePeriod>('peak_1hr', [['peak_1hr', '1h'], ['peak_period', '3h'], ['24hr', '1d']])
 
 export default function SectorChart({ data }: { data: CrossingRecord[] }) {
-  const [direction, setDirection] = useState<Direction>('entering')
-  const [timePeriod, setTimePeriod] = useState<TimePeriod>('peak_1hr')
-  const [viewMode, setViewMode] = useState<SectorView>('stacked')
+  const [direction, setDirection] = useUrlState('sd', dirParam)
+  const [timePeriod, setTimePeriod] = useUrlState('st', timeParam)
+  const [requestedMode, setMode] = useUrlState('sm', modeParam)
+  const [value, setValue] = useUrlState('sv', valueParam)
+  const mode = resolveMode(requestedMode, MODES)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
-  const { years, sectorTotals } = useMemo(() => {
+  const { years, series } = useMemo(() => {
     const filtered = data.filter(r => r.direction === direction && r.time_period === timePeriod)
-    const yearSet = new Set(filtered.map(r => r.year))
-    const years = [...yearSet].sort()
-
-    const sectorTotals: Record<string, number[]> = {}
-    for (const sector of SECTORS) {
-      sectorTotals[sector] = years.map(y =>
-        filtered
-          .filter(r => r.sector === sector && r.year === y)
-          .reduce((sum, r) => sum + r.passengers, 0)
-      )
-    }
-    return { years, sectorTotals }
+    const years = [...new Set(filtered.map(r => r.year))].sort()
+    const series = SECTORS.map(sector => ({
+      name: SECTOR_LABELS[sector],
+      color: SECTOR_COLORS[sector],
+      values: years.map(y => filtered
+        .filter(r => r.sector === sector && r.year === y)
+        .reduce((sum, r) => sum + r.passengers, 0)),
+    }))
+    return { years, series }
   }, [data, direction, timePeriod])
 
-  const traces: Partial<PlotData>[] = SECTORS.map(sector => ({
-    type: 'bar' as const,
-    name: SECTOR_LABELS[sector],
-    x: years,
-    y: sectorTotals[sector],
-    marker: { color: SECTOR_COLORS[sector] },
-    hovertemplate: `%{y:,.0f} vehicles<extra>${SECTOR_LABELS[sector]}</extra>`,
-  }))
+  const { traces, barmode, yaxis } = seriesTraces(years, series, { mode, value, unit: ' vehicles' })
 
   const timeLabel = timePeriod === 'peak_1hr'
     ? (direction === 'entering' ? '8-9am' : '5-6pm')
@@ -78,49 +77,34 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
       ? (direction === 'entering' ? '7-10am' : '4-7pm')
       : '24hr'
 
-  const baseLayout = themedLayout(theme)
+  const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
+  const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
+  const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
+  const base = chartLayout(theme)
   const layout: Partial<Layout> = {
-    ...baseLayout,
-    barmode: viewMode === 'stacked' ? 'stack' : 'group',
-    title: { text: '' },
+    ...base,
+    barmode,
     xaxis: {
-      ...baseLayout.xaxis,
-      tickvals: years,
-      ticktext: years.map(y => `'${String(y).slice(2)}`),
+      ...base.xaxis,
+      tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth),
+      tickangle: 0,
     },
-    yaxis: {
-      ...baseLayout.yaxis,
-      title: { text: 'Vehicles', font: { size: 12 } },
-      tickformat: ',',
-    },
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, y: -0.15,
-      xanchor: 'center' as const,
-      font: { color: theme.font },
-    },
-    margin: { t: 10, r: 10, b: 60, l: narrow ? 50 : 65 },
-    autosize: true,
-    showlegend: true,
-    hovermode: 'x unified' as const,
-    hoverlabel: {
-      bgcolor: theme.annBg,
-      bordercolor: theme.grid,
-      font: { color: theme.font, size: 12 },
-    },
+    yaxis: { ...base.yaxis, ...yaxis, title: yTitle(value === 'pct' ? 'Share of vehicles' : 'Vehicles', narrow) },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
+    margin,
   }
 
   return (
     <div ref={ref}>
-      <h2>Motor vehicles entering the <Abbr title="Central Business District — Manhattan below 60th St">CBD</Abbr> by sector</h2>
-      <p className="chart-subtitle">{timeLabel}, Fall business day</p>
-      <Plot
-        data={traces}
-        layout={layout}
-        style={{ height: narrow ? 400 : 500 }}
-      />
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
-        <Toggle options={VIEW_OPTIONS} value={viewMode} onChange={setViewMode} />
+      <h2>Motor vehicles {direction} the <Abbr title="Central Business District — Manhattan below 60th St">CBD</Abbr> by sector</h2>
+      <p className="chart-subtitle">{timeLabel}, Fall business day{value === 'pct' && ', share of all sectors'}</p>
+      <div ref={plotRef} className="chart-bleed">
+        <Plot data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
+      </div>
+      <div className="chart-controls">
+        <ModeToggle modes={MODES} value={mode} onChange={setMode} />
+        <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle options={TIME_OPTIONS} value={timePeriod} onChange={setTimePeriod} />
       </div>

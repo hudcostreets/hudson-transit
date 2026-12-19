@@ -13,6 +13,7 @@ interface ToggleProps<V extends string = string> {
   value: V
   onChange: (value: V) => void
   prefix?: ReactNode
+  className?: string
 }
 
 function TooltipButton<V extends string>({ opt, active, onClick }: {
@@ -36,6 +37,8 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
         ref={refs.setReference}
         className={active ? 'active' : ''}
         onClick={onClick}
+        aria-label={typeof opt.label === 'string' ? undefined : opt.tooltip}
+        aria-pressed={active}
         {...getReferenceProps()}
       >
         {opt.label}
@@ -99,9 +102,9 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
   )
 }
 
-export default function Toggle<V extends string>({ options, value, onChange, prefix }: ToggleProps<V>) {
+export default function Toggle<V extends string>({ options, value, onChange, prefix, className }: ToggleProps<V>) {
   return (
-    <div className="toggle">
+    <div className={className ? `toggle ${className}` : 'toggle'}>
       {prefix && <span className="toggle-prefix">{prefix}</span>}
       {options.map(opt => (
         <TooltipButton

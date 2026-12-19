@@ -1,29 +1,29 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import { useActions } from 'use-kbd'
 import { codeParam, floatParam, useUrlState } from 'use-prms'
 import type { HistoryRecord } from '../lib/history-types'
+import { legendBelow } from '../lib/legend'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
+import { marginL, yTitle } from '../lib/plot-layout'
+import { valueParam } from '../lib/plot-modes'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
+import { ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
 
 type By = 'mode' | 'sector' | 'vehicles'
-type Units = 'count' | 'pct'
 
 const byParam = codeParam<By>('mode', [['mode', 'm'], ['sector', 's'], ['vehicles', 'v']])
-const unitsParam = codeParam<Units>('count', [['count', 'n'], ['pct', 'p']])
 
 const BY_OPTIONS: ToggleOption<By>[] = [
   { value: 'mode', label: 'By mode', tooltip: 'People entering, by how they traveled' },
   { value: 'sector', label: 'By sector', tooltip: 'People entering, by where they came from' },
   { value: 'vehicles', label: 'Vehicles', tooltip: 'Autos, taxis, vans and trucks entering, by sector' },
-]
-const UNITS_OPTIONS: ToggleOption<Units>[] = [
-  { value: 'count', label: 'Total' },
-  { value: 'pct', label: '%' },
 ]
 
 interface Series {
@@ -59,11 +59,13 @@ const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 
 export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const [by, setBy] = useUrlState('by', byParam)
-  const [units, setUnits] = useUrlState('u', unitsParam)
+  const [units, setUnits] = useUrlState('u', valueParam)
   const [gapShow, setGapShow] = useUrlState('gv', gapParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
   useActions({
     'history:by-mode': { label: 'History: people by mode', group: 'History', defaultBindings: ['h m'], handler: () => setBy('mode') },
@@ -71,7 +73,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     'history:vehicles': { label: 'History: motor vehicles by sector', group: 'History', defaultBindings: ['h v'], handler: () => setBy('vehicles') },
     'history:units': {
       label: 'History: toggle totals / %', group: 'History', keywords: ['percent', 'share'], defaultBindings: ['h p'],
-      handler: () => setUnits(units === 'pct' ? 'count' : 'pct'),
+      handler: () => setUnits(units === 'pct' ? 'n' : 'pct'),
     },
   })
 
@@ -145,37 +147,46 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     const seen = new Set<number>()
     return marks
       .filter(([y]) => years.includes(y) && !seen.has(y) && seen.add(y))
-      .map(([x, text, ay]) => ({
-        x, y: at(x), text,
-        // Ends lean inward, so their labels stay inside the plot
-        showarrow: true, arrowhead: 0, ax: x === years[years.length - 1] ? -25 : x === first ? 35 : 0, ay,
+      .map(([x, text, ay]) => {
+        // Labels near the ends lean inward, so they stay inside the plot on narrow screens
+        const last = years[years.length - 1]
+        const side: 'left' | 'right' | 'center' = x === first ? 'left' : last - x < (last - first) * 0.15 ? 'right' : 'center'
+        return { x, y: at(x), text, side, ay }
+      })
+      .map(({ x, y, text, side, ay }) => ({
+        x, y, text,
+        showarrow: true, arrowhead: 0, ax: side === 'left' ? 20 : side === 'right' ? -12 : 0, ay,
+        xanchor: side,
         font: { size: 11, color: theme.font },
         bgcolor: theme.annBg,
       }))
   }, [by, totals, years, units, theme.font, theme.annBg])
 
+  const plotHeight = narrow ? 330 : 420
+  const { legend, marginB } = legendBelow({ names: traces.map(t => String(t.name)), plotWidth, plotHeight })
+  const margin = { t: 30, r: 15, l: marginL(narrow), b: marginB }
   const baseLayout = themedLayout(theme)
   const layout: Partial<Layout> = {
     ...baseLayout,
     title: { text: '' },
-    xaxis: { ...baseLayout.xaxis, dtick: 10, range: [years[0] - 1, years[years.length - 1] + 1] },
+    xaxis: {
+      ...baseLayout.xaxis,
+      tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth, years[years.length - 1] - years[0] + 2),
+      tickangle: 0,
+      range: [years[0] - 1, years[years.length - 1] + 1],
+    },
     yaxis: {
       ...baseLayout.yaxis,
-      title: { text: units === 'pct' ? `Share of ${noun.toLowerCase()} (%)` : noun, font: { size: 12 } },
+      title: yTitle(units === 'pct' ? `Share of ${noun.toLowerCase()} (%)` : noun, narrow),
       tickformat: units === 'pct' ? '.0f' : '~s',
       rangemode: 'tozero' as const,
       ...(units === 'pct' ? { range: [0, 100] } : {}),
     },
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, y: -0.1,
-      xanchor: 'center' as const,
-      traceorder: 'normal' as const,
-      font: { color: theme.font, size: 11 },
-    },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     annotations,
     shapes: gapShapes,
-    margin: { t: 30, r: 15, b: 50, l: narrow ? 50 : 65 },
+    margin,
     autosize: true,
     showlegend: true,
     hovermode: 'x unified' as const,
@@ -194,14 +205,16 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
       <p className="chart-subtitle">
         24 hours on a fall business day. Ticks along the bottom mark the years with counts; the faded spans between them are straight lines, not data.
       </p>
-      <Plot
-        data={[...traces, surveyTicks]}
-        layout={layout}
-        style={{ height: narrow ? 420 : 520 }}
-      />
+      <div ref={plotRef} className="chart-bleed">
+        <Plot
+          data={[...traces, surveyTicks]}
+          layout={layout}
+          style={{ height: margin.t + plotHeight + marginB }}
+        />
+      </div>
       <div className="chart-controls">
         <Toggle options={BY_OPTIONS} value={by} onChange={setBy} />
-        <Toggle options={UNITS_OPTIONS} value={units} onChange={setUnits} />
+        <ValueToggle value={units} onChange={setUnits} pctOf="each year's total" />
         <label className="slider-control">
           <span>Gap years</span>
           <input

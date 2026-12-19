@@ -1,8 +1,15 @@
-import { useMemo } from 'react'
-import type { Layout, PlotData } from 'plotly.js'
+import { useMemo, useRef } from 'react'
+import type { Annotations, Layout } from 'plotly.js'
 import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
-import { themedLayout } from 'pltly/plotly'
+import { useUrlState } from 'use-prms'
 import type { PeakRecord } from '../lib/hourly-types'
+import { legendBelow } from '../lib/legend'
+import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
+import { valueParam } from '../lib/plot-modes'
+import { fractions, seriesTraces } from '../lib/series-traces'
+import { yearTicks } from '../lib/ticks'
+import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
+import { ValueToggle } from './PlotToggles'
 import { Abbr } from './Tooltip'
 
 const CATEGORY_CONFIG: Record<string, { label: string, color: string }> = {
@@ -13,108 +20,81 @@ const CATEGORY_CONFIG: Record<string, { label: string, color: string }> = {
 
 const CATEGORIES = ['total_persons', 'transit_passengers', 'motor_vehicles'] as const
 
+const fmtM = (v: number) => `${(v / 1e6).toFixed(2)}M`
+const fmtPct = (f: number) => `${Math.round(f * 100)}%`
+
 export default function PeakChart({ data }: { data: PeakRecord[] }) {
+  const [value, setValue] = useUrlState('pv', valueParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
+  const plotRef = useRef<HTMLDivElement>(null)
+  const plotWidth = usePlotAreaWidth(plotRef)
 
-  const traces = useMemo(() => {
-    return CATEGORIES.map(cat => {
-      const cfg = CATEGORY_CONFIG[cat]
-      const records = data
-        .filter(r => r.category === cat)
-        .sort((a, b) => a.year - b.year)
-
-      return {
-        type: 'scatter' as const,
-        name: cfg.label,
-        x: records.map(r => r.year),
-        y: records.map(r => r.peak_accumulation),
-        mode: 'lines+markers' as const,
-        line: { color: cfg.color, width: 2 },
-        marker: { size: 4, color: cfg.color },
-        hovertemplate: `%{y:,.0f}<extra>${cfg.label}</extra>`,
-      } satisfies Partial<PlotData>
+  const { years, series } = useMemo(() => {
+    const years = [...new Set(data.map(r => r.year))].sort((a, b) => a - b)
+    const series = CATEGORIES.map(cat => {
+      const byYear = new Map(data.filter(r => r.category === cat).map(r => [r.year, r.peak_accumulation]))
+      return { ...CATEGORY_CONFIG[cat], name: CATEGORY_CONFIG[cat].label, values: years.map(y => byYear.get(y) ?? null) }
     })
+    return { years, series }
   }, [data])
 
-  // Annotation for key events
-  const annotations = useMemo(() => {
-    const tp = data.filter(r => r.category === 'total_persons')
-    const covid = tp.find(r => r.year === 2020)
-    const peak = tp.reduce((max, r) => r.peak_accumulation > max.peak_accumulation ? r : max, tp[0])
-    const latest = tp.find(r => r.year === 2024)
+  const pct = value === 'pct'
+  const { traces, yaxis } = seriesTraces(years, series, { mode: 'lines', value, pctOf: 'peak' })
 
-    const anns = []
-    if (peak) {
-      anns.push({
-        x: peak.year, y: peak.peak_accumulation,
-        text: `Peak: ${(peak.peak_accumulation / 1e6).toFixed(2)}M`,
-        showarrow: true, arrowhead: 0, ax: 30, ay: -25,
-        font: { size: 11, color: theme.font },
-      })
-    }
-    if (covid) {
-      anns.push({
-        x: 2020, y: covid.peak_accumulation,
-        text: `COVID: ${(covid.peak_accumulation / 1e6).toFixed(2)}M`,
-        showarrow: true, arrowhead: 0, ax: -30, ay: -25,
-        font: { size: 11, color: theme.font },
-      })
-    }
-    if (latest) {
-      const pct = peak ? Math.round(100 * latest.peak_accumulation / peak.peak_accumulation) : 0
-      anns.push({
-        x: 2024, y: latest.peak_accumulation,
-        text: `${(latest.peak_accumulation / 1e6).toFixed(2)}M (${pct}%)`,
-        showarrow: true, arrowhead: 0, ax: -40, ay: -25,
-        font: { size: 11, color: theme.font },
-      })
-    }
-    return anns
-  }, [data, theme.font])
+  // All persons' peak year, its 2020 low, and the latest year (as a share of the peak)
+  const annotations = useMemo((): Partial<Annotations>[] => {
+    const values = series[0].values.map(v => v ?? 0)
+    const fracs = fractions(series, 'peak')[0].map(f => f ?? 0)
+    const y = (i: number) => pct ? fracs[i] : values[i]
+    const peakIdx = values.indexOf(Math.max(...values))
+    const covidIdx = years.indexOf(2020)
+    const lastIdx = years.length - 1
+    const ann = (i: number, text: string, ax: number) => ({
+      x: years[i], y: y(i), text,
+      showarrow: true, arrowhead: 0, ax, ay: -25,
+      font: { size: 11, color: theme.font },
+    })
+    return [
+      ann(peakIdx, `Peak: ${fmtM(values[peakIdx])}`, 30),
+      ...(covidIdx >= 0 ? [ann(covidIdx, `COVID: ${fmtM(values[covidIdx])} (${fmtPct(fracs[covidIdx])})`, -30)] : []),
+      ann(lastIdx, `${fmtM(values[lastIdx])} (${fmtPct(fracs[lastIdx])})`, -40),
+    ]
+  }, [series, years, pct, theme.font])
 
-  const baseLayout = themedLayout(theme)
+  const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
+  const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
+  const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
+  const base = chartLayout(theme)
   const layout: Partial<Layout> = {
-    ...baseLayout,
-    title: { text: '' },
+    ...base,
     xaxis: {
-      ...baseLayout.xaxis,
-      dtick: 5,
+      ...base.xaxis,
+      tickmode: 'array',
+      ...yearTicks(years[0], years[years.length - 1], plotWidth),
+      tickangle: 0,
+      range: [years[0] - 0.5, years[years.length - 1] + 0.5],
     },
-    yaxis: {
-      ...baseLayout.yaxis,
-      title: { text: 'Persons', font: { size: 12 } },
-      tickformat: ',',
-      rangemode: 'tozero' as const,
-    },
-    legend: {
-      orientation: 'h' as const,
-      x: 0.5, y: -0.15,
-      xanchor: 'center' as const,
-      font: { color: theme.font },
-    },
+    yaxis: { ...base.yaxis, ...yaxis, title: yTitle(pct ? 'Share of peak' : 'Persons', narrow) },
+    legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     annotations,
-    margin: { t: 10, r: 10, b: 60, l: narrow ? 55 : 70 },
-    autosize: true,
-    showlegend: true,
-    hovermode: 'x unified' as const,
-    hoverlabel: {
-      bgcolor: theme.annBg,
-      bordercolor: theme.grid,
-      font: { color: theme.font, size: 12 },
-    },
+    margin,
   }
 
   return (
     <div ref={ref}>
       <h2>Peak accumulation in the Manhattan <Abbr title="The 'Hub' is NYMTC's term for Manhattan's CBD — below 60th St">Hub</Abbr></h2>
-      <p className="chart-subtitle">Maximum persons present on a Fall business day, 1975&ndash;2024</p>
-      <Plot
-        data={traces}
-        layout={layout}
-        style={{ height: narrow ? 400 : 500 }}
-      />
+      <p className="chart-subtitle">
+        Maximum persons present on a Fall business day, {years[0]}&ndash;{years[years.length - 1]}
+        {pct && ', each series as a share of its own peak year'}
+      </p>
+      <div ref={plotRef} className="chart-bleed">
+        <Plot data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
+      </div>
+      <div className="chart-controls">
+        <ValueToggle value={value} onChange={setValue} pctOf="each series' peak year" pctLabel="% of peak" />
+      </div>
     </div>
   )
 }

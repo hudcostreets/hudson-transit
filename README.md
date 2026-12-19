@@ -58,10 +58,10 @@ The [web app][live] has 6 interactive views on the main pages, plus 3 on [`/hist
 |-------|-------------|----------|
 | **Unified Chart** | NJ→NY crossings: bubble scatter, grouped bars, stacked %, recovery index | View, direction, time period, granularity, palette |
 | **Flow Map** | Geographic Sankey ribbons over a basemap of NJ↔Manhattan, width-proportional to passengers per crossing/mode (incl. multi-source ferry network) | Direction, time period, year, inline-legend, geo-scale, width-scale, hover-padding |
-| **Hourly Profile** | Stacked area of CBD entries/exits by hour | Mode vs sector, direction, year |
-| **Mode Share** | Stacked bar of daily persons by mode across years | Absolute vs %, direction |
-| **Sector Vehicles** | Motor vehicles by sector (stacked or grouped bars) | View, direction, time period |
-| **Peak Accumulation** | 50-year timeline of max persons in Manhattan Hub | (annotated, no toggles) |
+| **Hourly Profile** | CBD entries/exits by hour, stacked or as lines | Mode vs sector, direction, # / % of each hour, year (2012–2024 slider) |
+| **Mode Share** | Daily persons by mode across years, stacked or as lines | # / % of each year, direction |
+| **Sector Vehicles** | Motor vehicles by sector: stacked, grouped or lines | # / % of each year, direction, time period |
+| **Peak Accumulation** | 50-year timeline of max persons in Manhattan Hub | # / % of each series' peak |
 
 On [`/history`][history-live]:
 
@@ -69,9 +69,9 @@ On [`/history`][history-live]:
 |-------|-------------|----------|
 | **People entering the Hub, 1932–2024** | Stacked area of 24hr entries; survey years ticked along the bottom, the spans between them faded. Expandable notes on methods and history | By mode / by sector / motor vehicles, total vs. % |
 | **Jobs vs. people entering / leaving** | Jobs and crossings (24hr, AM or PM peak period and hour) indexed to 2019; jobs since 2021 are NYMTC forecasts; 1999's peak counts were lost on 9/11 | Entering (Table 3, 1991–) / leaving (Table 21A, 2012–) |
-| **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits above an axis break (same scale on both sides), or off the top | By sector / by mode, sector and mode filters, axis break / clip 2020 |
+| **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits above an axis break (at the same scale when it fits in 30% of the plot's height, else smaller), or off the top | By sector / by mode, sector and mode filters, y-axis fit / from 0, axis break / clip 2020 |
 
-Plotly charts support legend hover highlight and click-to-solo via [pltly]; the flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top.
+The Plotly charts share their controls and axes: a stacked / grouped / lines toggle (icons from [path]'s, same shapes), # / %, hover labels with both, compact y ticks ("30k", "1.5M"), and hour and year ticks thinned to fit the plot's width, unrotated ([`ticks.ts`](www/src/lib/ticks.ts)). They support legend hover highlight and click-to-solo via [pltly]; the flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top.
 
 Every page has a header linking the others, and keyboard actions via [use-kbd]: `g j` / `g s` / `g h` / `g f` go to NJ crossings / all sectors / history / data, `shift+t` cycles the theme, and each chart registers its own (e.g. `c b`: room per rider on buses, by sector). `⌘K` opens the command palette; `?` lists all bindings.
 
@@ -119,6 +119,7 @@ Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT]
 [gdrive]: https://drive.google.com/drive/folders/16YYlcHoCA3scyvCNXfBKEf0P_41IRpJS
 [live]: https://hbt.hccs.dev
 [history-live]: https://hbt.hccs.dev/history
+[path]: https://github.com/hudcostreets/path
 [Plotly.js]: https://plotly.com/javascript/
 [pltly]: https://github.com/runsascoded/pltly
 [use-kbd]: https://github.com/runsascoded/use-kbd
