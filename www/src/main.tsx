@@ -1,11 +1,11 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { canonicalSectionSearch } from './lib/sections'
+import { canonicalSearch } from './lib/canonical-search'
 
-// Older links name their section by id (`?p=hourly`): show its code (`?p=h`) before anything reads the URL
+// Older links' params (`?p=hourly`, `?yr=`, `/`'s view as `?y=`) as current ones, before anything reads the URL
 {
-  const search = canonicalSectionSearch(location.search)
+  const search = canonicalSearch(location.search)
   if (search !== location.search) history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`)
 }
 

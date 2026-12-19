@@ -20,6 +20,7 @@ import {
   titles, TIME_LABELS, type Direction, type OgLayout, type OgPage, type OgView, type SectionView, type TimePeriod,
 } from './og'
 import { breakdownParam, cbdDirParam } from '../src/lib/nyc-series'
+import { canonicalSearch } from '../src/lib/canonical-search'
 import { pageOf } from '../src/lib/pages'
 import { pageSection, SECTION_KEY, type Section } from '../src/lib/sections'
 import { timeParam } from '../src/lib/time-period'
@@ -81,11 +82,11 @@ function ogImageUrl(origin: string, view: OgView, version: string): string {
 
 const get = (p: URLSearchParams, k: string): string | undefined => p.get(k) ?? undefined
 
-/** The card view for a `/nyc` section, from its plot's params (`?hd`, `?hb`, `?yr`; `?md`; `?sd`, `?st`), if it has
+/** The card view for a `/nyc` section, from its plot's params (`?hd`, `?hb`, `?y`; `?md`; `?sd`, `?st`), if it has
  *  its own card. */
 export function sectionView(code: string, p: URLSearchParams): SectionView | null {
   if (code === 'h') {
-    const want = Number(p.get('yr'))
+    const want = Number(p.get('y'))
     const latest = HOURLY_YEARS[HOURLY_YEARS.length - 1]
     const year = want ? HOURLY_YEARS.reduce((b, y) => Math.abs(y - want) < Math.abs(b - want) ? y : b, latest) : latest
     return { code, dir: cbdDirParam.decode(get(p, 'hd')), breakdown: breakdownParam.decode(get(p, 'hb')), year }
@@ -102,7 +103,7 @@ function sectionImageUrl(origin: string, v: SectionView, version: string): strin
   if (v.code === 'h') {
     set('hd', cbdDirParam.encode(v.dir))
     set('hb', breakdownParam.encode(v.breakdown))
-    if (v.year !== HOURLY_YEARS[HOURLY_YEARS.length - 1]) q.set('yr', String(v.year))
+    if (v.year !== HOURLY_YEARS[HOURLY_YEARS.length - 1]) q.set('y', String(v.year))
   } else if (v.code === 'd') {
     set('md', cbdDirParam.encode(v.dir))
   } else {
@@ -111,6 +112,13 @@ function sectionImageUrl(origin: string, v: SectionView, version: string): strin
   }
   q.set('v', version)
   return `${origin}/og/nyc/${v.code}.png?${q}`
+}
+
+/** `url` with older links' params as current ones (`?yr=` → `?y=`, …), as the app rewrites them on load. */
+function canonicalUrl(url: URL): URL {
+  const out = new URL(url)
+  out.search = canonicalSearch(url.search)
+  return out
 }
 
 /** A link naming a section (`?p=`) unfurls with that section's title (and, for `/nyc`'s stacked charts, its own
@@ -129,7 +137,8 @@ function withSection(meta: OgMeta, section: Section | undefined, url: URL, versi
   }
 }
 
-export function resolveOgMeta(url: URL, version: string): OgMeta {
+export function resolveOgMeta(raw: URL, version: string): OgMeta {
+  const url = canonicalUrl(raw)
   const section = pageSection(pageOf(url.pathname), url.searchParams.get(SECTION_KEY))
   return withSection(pageOgMeta(url, version), section, url, version)
 }
@@ -231,7 +240,7 @@ async function handleSectionOg(request: Request, code: string, ctx: ExecutionCon
   const cache = caches.default
   const hit = await cache.match(request)
   if (hit) return hit
-  const view = sectionView(code, new URL(request.url).searchParams)!
+  const view = sectionView(code, canonicalUrl(new URL(request.url)).searchParams)!
   const response = await sectionImage(view)
   ctx.waitUntil(cache.put(request, response.clone()))
   return response

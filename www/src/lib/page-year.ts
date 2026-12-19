@@ -1,6 +1,6 @@
 import { type Param, useUrlState } from 'use-prms'
 
-/** `?yr=` (as on `/`'s map): the year every chart on the page without a time axis shows; absent, each chart's latest. */
+/** `?y=` (as on `/`'s map): the year every chart on the page without a time axis shows; absent, each chart's latest. */
 const yearParam: Param<number | null> = {
   encode: y => y === null ? undefined : String(y),
   decode: s => {
@@ -9,10 +9,10 @@ const yearParam: Param<number | null> = {
   },
 }
 
-/** The page's year (`?yr=`), snapped to the nearest of `years` (sorted) a chart has data for. Every hook on the page
+/** The page's year (`?y=`), snapped to the nearest of `years` (sorted) a chart has data for. Every hook on the page
  *  reads and writes the same param, so moving one chart's slider moves them all. */
 export function usePageYear(years: number[]): [number, (y: number) => void] {
-  const [requested, setYear] = useUrlState('yr', yearParam)
+  const [requested, setYear] = useUrlState('y', yearParam)
   const latest = years[years.length - 1]
   const year = requested === null
     ? latest

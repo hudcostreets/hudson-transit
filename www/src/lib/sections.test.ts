@@ -19,7 +19,7 @@ describe('sections', () => {
   })
 
   it('canonicalizes `?p=` to codes, leaving other params', () => {
-    expect(canonicalSectionSearch('?yr=2019&p=hourly&hm=l')).toEqual('?yr=2019&p=h&hm=l')
+    expect(canonicalSectionSearch('?y=2019&p=hourly&hm=l')).toEqual('?y=2019&p=h&hm=l')
     expect(canonicalSectionSearch('?p=h')).toEqual('?p=h')
     expect(canonicalSectionSearch('?pv=p')).toEqual('?pv=p')
   })

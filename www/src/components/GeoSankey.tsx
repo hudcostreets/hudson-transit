@@ -366,7 +366,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   }), [latestYear])
   const [direction, setDirection] = useUrlState('d', dirParam)
   const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
-  const [year, setYear] = useUrlState('yr', yearParam)
+  const [year, setYear] = useUrlState('y', yearParam)
   const selectedYear = year ?? latestYear
 
   const [geoScale, setGeoScale] = useMapGeoScale()

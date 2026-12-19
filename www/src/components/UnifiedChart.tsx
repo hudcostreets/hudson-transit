@@ -109,7 +109,7 @@ function isCanonical(direction: Direction, timePeriod: TimePeriod, granularity: 
 }
 
 export default function UnifiedChart({ data, clean = false }: { data: CrossingRecord[]; clean?: boolean }) {
-  const [view, setView] = useUrlState('y', viewParam)
+  const [view, setView] = useUrlState('v', viewParam)
   const [direction, setDirection] = useUrlState('d', dirParam)
   const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
   const [granularity, setGranularity] = useUrlState('g', granParam)

@@ -355,7 +355,7 @@ export async function sectionImage(v: SectionView): Promise<Response> {
   return png(sectionCard(v))
 }
 
-/** The hourly card's years (`?yr=` snaps to the nearest). */
+/** The hourly card's years (`?y=` snaps to the nearest). */
 export const HOURLY_YEARS = ogData.hourlyYears
 
 async function png(html: string): Promise<Response> {
