@@ -22,7 +22,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   onClick: () => void
 }) {
   const [open, setOpen] = useState(false)
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,
     placement: 'bottom',
@@ -34,7 +34,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   return (
     <>
       <button
-        ref={refs.setReference}
+        ref={setReference}
         className={active ? 'active' : ''}
         onClick={onClick}
         aria-label={typeof opt.label === 'string' ? undefined : opt.tooltip}
@@ -46,7 +46,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
       {opt.tooltip && open && (
         <FloatingPortal>
           <div
-            ref={refs.setFloating}
+            ref={setFloating}
             className="toggle-tooltip"
             style={floatingStyles}
             {...getFloatingProps()}
@@ -67,7 +67,7 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
   children: ReactNode
 }) {
   const [open, setOpen] = useState(false)
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,
     placement: 'bottom',
@@ -79,7 +79,7 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
   return (
     <>
       <button
-        ref={refs.setReference}
+        ref={setReference}
         className={`toggle-standalone${active ? ' active' : ''}`}
         onClick={onClick}
         {...getReferenceProps()}
@@ -89,7 +89,7 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
       {tooltip && open && (
         <FloatingPortal>
           <div
-            ref={refs.setFloating}
+            ref={setFloating}
             className="toggle-tooltip"
             style={floatingStyles}
             {...getFloatingProps()}

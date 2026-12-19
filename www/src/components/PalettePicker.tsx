@@ -9,7 +9,7 @@ export default function PalettePicker<V extends string>({ options, value, onChan
   onChange: (value: V) => void
 }) {
   const [open, setOpen] = useState(false)
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,
     placement: 'bottom-end',
@@ -22,7 +22,7 @@ export default function PalettePicker<V extends string>({ options, value, onChan
   return (
     <>
       <button
-        ref={refs.setReference}
+        ref={setReference}
         className="palette-trigger"
         {...getReferenceProps()}
         aria-label="Color scheme"
@@ -32,7 +32,7 @@ export default function PalettePicker<V extends string>({ options, value, onChan
       {open && (
         <FloatingPortal>
           <div
-            ref={refs.setFloating}
+            ref={setFloating}
             className="palette-popover"
             style={floatingStyles}
             {...getFloatingProps()}

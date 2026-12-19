@@ -83,7 +83,7 @@ const clean = new URLSearchParams(location.search).has('clean')
 
 function App() {
   return (
-    <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => (m as any).default ?? m)} deferAutoMargin>
+    <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => m.default ?? m)} deferAutoMargin>
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
       <SiteActions page={page} />
       <SectionSpy page={page} />
