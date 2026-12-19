@@ -4,6 +4,8 @@ import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import { useActions } from 'use-kbd'
 import { codeParam, useUrlState } from 'use-prms'
+import { FADE_OPACITY, legendModeParam } from '../lib/plot-modes'
+import { LegendModeToggle } from './PlotToggles'
 import type { EmploymentRecord } from '../lib/history-types'
 import type { HourlyRecord } from '../lib/hourly-types'
 import { hourlyTotals, PEAKS, type Direction } from '../lib/hourly-totals'
@@ -50,6 +52,7 @@ function series(direction: Direction): { field: Field, label: string, color?: st
 
 export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], hourly: HourlyRecord[] }) {
   const [direction, setDirection] = useUrlState('jd', dirParam)
+  const [legendMode, setLegendMode] = useUrlState('jl', legendModeParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
@@ -192,13 +195,14 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
         {direction === 'leaving' && <> Hourly counts of people leaving start in 2012.</>}
       </p>
       <div ref={plotRef} className="chart-bleed">
-        <Plot
+        <Plot soloMode={legendMode === 'solo' ? 'hide' : 'fade'} fadeOpacity={FADE_OPACITY}
           data={traces}
           layout={layout}
           style={{ height: margin.t + plotHeight + marginB }}
         />
       </div>
       <div className="chart-controls">
+        <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
       </div>
     </div>

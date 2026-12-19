@@ -27,6 +27,7 @@ import NycFlowMap from './components/NycFlowMap'
 import HistoryChart from './components/HistoryChart'
 import JobsChart from './components/JobsChart'
 import CrowdingChart from './components/CrowdingChart'
+import { SectionSpy } from './components/SectionSpy'
 import { SiteActions, SiteHeader } from './components/SiteNav'
 import { PAGES, pageOf } from './lib/pages'
 import { SDTooltipRenderer } from './components/Tooltip'
@@ -84,7 +85,8 @@ function App() {
   return (
     <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => (m as any).default ?? m)} deferAutoMargin>
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
-      <SiteActions />
+      <SiteActions page={page} />
+      <SectionSpy page={page} />
       <div className="app">
         {!clean && <SiteHeader page={page} />}
         <main>

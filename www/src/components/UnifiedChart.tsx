@@ -10,6 +10,7 @@ import { lerp } from 'pltly/plotly'
 import { mobileSafeConfig, mobileSafeLayout } from 'pltly/mobile'
 import type { PlotTheme } from 'pltly/plotly'
 import type { CrossingRecord, ViewMode, Direction, TimePeriod, Granularity } from '../lib/types'
+import { timeOptions } from '../lib/time-period'
 import { COLOR_SCHEMES } from '../lib/colors'
 import { themeParam } from '../lib/theme'
 import { filterCrossings, crossingSeriesArrays, aggregateByMode, toPercentages } from '../lib/transform'
@@ -64,11 +65,6 @@ const DIR_OPTIONS: ToggleOption<Direction>[] = [
   { value: 'leaving', label: 'NY\u2192NJ', tooltip: 'Leaving NYC' },
 ]
 
-const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
-  { value: 'peak_1hr', label: '1hr', tooltip: 'Peak hour' },
-  { value: 'peak_period', label: '3hr', tooltip: 'Peak period' },
-  { value: '24hr', label: 'day', tooltip: '24-hour' },
-]
 
 const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
   { value: 'crossing', label: 'crossing', tooltip: 'By crossing' },
@@ -412,7 +408,7 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
         <div className="toggle-bar">
           <Toggle options={VIEW_OPTIONS} value={view} onChange={setView} />
           <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-          <Toggle options={TIME_OPTIONS} value={timePeriod} onChange={setTimePeriod} />
+          <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
           <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
           {view === 'scatter' && canonical && (
             <ToggleButton

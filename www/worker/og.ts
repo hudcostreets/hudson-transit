@@ -133,13 +133,20 @@ const BIG_CHART: ChartDims = { w: CHART_W, h: CHART_H, axisW: AXIS_W, fontPx: 18
 const yearTotals = (series: OgSeries[]): number[] =>
   ogData.years.map((_, i) => series.reduce((s, x) => s + x.values[i], 0))
 
-function chart(series: OgSeries[], { w: CHART_W, h: CHART_H, axisW: AXIS_W, fontPx }: ChartDims = BIG_CHART): string {
-  const years = ogData.years
-  const totals = yearTotals(series)
+const yearLabel = (y: number): string => `'${String(y).slice(2)}`
+
+/** Stacked bars of `series` over `xs` (their labels; every `every`th shown), years by default. */
+function chart(
+  series: OgSeries[],
+  { w: CHART_W, h: CHART_H, axisW: AXIS_W, fontPx }: ChartDims = BIG_CHART,
+  xs: string[] = ogData.years.map(yearLabel),
+  every = 1,
+): string {
+  const totals = xs.map((_, i) => series.reduce((s, x) => s + x.values[i], 0))
   const step = niceStep(Math.max(...totals))
   const top = Math.ceil(Math.max(...totals) / step) * step
   const y = (v: number): number => CHART_H - (v / top) * CHART_H
-  const band = CHART_W / years.length
+  const band = CHART_W / xs.length
   const barW = band * 0.68
 
   const ticks: number[] = []
@@ -147,7 +154,7 @@ function chart(series: OgSeries[], { w: CHART_W, h: CHART_H, axisW: AXIS_W, font
   const grid = ticks.map(v =>
     `<line x1="0" y1="${y(v).toFixed(1)}" x2="${CHART_W}" y2="${y(v).toFixed(1)}" stroke="${GRID}" stroke-width="${v === 0 ? 2 : 1}"/>`,
   ).join('')
-  const bars = years.map((_, i) => {
+  const bars = xs.map((_, i) => {
     let acc = 0
     const x = (i * band + (band - barW) / 2).toFixed(1)
     return series.map(s => {
@@ -163,8 +170,8 @@ function chart(series: OgSeries[], { w: CHART_W, h: CHART_H, axisW: AXIS_W, font
   const yLabels = ticks.map(v =>
     `<span style="display:flex;position:absolute;right:${fontPx * 2 / 3}px;top:${(y(v) - fontPx * 2 / 3).toFixed(1)}px;font-size:${fontPx}px;color:${MUTED};">${esc(fmtCount(v))}</span>`,
   ).join('')
-  const xLabels = years.map(yr =>
-    `<span style="display:flex;justify-content:center;width:${band.toFixed(1)}px;font-size:${fontPx}px;color:${MUTED};">'${String(yr).slice(2)}</span>`,
+  const xLabels = xs.map((x, i) =>
+    `<span style="display:flex;justify-content:center;width:${band.toFixed(1)}px;font-size:${fontPx}px;color:${MUTED};">${i % every ? '' : esc(x)}</span>`,
   ).join('')
 
   return div(
@@ -177,20 +184,23 @@ function chart(series: OgSeries[], { w: CHART_W, h: CHART_H, axisW: AXIS_W, font
   )
 }
 
-function legend(series: OgSeries[]): string {
-  const years = ogData.years
-  const last = years.length - 1
+/** Each series' value at its last x (`at`, by default), under `heading` (the latest year's, by default). */
+function legend(
+  series: OgSeries[],
+  heading = `${ogData.years[ogData.years.length - 1]} PASSENGERS`,
+  at: (s: OgSeries) => number = s => s.values[s.values.length - 1],
+): string {
   const rows = [...series].reverse().map(s =>
     div(
       'flex-direction:row;align-items:center;margin-bottom:10px;',
       div(`width:18px;height:18px;border-radius:4px;background:${s.color};margin-right:12px;`) +
         span(`flex-grow:1;font-size:22px;color:${TEXT};`, s.label) +
-        span(`font-size:22px;font-weight:700;color:${TEXT};`, fmtCount(s.values[last])),
+        span(`font-size:22px;font-weight:700;color:${TEXT};`, fmtCount(at(s))),
     ),
   ).join('')
   return div(
     `flex-direction:column;width:${LEGEND_W}px;justify-content:center;`,
-    span(`font-size:18px;color:${MUTED};letter-spacing:2px;margin-bottom:14px;`, `${years[last]} PASSENGERS`) + rows,
+    span(`font-size:18px;color:${MUTED};letter-spacing:2px;margin-bottom:14px;`, heading) + rows,
   )
 }
 
@@ -199,20 +209,24 @@ const eyebrow = (): string =>
 
 function chartCard(view: OgView): string {
   const series = seriesFor(view)
-  const { title, subtitle } = titles(view)
+  return card(titles(view), chart(series) + legend(series))
+}
+
+/** Title, subtitle, and a chart + legend `body`. */
+function card({ title, subtitle }: { title: string; subtitle: string }, body: string): string {
   const header = div(
     'flex-direction:column;',
     div(
       'flex-direction:row;justify-content:space-between;',
       eyebrow() + span(`font-size:20px;color:${MUTED};`, 'hbt.hccs.dev'),
     ) +
-      span(`font-size:50px;font-weight:700;color:${TEXT};margin-top:14px;line-height:1.1;`, title) +
+      // One line: longer titles (the section cards') a size down
+      span(`font-size:${title.length > 34 ? 42 : 50}px;font-weight:700;color:${TEXT};margin-top:14px;line-height:1.1;`, title) +
       span(`font-size:26px;color:${MUTED};margin-top:8px;`, subtitle),
   )
-  const body = div('flex-direction:row;justify-content:space-between;margin-top:30px;', chart(series) + legend(series))
   return div(
     `width:${W}px;height:${H}px;background:${BG};padding:${PAD - 10}px ${PAD}px;flex-direction:column;font-family:'Inter';`,
-    header + body,
+    header + div('flex-direction:row;justify-content:space-between;margin-top:30px;', body),
   )
 }
 
@@ -300,8 +314,53 @@ export function renderCard(view: OgView, layout: OgLayout = DEFAULT_LAYOUT, mapU
 }
 
 export async function ogImage(view: OgView, layout: OgLayout = DEFAULT_LAYOUT, mapUri?: string): Promise<Response> {
+  return png(renderCard(view, layout, mapUri))
+}
+
+/** A `/nyc` section's card (`?p=h|d|s`), from its plot's params. */
+export type SectionView =
+  | { code: 'h'; dir: Direction; breakdown: 'mode' | 'sector'; year: number }
+  | { code: 'd'; dir: Direction }
+  | { code: 's'; dir: Direction; time: TimePeriod }
+
+const hourLabel = (h: number): string => `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`
+const span_ = (xs: number[]): string => `${xs[0]}–${xs[xs.length - 1]}`
+
+export function sectionTitles(v: SectionView): { title: string; subtitle: string } {
+  if (v.code === 'h') {
+    return { title: `Persons ${v.dir} the CBD by hour`, subtitle: `${v.year}, Fall business day, by ${v.breakdown}` }
+  }
+  if (v.code === 'd') {
+    return { title: `Daily persons ${v.dir} the CBD by mode`, subtitle: `All sectors, 24hr, Fall business day · ${span_(ogData.modeShare[v.dir].x)}` }
+  }
+  return {
+    title: `Motor vehicles ${v.dir} the CBD by sector`,
+    subtitle: `${TIME_LABELS[v.dir][v.time]}, Fall business day · ${span_(ogData.sectors[`${v.dir}|${v.time}`].x)}`,
+  }
+}
+
+export function sectionCard(v: SectionView): string {
+  const titles = sectionTitles(v)
+  if (v.code === 'h') {
+    const { x, series } = ogData.hourly[`${v.dir}|${v.breakdown}|${v.year}`]
+    const total = (s: OgSeries) => s.values.reduce((a, b) => a + b, 0)
+    return card(titles, chart(series, BIG_CHART, x.map(hourLabel), 3) + legend(series, `${v.year} DAILY TOTAL`, total))
+  }
+  const { x, series } = v.code === 'd' ? ogData.modeShare[v.dir] : ogData.sectors[`${v.dir}|${v.time}`]
+  const heading = `${x[x.length - 1]} ${v.code === 'd' ? 'PERSONS' : 'VEHICLES'}`
+  return card(titles, chart(series, BIG_CHART, x.map(yearLabel)) + legend(series, heading))
+}
+
+export async function sectionImage(v: SectionView): Promise<Response> {
+  return png(sectionCard(v))
+}
+
+/** The hourly card's years (`?yr=` snaps to the nearest). */
+export const HOURLY_YEARS = ogData.hourlyYears
+
+async function png(html: string): Promise<Response> {
   const [regular, bold] = await loadFonts()
-  return new ImageResponse(renderCard(view, layout, mapUri), {
+  return new ImageResponse(html, {
     width: W,
     height: H,
     fonts: [

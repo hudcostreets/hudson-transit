@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
+      // If the URL names a section (`?p=h`, or `#hourly`), hide `<html>` until the scroll spy lands on it, so the page
+      // top doesn't flash first. `useRevealAtSection` reveals once the section mounts; the 5s timeout is a fallback
+      // in case JS never runs.
+      if (/[?&]p=/.test(location.search) || location.hash) {
+        document.documentElement.style.visibility = 'hidden';
+        setTimeout(function() { document.documentElement.style.visibility = ''; }, 5000);
+      }
+    </script>
+    <script>
       // Set theme before first paint to avoid flash
       (function() {
         var p = new URLSearchParams(location.search).get('T')

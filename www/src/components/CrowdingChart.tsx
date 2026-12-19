@@ -4,6 +4,8 @@ import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import { useActions } from 'use-kbd'
 import { codeParam, codesParam, useUrlState, type Param } from 'use-prms'
+import { FADE_OPACITY, legendModeParam } from '../lib/plot-modes'
+import { LegendModeToggle } from './PlotToggles'
 import type { CrowdingRecord } from '../lib/history-types'
 import { legendBelow } from '../lib/legend'
 import { yearTicks } from '../lib/ticks'
@@ -174,6 +176,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   const [groupBy, setGroupBy] = useUrlState('cg', groupByParam)
   const [sectors, setSectors] = useUrlState('cs', sectorsParam)
   const [modes, setModes] = useUrlState('cm', modesParam)
+  const [legendMode, setLegendMode] = useUrlState('cl', legendModeParam)
   const [scale, setScale] = useUrlState('cb', scaleParam)
   const [yRange, setYRange] = useUrlState('cy', yRangeParam)
   const { ref, width } = useContainerWidth()
@@ -368,13 +371,14 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
         {band && <> 2020 sits above a break in the axis, {sameScale ? 'at the same scale' : 'at a smaller scale'}.</>}
       </p>
       <div ref={plotRef} className="chart-bleed">
-        <Plot
+        <Plot soloMode={legendMode === 'solo' ? 'hide' : 'fade'} fadeOpacity={FADE_OPACITY}
           data={traces}
           layout={layout}
           style={{ height: margin.t + plotPx + marginB }}
         />
       </div>
       <div className="chart-controls">
+        <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
         <Toggle options={GROUP_OPTIONS} value={groupBy} onChange={setGroupBy} />
         <FilterDropdown label="Sectors" items={SECTOR_ITEMS} selected={sectors} onChange={setSectors} />
         <FilterDropdown label="Modes" items={MODE_ITEMS} selected={modes} onChange={setModes} />

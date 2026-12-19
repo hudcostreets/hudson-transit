@@ -17,7 +17,10 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { useUrlState, codeParam } from 'use-prms'
 import { pxToHalfDeg, pxToDeg, offsetPath, ribbonArrow, flowFillPaint } from 'geo-sankey'
 import type { LatLon } from 'geo-sankey'
-import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
+import type { CrossingRecord, Direction } from '../lib/types'
+import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
+import { usePageYear } from '../lib/page-year'
+import { YearSlider } from './YearSlider'
 import { type AppendixIIIRecord, NYC_MODE_ORDER, type NycMode, type Sector } from '../lib/nyc-types'
 import { type AppendixIIIDetailRecord, type CrossingFlow, buildCrossingFlows, mergeSubwayFlows } from '../lib/nyc-data'
 import { type CrossingId, CROSSINGS, SIXTIETH_WEST, SIXTIETH_EAST } from '../lib/nyc-crossings'
@@ -79,9 +82,6 @@ function defaultView(): { lat: number; lng: number; zoom: number } {
 const dirParam = codeParam<Direction>('entering', [
   ['entering', 'njny'], ['leaving', 'nynj'],
 ])
-const timeParam = codeParam<TimePeriod>('peak_1hr', [
-  ['peak_1hr', '1h'], ['peak_period', '3h'], ['24hr', '1d'],
-])
 type SubwayGrouping = 'merged' | 'split'
 const subwayParam = codeParam<SubwayGrouping>('merged', [
   ['merged', 'm'], ['split', 's'],
@@ -89,11 +89,6 @@ const subwayParam = codeParam<SubwayGrouping>('merged', [
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
   { value: 'entering', label: 'Entering', tooltip: 'Entering CBD' },
   { value: 'leaving',  label: 'Leaving',  tooltip: 'Leaving CBD' },
-]
-const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
-  { value: 'peak_1hr', label: '1hr' },
-  { value: 'peak_period', label: '3hr' },
-  { value: '24hr', label: 'day' },
 ]
 const SUBWAY_OPTIONS: ToggleOption<SubwayGrouping>[] = [
   { value: 'merged', label: 'merged', tooltip: 'Merge 60th-St express+local pairs into one ribbon per trunk' },
@@ -202,14 +197,11 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
     return () => el.removeEventListener('wheel', onWheel)
   }, [])
 
-  // Latest year × current direction × time period.
-  const activeFlows = useMemo(() => {
-    const yearSet = new Set(flows.map(r => r.year))
-    const latestYear = Math.max(...yearSet)
-    return flows
-      .filter(f => f.year === latestYear && f.direction === direction && f.time_period === timePeriod)
-      .filter(f => f.persons > 0)
-  }, [flows, direction, timePeriod])
+  const years = useMemo(() => [...new Set(flows.map(r => r.year))].sort((a, b) => a - b), [flows])
+  const [year, setYear] = usePageYear(years)
+  const activeFlows = useMemo(() => flows
+    .filter(f => f.year === year && f.direction === direction && f.time_period === timePeriod)
+    .filter(f => f.persons > 0), [flows, year, direction, timePeriod])
 
   const maxPersons = useMemo(() => {
     let m = 0
@@ -361,14 +353,13 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   }, [labeledCrossings, crossingTotals, direction])
 
   const dirLabel = direction === 'entering' ? 'Entering CBD' : 'Leaving CBD'
-  const timeLabel = timePeriod === 'peak_1hr' ? (direction === 'entering' ? '8-9am' : '5-6pm') :
-                    timePeriod === 'peak_period' ? (direction === 'entering' ? '7-10am' : '4-7pm') : '24hr'
+  const timeLabel = timeWindow(timePeriod, direction)
   const totalPersons = activeFlows.reduce((s, f) => s + f.persons, 0)
 
   return (
     <div className="geo-sankey">
       <h2>NYC-wide CBD flows</h2>
-      <p className="chart-subtitle">{dirLabel}, {timeLabel}, {Math.round(totalPersons / 1000)}k total · 2024</p>
+      <p className="chart-subtitle">{dirLabel}, {timeLabel}, {Math.round(totalPersons / 1000)}k total · {year}</p>
       <div
         ref={containerRef}
         style={{
@@ -483,8 +474,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', alignItems: 'center', marginTop: 8 }}>
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={TIME_OPTIONS} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
         <Toggle options={SUBWAY_OPTIONS} value={subwayGrouping} onChange={setSubwayGrouping} />
+        <YearSlider years={years} value={year} onChange={setYear} />
         <MapControls
           widthScale={widthScale} setWidthScale={setWidthScale}
           geoScale={geoScale} setGeoScale={setGeoScale}

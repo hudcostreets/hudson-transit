@@ -3,6 +3,7 @@ import type { MapRef } from 'react-map-gl/maplibre'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
+import { timeOptions } from '../lib/time-period'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
 import { useUrlState } from 'use-prms'
@@ -262,7 +263,6 @@ function aggregateFlows(records: CrossingRecord[], year: number): FlowDatum[] {
 
 const REF_LAT = 40.74
 
-const TIMES: TimePeriod[] = ['peak_1hr', 'peak_period', '24hr']
 // Default direction is `entering` (NJ→NY); leave the URL param absent for it.
 const dirParam = {
   encode: (v: Direction) => v === 'entering' ? undefined : 'nynj',
@@ -1355,7 +1355,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           onChange={v => setDirection(v as Direction)}
         />
         <Toggle
-          options={TIMES.map(t => ({ value: t, label: { peak_1hr: '1hr', peak_period: '3hr', '24hr': 'day' }[t] }))}
+          options={timeOptions(direction)}
           value={timePeriod}
           onChange={v => setTimePeriod(v as TimePeriod)}
         />

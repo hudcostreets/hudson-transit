@@ -233,6 +233,8 @@ main {
 
   section {
     padding: 0;
+    // Where a section lands when linked or jumped to (`?p=`)
+    scroll-margin-top: 0.5rem;
 
     h2 {
       margin: 0;

@@ -5,11 +5,11 @@ import { useUrlState } from 'use-prms'
 import type { PeakRecord } from '../lib/hourly-types'
 import { legendBelow } from '../lib/legend'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
-import { valueParam } from '../lib/plot-modes'
+import { FADE_OPACITY, legendModeParam, valueParam } from '../lib/plot-modes'
 import { fractions, seriesTraces } from '../lib/series-traces'
 import { yearTicks } from '../lib/ticks'
 import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
-import { ValueToggle } from './PlotToggles'
+import { LegendModeToggle, ValueToggle } from './PlotToggles'
 import { Abbr } from './Tooltip'
 
 const CATEGORY_CONFIG: Record<string, { label: string, color: string }> = {
@@ -25,6 +25,7 @@ const fmtPct = (f: number) => `${Math.round(f * 100)}%`
 
 export default function PeakChart({ data }: { data: PeakRecord[] }) {
   const [value, setValue] = useUrlState('pv', valueParam)
+  const [legendMode, setLegendMode] = useUrlState('pl', legendModeParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()
@@ -90,9 +91,10 @@ export default function PeakChart({ data }: { data: PeakRecord[] }) {
         {pct && ', each series as a share of its own peak year'}
       </p>
       <div ref={plotRef} className="chart-bleed">
-        <Plot data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
+        <Plot soloMode={legendMode === 'solo' ? 'hide' : 'fade'} fadeOpacity={FADE_OPACITY} data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
       </div>
       <div className="chart-controls">
+        <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
         <ValueToggle value={value} onChange={setValue} pctOf="each series' peak year" pctLabel="% of peak" />
       </div>
     </div>

@@ -1,3 +1,4 @@
+/** DOM-free (the Worker imports it). */
 export type Page = 'index' | 'nyc' | 'history' | 'files'
 
 export const PAGES: { page: Page, href: string, label: string, key: string, keywords: string[] }[] = [
@@ -12,10 +13,4 @@ export function pageOf(pathname: string): Page {
     : /^\/history\/?$/.test(pathname) ? 'history'
     : pathname.startsWith('/files') ? 'files'
     : 'index'
-}
-
-/** Page links keep the theme (`?T=`) */
-export function pageHref(href: string): string {
-  const t = new URLSearchParams(location.search).get('T')
-  return t ? `${href}?T=${t}` : href
 }

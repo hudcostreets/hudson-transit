@@ -9,10 +9,10 @@ import { legendBelow } from '../lib/legend'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
 import { marginL, yTitle } from '../lib/plot-layout'
-import { valueParam } from '../lib/plot-modes'
+import { FADE_OPACITY, legendModeParam, valueParam } from '../lib/plot-modes'
 import { yearTicks } from '../lib/ticks'
 import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
-import { ValueToggle } from './PlotToggles'
+import { LegendModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
 
@@ -60,6 +60,7 @@ const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const [by, setBy] = useUrlState('by', byParam)
   const [units, setUnits] = useUrlState('u', valueParam)
+  const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam)
   const [gapShow, setGapShow] = useUrlState('gv', gapParam)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
@@ -206,13 +207,14 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
         24 hours on a fall business day. Ticks along the bottom mark the years with counts; the faded spans between them are straight lines, not data.
       </p>
       <div ref={plotRef} className="chart-bleed">
-        <Plot
+        <Plot soloMode={legendMode === 'solo' ? 'hide' : 'fade'} fadeOpacity={FADE_OPACITY}
           data={[...traces, surveyTicks]}
           layout={layout}
           style={{ height: margin.t + plotHeight + marginB }}
         />
       </div>
       <div className="chart-controls">
+        <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'stack'} />
         <Toggle options={BY_OPTIONS} value={by} onChange={setBy} />
         <ValueToggle value={units} onChange={setUnits} pctOf="each year's total" />
         <label className="slider-control">

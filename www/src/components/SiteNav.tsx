@@ -1,8 +1,16 @@
 import { useCallback, useEffect } from 'react'
 import { useActions } from 'use-kbd'
 import { useUrlState } from 'use-prms'
-import { PAGES, pageHref, type Page } from '../lib/pages'
+import { jumpToSection } from 'use-prms/sections'
+import { PAGES, type Page } from '../lib/pages'
+import { PAGE_SECTIONS } from '../lib/sections'
 import { THEMES, themeParam } from '../lib/theme'
+
+/** Page links keep the theme (`?T=`) */
+function pageHref(href: string): string {
+  const t = new URLSearchParams(location.search).get('T')
+  return t ? `${href}?T=${t}` : href
+}
 
 export function SiteHeader({ page }: { page: Page }) {
   return (
@@ -17,8 +25,9 @@ export function SiteHeader({ page }: { page: Page }) {
   )
 }
 
-/** Site-wide keyboard / omnibar actions (page navigation, theme), and the theme's `<html data-theme>`. */
-export function SiteActions() {
+/** Site-wide keyboard / omnibar actions (page navigation, jumping to `page`'s sections, theme), and the theme's
+ *  `<html data-theme>`. */
+export function SiteActions({ page }: { page: Page }) {
   const [theme, setTheme] = useUrlState('T', themeParam)
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -33,6 +42,13 @@ export function SiteActions() {
       keywords: p.keywords,
       defaultBindings: [`g ${p.key}`],
       handler: () => location.assign(pageHref(p.href)),
+    }])),
+    ...Object.fromEntries(PAGE_SECTIONS[page].map((s, i) => [`section:${s.id}`, {
+      label: `Jump to ${s.title}`,
+      group: 'Sections',
+      keywords: [s.id, 'section', 'plot', 'jump', 'scroll'],
+      defaultBindings: [`p ${i + 1}`],
+      handler: () => jumpToSection(s.id),
     }])),
     'theme:cycle': { label: 'Cycle theme', group: 'Controls', defaultBindings: ['shift+t'], handler: cycleTheme },
   })

@@ -1,6 +1,7 @@
-import type { PlotMode, ValueMode } from '../lib/plot-modes'
+import type { LabelMode, LegendMode, PlotMode, ValueMode } from '../lib/plot-modes'
+import { ICON_COLORS, ICON_H, ICON_W, type IconColors } from '../lib/series-icons'
 import { SeriesIcon } from './SeriesIcon'
-import Toggle, { type ToggleOption } from './Toggle'
+import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
 
 const MODE_LABELS: Record<PlotMode, string> = { stack: 'Stacked bars', group: 'Grouped bars', lines: 'Lines' }
 
@@ -31,4 +32,77 @@ export function ValueToggle({ value, onChange, pctOf, pctLabel = '%' }: {
     { value: 'pct', label: pctLabel, tooltip: `Percent of ${pctOf}` },
   ]
   return <Toggle options={options} value={value} onChange={onChange} />
+}
+
+const LABEL_TIPS: Record<LabelMode, string> = {
+  off: 'No value labels',
+  in: 'Values inside bars (where they fit)',
+  out: 'Values above bars (stacked: each total)',
+}
+
+/** Two bars, with their value labels (short bars of text color) inside or above them, or none. */
+function LabelIcon({ mode }: { mode: LabelMode }) {
+  const bars = mode === 'out' ? [[3, 7], [11, 10]] : [[3, 3], [11, 7]]
+  const base = ICON_H - 1
+  return (
+    <svg width={ICON_W} height={ICON_H} viewBox={`0 0 ${ICON_W} ${ICON_H}`} aria-hidden className="series-icon">
+      {bars.map(([x, top], k) => (
+        <rect key={k} x={x} y={top} width={6} height={base - top} fill={k ? ICON_COLORS.b : ICON_COLORS.a} />
+      ))}
+      {mode === 'in' && bars.map(([x, top], k) => (
+        <rect key={`t${k}`} x={x + 1} y={(top + base) / 2 - 0.75} width={4} height={1.5} fill="#fff" />
+      ))}
+      {mode === 'out' && bars.map(([x, top], k) => (
+        <rect key={`t${k}`} x={x + 1} y={top - 3} width={4} height={1.5} fill="currentColor" />
+      ))}
+    </svg>
+  )
+}
+
+/** Bar value labels: the modes the plot offers (`labelModes`), as icons; none when it offers none. */
+export function LabelToggle({ modes, value, onChange }: {
+  modes: readonly LabelMode[]
+  value: LabelMode
+  onChange: (m: LabelMode) => void
+}) {
+  if (modes.length < 2) return null
+  const order: LabelMode[] = ['off', 'in', 'out']
+  const options: ToggleOption<LabelMode>[] = order.filter(m => modes.includes(m)).map(m => ({
+    value: m,
+    label: <LabelIcon mode={m} />,
+    tooltip: LABEL_TIPS[m],
+  }))
+  return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
+}
+
+const LEGEND_TIPS: Record<LegendMode, string> = {
+  solo: 'Solo: clicking a legend item hides the others',
+  highlight: 'Highlight: clicking a legend item fades the others',
+}
+
+/** SOLO / HIGHLIGHT, each icon drawn in the plot's mode (`plotMode`): as a `'pair'` of buttons, or one `'switch'`
+ *  (HIGHLIGHT on or off). */
+export function LegendModeToggle({ value, onChange, plotMode, variant = 'pair', colors }: {
+  value: LegendMode
+  onChange: (m: LegendMode) => void
+  plotMode: PlotMode
+  variant?: 'pair' | 'switch'
+  colors?: IconColors
+}) {
+  if (variant === 'switch') {
+    const on = value === 'highlight'
+    return (
+      <span className="toggle mode-toggle">
+        <ToggleButton active={on} onClick={() => onChange(on ? 'solo' : 'highlight')} tooltip={LEGEND_TIPS[value]}>
+          <SeriesIcon mode={plotMode} show="highlight" colors={colors} />
+        </ToggleButton>
+      </span>
+    )
+  }
+  const options: ToggleOption<LegendMode>[] = (['solo', 'highlight'] as const).map(m => ({
+    value: m,
+    label: <SeriesIcon mode={plotMode} show={m} colors={colors} />,
+    tooltip: LEGEND_TIPS[m],
+  }))
+  return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
 }

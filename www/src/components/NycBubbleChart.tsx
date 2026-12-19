@@ -11,12 +11,13 @@ import { useContainerWidth, useBreakpoints, useTheme, useCustomHover, useTraceHi
 import type { UseCustomHoverReturn } from 'pltly/react'
 import { themedLayout } from 'pltly/plotly'
 import type { Layout, PlotData } from 'plotly.js'
-import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
+import type { CrossingRecord, Direction } from '../lib/types'
 import {
   type AppendixIIIRecord, type NycMode, type Sector,
   NYC_MODE_ORDER, SECTOR_LABELS,
 } from '../lib/nyc-types'
 import { buildNycRecords } from '../lib/nyc-data'
+import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
 import { MODE_COLORS, SECTOR_COLORS, SECTOR_ORDER } from '../lib/nyc-colors'
 import { legendBelow } from '../lib/legend'
 import { marginL, yTitle } from '../lib/plot-layout'
@@ -30,9 +31,6 @@ type Granularity = 'sector' | 'mode'
 const dirParam = codeParam<Direction>('entering', [
   ['entering', 'njny'], ['leaving', 'nynj'],
 ])
-const timeParam = codeParam<TimePeriod>('peak_1hr', [
-  ['peak_1hr', '1h'], ['peak_period', '3h'], ['24hr', '1d'],
-])
 const granParam = codeParam<Granularity>('mode', [
   ['mode', 'm'], ['sector', 's'],
 ])
@@ -40,11 +38,6 @@ const granParam = codeParam<Granularity>('mode', [
 const DIR_OPTIONS: ToggleOption<Direction>[] = [
   { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD, from every sector' },
   { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD, to every sector' },
-]
-const TIME_OPTIONS: ToggleOption<TimePeriod>[] = [
-  { value: 'peak_1hr', label: '1hr' },
-  { value: 'peak_period', label: '3hr' },
-  { value: '24hr', label: 'day' },
 ]
 const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
   { value: 'mode', label: 'mode' },
@@ -251,8 +244,7 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
   }
 
   const dirLabel = direction === 'entering' ? 'Entering' : 'Leaving'
-  const timeLabel = timePeriod === 'peak_1hr' ? (direction === 'entering' ? '8-9am' : '5-6pm') :
-                    timePeriod === 'peak_period' ? (direction === 'entering' ? '7-10am' : '4-7pm') : '24hr'
+  const timeLabel = timeWindow(timePeriod, direction)
 
   return (
     <div ref={ref}>
@@ -292,7 +284,7 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
         <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={TIME_OPTIONS} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>
     </div>
   )

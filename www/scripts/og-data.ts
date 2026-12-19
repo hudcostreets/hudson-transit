@@ -13,12 +13,16 @@ import { fileURLToPath } from 'node:url'
 import crossingsData from '../src/data/crossings.json'
 import appendixIiiData from '../src/data/appendix_iii.json'
 import vehiclesData from '../src/data/vehicles.json'
+import hourlyData from '../src/data/hourly.json'
+import type { HourlyRecord } from '../src/lib/hourly-types'
+import { type Breakdown, hourlySeries, hourlyYears, HOURS, modeShareSeries, sectorSeries } from '../src/lib/nyc-series'
+import type { Series } from '../src/lib/series-traces'
 import { CROSSING_LABELS, type CrossingRecord, type Direction, type TimePeriod } from '../src/lib/types'
 import { DEFAULT_SCHEME } from '../src/lib/colors'
 import { buildNycRecords } from '../src/lib/nyc-data'
 import { NYC_MODE_ORDER, SECTOR_LABELS, type AppendixIIIRecord } from '../src/lib/nyc-types'
 import { MODE_COLORS, SECTOR_COLORS, SECTOR_ORDER } from '../src/lib/nyc-colors'
-import type { OgData, OgSeries } from '../worker/og-types'
+import type { OgChart, OgData, OgSeries } from '../worker/og-types'
 
 const DIRECTIONS: Direction[] = ['entering', 'leaving']
 const TIME_PERIODS: TimePeriod[] = ['peak_1hr', 'peak_period', '24hr']
@@ -43,7 +47,28 @@ function series<K extends string>(
 
 const nyc = buildNycRecords(appendixIiiData as AppendixIIIRecord[], vehiclesData as CrossingRecord[])
 
-const data: OgData = { years, index: {}, nyc: {} }
+const hourly = hourlyData as HourlyRecord[]
+const vehicles = vehiclesData as CrossingRecord[]
+const hYears = hourlyYears(hourly)
+const BREAKDOWNS: Breakdown[] = ['mode', 'sector']
+const og = (x: number[], ss: Series[]): OgChart => ({
+  x,
+  series: ss.filter(s => s.values.some(v => (v ?? 0) > 0))
+    .map(s => ({ label: s.name, color: s.color, values: s.values.map(v => Math.round(v ?? 0)) })),
+})
+
+const data: OgData = { years, index: {}, nyc: {}, hourly: {}, hourlyYears: hYears, modeShare: {}, sectors: {} }
+for (const dir of DIRECTIONS) {
+  for (const b of BREAKDOWNS) {
+    for (const y of hYears) data.hourly[`${dir}|${b}|${y}`] = og(HOURS, hourlySeries(hourly, dir, b, y))
+  }
+  const ms = modeShareSeries(hourly, dir)
+  data.modeShare[dir] = og(ms.years, ms.series)
+  for (const tp of TIME_PERIODS) {
+    const ss = sectorSeries(vehicles, dir, tp)
+    data.sectors[`${dir}|${tp}`] = og(ss.years, ss.series)
+  }
+}
 for (const dir of DIRECTIONS) {
   for (const tp of TIME_PERIODS) {
     const key = `${dir}|${tp}`

@@ -3,6 +3,7 @@
  * rewrites `<title>` + OG meta on HTML responses per route and view params.
  * Also serves:
  * - `/og/{index,nyc}.png?d=&t=&g=[&layout=]`: per-view OG images (`og.ts`, Satori).
+ * - `/og/nyc/{h,d,s}.png?<plot params>`: `/nyc` section cards, for links naming a section (`?p=`).
  * - `/og/review`: every layout for a few views, side by side.
  * - `/api/files/*`: `@rdub/file-tree` list/get over the R2 bucket `hbt`,
  *   backing the `/files/*` browser.
@@ -15,9 +16,13 @@
 import { createHandlers } from '@rdub/file-tree/server'
 import { R2Store } from '@rdub/file-tree/stores/r2'
 import {
-  DEFAULT_LAYOUT, isOgLayout, MAP_COL_W, mapCapture, OG_LAYOUTS, ogImage, titles, TIME_LABELS,
-  type Direction, type OgLayout, type OgPage, type OgView, type TimePeriod,
+  DEFAULT_LAYOUT, HOURLY_YEARS, isOgLayout, MAP_COL_W, mapCapture, OG_LAYOUTS, ogImage, sectionImage, sectionTitles,
+  titles, TIME_LABELS, type Direction, type OgLayout, type OgPage, type OgView, type SectionView, type TimePeriod,
 } from './og'
+import { breakdownParam, cbdDirParam } from '../src/lib/nyc-series'
+import { pageOf } from '../src/lib/pages'
+import { pageSection, SECTION_KEY, type Section } from '../src/lib/sections'
+import { timeParam } from '../src/lib/time-period'
 import { fetchNymtcPage, poll, slackCall } from './nymtc'
 
 interface Env {
@@ -74,7 +79,62 @@ function ogImageUrl(origin: string, view: OgView, version: string): string {
   return `${origin}/og/${view.page}.png?${q}`
 }
 
+const get = (p: URLSearchParams, k: string): string | undefined => p.get(k) ?? undefined
+
+/** The card view for a `/nyc` section, from its plot's params (`?hd`, `?hb`, `?yr`; `?md`; `?sd`, `?st`), if it has
+ *  its own card. */
+export function sectionView(code: string, p: URLSearchParams): SectionView | null {
+  if (code === 'h') {
+    const want = Number(p.get('yr'))
+    const latest = HOURLY_YEARS[HOURLY_YEARS.length - 1]
+    const year = want ? HOURLY_YEARS.reduce((b, y) => Math.abs(y - want) < Math.abs(b - want) ? y : b, latest) : latest
+    return { code, dir: cbdDirParam.decode(get(p, 'hd')), breakdown: breakdownParam.decode(get(p, 'hb')), year }
+  }
+  if (code === 'd') return { code, dir: cbdDirParam.decode(get(p, 'md')) }
+  if (code === 's') return { code, dir: cbdDirParam.decode(get(p, 'sd')), time: timeParam.decode(get(p, 'st')) }
+  return null
+}
+
+/** A section card's canonical query: its non-default params, in a fixed order, plus the deploy version. */
+function sectionImageUrl(origin: string, v: SectionView, version: string): string {
+  const q = new URLSearchParams()
+  const set = (k: string, enc: string | undefined) => { if (enc !== undefined) q.set(k, enc) }
+  if (v.code === 'h') {
+    set('hd', cbdDirParam.encode(v.dir))
+    set('hb', breakdownParam.encode(v.breakdown))
+    if (v.year !== HOURLY_YEARS[HOURLY_YEARS.length - 1]) q.set('yr', String(v.year))
+  } else if (v.code === 'd') {
+    set('md', cbdDirParam.encode(v.dir))
+  } else {
+    set('sd', cbdDirParam.encode(v.dir))
+    set('st', timeParam.encode(v.time))
+  }
+  q.set('v', version)
+  return `${origin}/og/nyc/${v.code}.png?${q}`
+}
+
+/** A link naming a section (`?p=`) unfurls with that section's title (and, for `/nyc`'s stacked charts, its own
+ *  card) over the page's. */
+function withSection(meta: OgMeta, section: Section | undefined, url: URL, version: string): OgMeta {
+  if (!section) return meta
+  const view = sectionView(section.code, url.searchParams)
+  if (!view) return { ...meta, title: `${section.title} — ${SITE_TITLE}` }
+  const t = sectionTitles(view)
+  return {
+    ...meta,
+    title: `${t.title} — ${SITE_TITLE}`,
+    description: `${t.subtitle}. ${SOURCE}`,
+    image: sectionImageUrl(url.origin, view, version),
+    imageAlt: `${t.title}, ${t.subtitle}`,
+  }
+}
+
 export function resolveOgMeta(url: URL, version: string): OgMeta {
+  const section = pageSection(pageOf(url.pathname), url.searchParams.get(SECTION_KEY))
+  return withSection(pageOgMeta(url, version), section, url, version)
+}
+
+function pageOgMeta(url: URL, version: string): OgMeta {
   const pageUrl = `${url.origin}${url.pathname}${url.search}`
   // `public/og.png` (bubble-chart screenshot). The asset server ignores `v`,
   // which only busts crawler caches when it's regenerated.
@@ -167,6 +227,16 @@ async function handleOg(request: Request, page: OgPage, env: Env, ctx: Execution
   return response
 }
 
+async function handleSectionOg(request: Request, code: string, ctx: ExecutionContext): Promise<Response> {
+  const cache = caches.default
+  const hit = await cache.match(request)
+  if (hit) return hit
+  const view = sectionView(code, new URL(request.url).searchParams)!
+  const response = await sectionImage(view)
+  ctx.waitUntil(cache.put(request, response.clone()))
+  return response
+}
+
 const REVIEW_VIEWS: [string, OgPage, string][] = [
   ['NJ→NY, 8-9am (default)', 'index', ''],
   ['NY→NJ, 4-7pm', 'index', 'd=nynj&t=3h'],
@@ -233,6 +303,10 @@ export default {
     const og = url.pathname.match(/^\/og\/(index|nyc)\.png$/)
     if (og) {
       return handleOg(request, og[1] as OgPage, env, ctx)
+    }
+    const sectionOg = url.pathname.match(/^\/og\/nyc\/([hds])\.png$/)
+    if (sectionOg) {
+      return handleSectionOg(request, sectionOg[1], ctx)
     }
     if (url.pathname === '/og/review') {
       return handleReview(version)

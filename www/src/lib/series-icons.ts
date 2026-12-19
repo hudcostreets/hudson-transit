@@ -19,6 +19,11 @@ export const ICON_H = 16
 export const FADED = 0.5
 /** Series colors: Plotly's first three, as the plots draw stations. */
 export const ICON_COLORS: Record<IconSeries, string> = { a: '#636efa', b: '#EF553B', c: '#00cc96' }
+/** How icons are colored: as series (these colors, or `ICON_COLORS`), or `'mono'`: the text color, the clicked series
+ *  solid and the others lighter. */
+export type IconColors = Record<IconSeries, string> | 'mono'
+/** `'mono'`'s opacities per series (before HIGHLIGHT's fade). */
+export const MONO_OPACITY: Record<IconSeries, number> = { a: 1, b: 0.6, c: 0.35 }
 
 /** Three columns' segments, bottom to top: `b`, then `a`, then `c`, a px apart. */
 const STACK: { x: number, h: Record<IconSeries, number> }[] = [
