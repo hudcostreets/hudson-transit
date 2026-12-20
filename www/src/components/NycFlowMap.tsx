@@ -10,10 +10,13 @@
 //   appendix_iii_detail.json → subway/rail per line, hourly (rolled into time_period)
 //   appendix_iii.json        → ferries by sector, hourly (rolled into time_period)
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import type { MapRef } from 'react-map-gl/maplibre'
+import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { FOCUS_TO_ZOOM } from '../lib/focusToZoom'
+import { useFocusToZoom } from '../lib/useFocusToZoom'
 import { useUrlState, codeParam } from 'use-prms'
 import { pxToHalfDeg, pxToDeg, offsetPath, ribbonArrow, flowFillPaint } from 'geo-sankey'
 import type { LatLon } from 'geo-sankey'
@@ -124,24 +127,6 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
     return stored ? parseInt(stored) : defaultMapHeight()
   })
 
-  // Focus pattern (mirrors `/`'s GeoSankey): wheel zooms only when focused;
-  // otherwise the wheel scrolls the page. Click inside to focus, click out
-  // to release.
-  const mapFocusedRef = useRef(false)
-  const [mapFocused, setMapFocused] = useState(false)
-  const focusMap = useCallback(() => {
-    if (mapFocusedRef.current) return
-    mapFocusedRef.current = true
-    setMapFocused(true)
-    mapRef.current?.getMap()?.scrollZoom.enable()
-  }, [])
-  const unfocusMap = useCallback(() => {
-    if (!mapFocusedRef.current) return
-    mapFocusedRef.current = false
-    setMapFocused(false)
-    mapRef.current?.getMap()?.scrollZoom.disable()
-  }, [])
-
   const flows = useMemo<CrossingFlow[]>(() => {
     const raw = buildCrossingFlows(vehicles, buses, detail, appendixIii as any)
     return subwayGrouping === 'merged' ? mergeSubwayFlows(raw) : raw
@@ -176,26 +161,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
     return () => { cancelled = true; ro?.disconnect() }
   }, [])
 
-  // Click outside the map → unfocus
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!mapFocusedRef.current) return
-      if (containerRef.current?.contains(e.target as Node)) return
-      unfocusMap()
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [unfocusMap])
-  // When map is focused, swallow wheel events so the page doesn't also scroll
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      if (mapFocusedRef.current) e.preventDefault()
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [])
+  const [map, setMap] = useState<MaplibreMap | null>(null)
+  const mapFocused = useFocusToZoom(map, containerRef)
 
   const years = useMemo(() => [...new Set(flows.map(r => r.year))].sort((a, b) => a - b), [flows])
   const [year, setYear] = usePageYear(years)
@@ -385,8 +352,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           latitude={mapView.lat}
           zoom={mapView.zoom}
           onMove={e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
-          onLoad={() => mapRef.current?.getMap()?.scrollZoom.disable()}
-          onClick={focusMap}
+          {...FOCUS_TO_ZOOM}
+          onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
           interactiveLayerIds={['flow-fills']}
           onMouseMove={e => {
             const f = e.features?.[0]

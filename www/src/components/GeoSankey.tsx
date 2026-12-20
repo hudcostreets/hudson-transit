@@ -1,7 +1,10 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
+import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { FOCUS_TO_ZOOM } from '../lib/focusToZoom'
+import { useFocusToZoom } from '../lib/useFocusToZoom'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { timeOptions } from '../lib/time-period'
 import { DEFAULT_SCHEME } from '../lib/colors'
@@ -780,48 +783,9 @@ function GeoSankeyInner({ data, clean = false }: Props) {
       replaceFullscreen(false)
     }
   }, [pushFullscreen, replaceFullscreen])
-  const mapFocusedRef = useRef(false)
-  const [mapFocused, setMapFocused] = useState(false)
   const mapContainerRef = useRef<HTMLDivElement>(null)
-  const focusMap = useCallback(() => {
-    if (mapFocusedRef.current) return
-    mapFocusedRef.current = true
-    setMapFocused(true)
-    mapRef.current?.getMap()?.scrollZoom.enable()
-  }, [])
-  const unfocusMap = useCallback(() => {
-    if (!mapFocusedRef.current) return
-    mapFocusedRef.current = false
-    setMapFocused(false)
-    mapRef.current?.getMap()?.scrollZoom.disable()
-  }, [])
-  // Click outside map container → unfocus
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!mapFocusedRef.current) return
-      if (mapContainerRef.current?.contains(e.target as Node)) return
-      unfocusMap()
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [unfocusMap])
-  // Intercept wheel events to prevent page scroll when map is focused
-  useEffect(() => {
-    const el = mapContainerRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      if (mapFocusedRef.current || fullscreen) e.preventDefault()
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [fullscreen])
-  // Enable scroll zoom in fullscreen
-  useEffect(() => {
-    const map = mapRef.current?.getMap()
-    if (!map) return
-    if (fullscreen) map.scrollZoom.enable()
-    else if (!mapFocusedRef.current) map.scrollZoom.disable()
-  }, [fullscreen])
+  const [map, setMap] = useState<MaplibreMap | null>(null)
+  const mapFocused = useFocusToZoom(map, mapContainerRef, fullscreen)
   // The page behind the fullscreen map shouldn't scroll (or show a scrollbar).
   useEffect(() => {
     if (!fullscreen) return
@@ -865,9 +829,9 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           onMove={editMode && ferryDrag.dragging ? undefined : e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
           style={{ width: '100%', height: '100%' }}
           mapStyle="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"
-          onLoad={() => { if (!fullscreen) mapRef.current?.getMap()?.scrollZoom.disable() }}
+          {...FOCUS_TO_ZOOM}
+          onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
           onClick={e => {
-            focusMap()
             const shift = (e.originalEvent as MouseEvent | undefined)?.shiftKey
             // In edit mode, clicks on a ferry node select/toggle that node
             // instead of interacting with the ribbon pin.
@@ -897,7 +861,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           dragPan={!editMode || ferryDrag.dragPan}
           interactiveLayerIds={editMode ? ['ferry-node-circles'] : undefined}
           onMouseMove={onMouseMove}
-          onMouseLeave={() => { onMouseLeave(); unfocusMap() }}
+          onMouseLeave={onMouseLeave}
           cursor={editMode ? (ferryDrag.dragging ? 'grabbing' : '') : (hoveredKey ? 'pointer' : '')}
         >
           {/* Ribbon polygons (rect + arrowhead as unified shapes) */}
