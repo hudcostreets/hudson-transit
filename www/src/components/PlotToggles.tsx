@@ -1,8 +1,10 @@
 import { ICON_COLORS, ICON_H, ICON_W, type IconColors, type LabelMode, type LegendMode, type PlotMode, type ValueMode } from 'pltly/core'
 import { SeriesIcon } from 'pltly/react'
+import { useControlStyle } from '../lib/control-style'
 import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
 
 const MODE_LABELS: Record<PlotMode, string> = { stack: 'Stacked bars', group: 'Grouped bars', lines: 'Lines' }
+const MODE_TEXT: Record<PlotMode, string> = { stack: 'Stacked', group: 'Grouped', lines: 'Lines' }
 
 /** A plot's mode picker: an icon per mode the view allows (none when it allows one). */
 export function ModeToggle({ modes, value, onChange }: {
@@ -13,7 +15,8 @@ export function ModeToggle({ modes, value, onChange }: {
   if (modes.length < 2) return null
   const options: ToggleOption<PlotMode>[] = modes.map(m => ({
     value: m,
-    label: <SeriesIcon mode={m} show="all" />,
+    label: MODE_TEXT[m],
+    icon: <SeriesIcon mode={m} show="all" />,
     tooltip: MODE_LABELS[m],
   }))
   return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
@@ -33,6 +36,7 @@ export function ValueToggle({ value, onChange, pctOf, pctLabel = '%' }: {
   return <Toggle options={options} value={value} onChange={onChange} />
 }
 
+const LABEL_TEXT: Record<LabelMode, string> = { off: 'No labels', in: 'Inside', out: 'Above' }
 const LABEL_TIPS: Record<LabelMode, string> = {
   off: 'No value labels',
   in: 'Values inside bars (where they fit)',
@@ -70,13 +74,15 @@ export function LabelToggle({ modes, value, onChange, unfit = [] }: {
   const order: LabelMode[] = ['off', 'in', 'out']
   const options: ToggleOption<LabelMode>[] = order.filter(m => modes.includes(m)).map(m => ({
     value: m,
-    label: <LabelIcon mode={m} />,
+    label: LABEL_TEXT[m],
+    icon: <LabelIcon mode={m} />,
     tooltip: unfit.includes(m) ? `${LABEL_TIPS[m]}: the bars are too narrow here` : LABEL_TIPS[m],
     disabled: unfit.includes(m),
   }))
   return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
 }
 
+const LEGEND_TEXT: Record<LegendMode, string> = { solo: 'Solo', highlight: 'Highlight' }
 const LEGEND_TIPS: Record<LegendMode, string> = {
   solo: 'Solo: clicking a legend item hides the others',
   highlight: 'Highlight: clicking a legend item fades the others',
@@ -91,19 +97,21 @@ export function LegendModeToggle({ value, onChange, plotMode, variant = 'pair', 
   variant?: 'pair' | 'switch'
   colors?: IconColors
 }) {
+  const icons = useControlStyle() === 'icons'
   if (variant === 'switch') {
     const on = value === 'highlight'
     return (
       <span className="toggle mode-toggle">
         <ToggleButton active={on} onClick={() => onChange(on ? 'solo' : 'highlight')} tooltip={LEGEND_TIPS[value]}>
-          <SeriesIcon mode={plotMode} show="highlight" colors={colors} />
+          {icons ? <SeriesIcon mode={plotMode} show="highlight" colors={colors} /> : LEGEND_TEXT.highlight}
         </ToggleButton>
       </span>
     )
   }
   const options: ToggleOption<LegendMode>[] = (['solo', 'highlight'] as const).map(m => ({
     value: m,
-    label: <SeriesIcon mode={plotMode} show={m} colors={colors} />,
+    label: LEGEND_TEXT[m],
+    icon: <SeriesIcon mode={plotMode} show={m} colors={colors} />,
     tooltip: LEGEND_TIPS[m],
   }))
   return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />

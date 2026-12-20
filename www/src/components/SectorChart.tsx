@@ -4,19 +4,16 @@ import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } f
 import { legendBelow, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
-import type { CrossingRecord, Direction } from '../lib/types'
-import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
+import type { CrossingRecord } from '../lib/types'
+import { timeParam, timeWindow } from '../lib/time-period'
 import { cbdDirParam, sectorSeries } from '../lib/nyc-series'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
 import { fittedSeriesTraces } from '../lib/label-fit'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
-import Toggle, { type ToggleOption } from './Toggle'
+import Toggle from './Toggle'
+import { CBD_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
 import { Abbr } from './Tooltip'
 
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD' },
-  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD' },
-]
 
 const MODES: PlotMode[] = ['stack', 'group', 'lines']
 
@@ -75,8 +72,8 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
         <LabelToggle modes={labelOpts} value={shownLabels} unfit={unfit} onChange={setLabels} />
-        <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>
     </div>
   )

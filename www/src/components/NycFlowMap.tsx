@@ -21,7 +21,7 @@ import { useUrlState, codeParam } from 'use-prms'
 import { pxToHalfDeg, pxToDeg, offsetPath, ribbonArrow, flowFillPaint } from 'geo-sankey'
 import type { LatLon } from 'geo-sankey'
 import type { CrossingRecord, Direction } from '../lib/types'
-import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
+import { timeParam, timeWindow } from '../lib/time-period'
 import { usePageYear } from '../lib/page-year'
 import { YearSlider } from './YearSlider'
 import { type AppendixIIIRecord, NYC_MODE_ORDER, type NycMode, type Sector } from '../lib/nyc-types'
@@ -29,6 +29,8 @@ import { type AppendixIIIDetailRecord, type CrossingFlow, buildCrossingFlows, me
 import { type CrossingId, CROSSINGS, SIXTIETH_WEST, SIXTIETH_EAST } from '../lib/nyc-crossings'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import Toggle, { type ToggleOption } from './Toggle'
+import { CBD_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
+import { MergedIcon, SplitIcon } from './control-icons'
 import MapControls, {
   ARROW_WING, ARROW_LEN,
   useMapWidthScale, useMapGeoScale, useMapView,
@@ -89,13 +91,9 @@ type SubwayGrouping = 'merged' | 'split'
 const subwayParam = codeParam<SubwayGrouping>('merged', [
   ['merged', 'm'], ['split', 's'],
 ])
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering', tooltip: 'Entering CBD' },
-  { value: 'leaving',  label: 'Leaving',  tooltip: 'Leaving CBD' },
-]
 const SUBWAY_OPTIONS: ToggleOption<SubwayGrouping>[] = [
-  { value: 'merged', label: 'merged', tooltip: 'Merge 60th-St express+local pairs into one ribbon per trunk' },
-  { value: 'split',  label: 'split',  tooltip: 'Show each express/local pair as a separate ribbon' },
+  { value: 'merged', label: 'merged', icon: <MergedIcon />, tooltip: 'Merge 60th-St express+local pairs into one ribbon per trunk' },
+  { value: 'split', label: 'split', icon: <SplitIcon />, tooltip: 'Show each express/local pair as a separate ribbon' },
 ]
 
 type Props = {
@@ -440,8 +438,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
         })()}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', alignItems: 'center', marginTop: 8 }}>
-        <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
         <Toggle options={SUBWAY_OPTIONS} value={subwayGrouping} onChange={setSubwayGrouping} />
         <YearSlider years={years} value={year} onChange={setYear} />
         <MapControls

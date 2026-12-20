@@ -5,7 +5,6 @@ import { hourTicks, legendBelow } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { HourlyRecord } from '../lib/hourly-types'
-import type { Direction } from '../lib/types'
 import { usePageYear } from '../lib/page-year'
 import { YearSlider } from './YearSlider'
 import { type Breakdown, breakdownParam, cbdDirParam, HOUR_NAMES, hourlySeries, hourlyYears } from '../lib/nyc-series'
@@ -13,16 +12,13 @@ import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
 import { fittedSeriesTraces } from '../lib/label-fit'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
+import { CBD_DIR_OPTIONS, MODE_OPTION, SECTOR_OPTION } from '../lib/control-options'
 import { Abbr } from './Tooltip'
 
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD' },
-  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD' },
-]
 
 const BREAKDOWN_OPTIONS: ToggleOption<Breakdown>[] = [
-  { value: 'mode', label: 'By mode' },
-  { value: 'sector', label: 'By sector' },
+  { value: 'mode', ...MODE_OPTION },
+  { value: 'sector', ...SECTOR_OPTION },
 ]
 
 /** 6–7 series × 24 hours: too many bars to group. */
@@ -91,7 +87,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
         <ValueToggle value={value} onChange={setValue} pctOf="each hour's total" />
         <LabelToggle modes={labelOpts} value={shownLabels} unfit={unfit} onChange={setLabels} />
         <Toggle options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
-        <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <YearSlider years={years} value={year} onChange={setYear} />
       </div>
     </div>

@@ -10,7 +10,8 @@ import type { EmploymentRecord } from '../lib/history-types'
 import type { HourlyRecord } from '../lib/hourly-types'
 import { hourlyTotals, PEAKS, type Direction } from '../lib/hourly-totals'
 import { marginL, yTitle } from '../lib/plot-layout'
-import Toggle, { type ToggleOption } from './Toggle'
+import Toggle from './Toggle'
+import { dirOptions } from '../lib/control-options'
 import { Abbr } from './Tooltip'
 
 const BASE_YEAR = 2019
@@ -25,10 +26,7 @@ type Field = 'hub_jobs' | 'day' | 'peak_period' | 'peak_hour'
 type Row = { year: number } & Record<Field, number | null>
 
 const dirParam = codeParam<Direction>('entering', [['entering', 'e'], ['leaving', 'l']])
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering', tooltip: 'People entering the Hub (Table 3, from 1991)' },
-  { value: 'leaving', label: 'Leaving', tooltip: 'People leaving the Hub (hourly counts, from 2012)' },
-]
+const DIR_OPTIONS = dirOptions({ entering: 'People entering the Hub (Table 3, from 1991)', leaving: 'People leaving the Hub (hourly counts, from 2012)' })
 
 /** `r[f]` as a percentage of `base[f]` */
 function pct(r: Row | undefined, f: Field, base: Row | undefined): number | null {

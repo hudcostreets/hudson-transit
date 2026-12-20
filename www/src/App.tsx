@@ -1,4 +1,6 @@
 import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
+import { type ControlStyle, toggleControlStyle, useControlStyle } from './lib/control-style'
+import { SectorIcon } from './components/control-icons'
 import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
 import crossingsData from './data/crossings.json'
@@ -60,7 +62,14 @@ function ThemeIcon() {
   )
 }
 
-const sdActions: SpeedDialAction[] = [
+/** What the buttons switch to: text ("Aa"), or icons */
+function ControlStyleIcon({ to }: { to: ControlStyle }) {
+  return to === 'text'
+    ? <span style={{ fontSize: '0.8em', fontWeight: 600, lineHeight: 1 }}>Aa</span>
+    : <SectorIcon />
+}
+
+const baseActions: SpeedDialAction[] = [
   {
     key: 'github',
     label: 'GitHub',
@@ -82,6 +91,12 @@ const page = pageOf(location.pathname)
 const clean = new URLSearchParams(location.search).has('clean')
 
 function App() {
+  const style = useControlStyle()
+  const to: ControlStyle = style === 'icons' ? 'text' : 'icons'
+  const sdActions: SpeedDialAction[] = [
+    ...baseActions,
+    { key: 'controls', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, onClick: toggleControlStyle },
+  ]
   return (
     <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => m.default ?? m)} deferAutoMargin>
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>

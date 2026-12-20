@@ -17,10 +17,11 @@ import {
   NYC_MODE_ORDER, SECTOR_LABELS,
 } from '../lib/nyc-types'
 import { buildNycRecords } from '../lib/nyc-data'
-import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
+import { timeParam, timeWindow } from '../lib/time-period'
 import { MODE_COLORS, SECTOR_COLORS, SECTOR_ORDER } from '../lib/nyc-colors'
 import { marginL, yTitle } from '../lib/plot-layout'
 import Toggle, { type ToggleOption } from './Toggle'
+import { dirOptions, MODE_OPTION, SECTOR_OPTION, timeToggleOptions } from '../lib/control-options'
 import JitteredPlot, { type JitterOffsets } from './JitteredPlot'
 
 type Granularity = 'sector' | 'mode'
@@ -32,13 +33,10 @@ const granParam = codeParam<Granularity>('mode', [
   ['mode', 'm'], ['sector', 's'],
 ])
 
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'Entering', tooltip: 'Entering the CBD, from every sector' },
-  { value: 'leaving', label: 'Leaving', tooltip: 'Leaving the CBD, to every sector' },
-]
+const DIR_OPTIONS = dirOptions({ entering: 'Entering the CBD, from every sector', leaving: 'Leaving the CBD, to every sector' })
 const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
-  { value: 'mode', label: 'mode' },
-  { value: 'sector', label: 'sector' },
+  { value: 'mode', ...MODE_OPTION },
+  { value: 'sector', ...SECTOR_OPTION },
 ]
 
 
@@ -281,7 +279,7 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
         <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>
     </div>
   )

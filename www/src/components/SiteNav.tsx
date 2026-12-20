@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react'
 import { useActions } from 'use-kbd'
 import { useUrlState } from 'use-prms'
 import { jumpToSection } from 'use-prms/sections'
+import { toggleControlStyle } from '../lib/control-style'
 import { PAGES, type Page } from '../lib/pages'
 import { PAGE_SECTIONS } from '../lib/sections'
 import { THEMES, themeParam } from '../lib/theme'
@@ -51,6 +52,10 @@ export function SiteActions({ page }: { page: Page }) {
       handler: () => jumpToSection(s.id),
     }])),
     'theme:cycle': { label: 'Cycle theme', group: 'Controls', defaultBindings: ['shift+t'], handler: cycleTheme },
+    'controls:style': {
+      label: 'Buttons: icons / text', group: 'Controls', keywords: ['icons', 'text', 'labels', 'buttons'],
+      defaultBindings: ['shift+i'], handler: toggleControlStyle,
+    },
   })
   return null
 }

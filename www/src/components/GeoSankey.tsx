@@ -6,11 +6,11 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { FOCUS_TO_ZOOM } from '../lib/focusToZoom'
 import { useFocusToZoom } from '../lib/useFocusToZoom'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
-import { timeOptions } from '../lib/time-period'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
 import { useUrlState } from 'use-prms'
 import Toggle from './Toggle'
+import { NJ_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
 import MapControls, {
   ARROW_WING, ARROW_LEN,
   useMapWidthScale, useMapGeoScale, useMapHitPad, useMapView,
@@ -1311,15 +1311,12 @@ function GeoSankeyInner({ data, clean = false }: Props) {
       </div>
       {!clean && <div className="controls" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: '0.5rem' }}>
         <Toggle
-          options={[
-            { value: 'entering', label: 'NJ\u2192NY' },
-            { value: 'leaving', label: 'NY\u2192NJ' },
-          ]}
+          options={NJ_DIR_OPTIONS}
           value={direction}
           onChange={v => setDirection(v as Direction)}
         />
         <Toggle
-          options={timeOptions(direction)}
+          options={timeToggleOptions(direction)}
           value={timePeriod}
           onChange={v => setTimePeriod(v as TimePeriod)}
         />

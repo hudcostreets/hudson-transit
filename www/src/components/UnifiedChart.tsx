@@ -10,7 +10,6 @@ import { lerp } from 'pltly/plotly'
 import { mobileSafeConfig, mobileSafeLayout } from 'pltly/mobile'
 import type { PlotTheme } from 'pltly/plotly'
 import type { CrossingRecord, ViewMode, Direction, TimePeriod, Granularity } from '../lib/types'
-import { timeOptions } from '../lib/time-period'
 import { COLOR_SCHEMES } from '../lib/colors'
 import { themeParam } from '../lib/theme'
 import { filterCrossings, crossingSeriesArrays, aggregateByMode, toPercentages } from '../lib/transform'
@@ -19,8 +18,10 @@ import type { RepelPoint, RepelObstacle } from 'pltly/plotly'
 import { getJitter, getMaxSize, buildCanonicalAnnotations } from './scatter-config'
 import JitteredPlot, { getJitteredX, type JitterOffsets } from './JitteredPlot'
 import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
+import { NJ_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
+import { CrossingIcon, ModeIcon } from './control-icons'
 import PalettePicker from './PalettePicker'
-import { BubbleIcon, SchemeSwatch } from './icons'
+import { BubbleIcon, RecoveryIcon, SchemeSwatch } from './icons'
 import { CROSSING_ICON_FNS, MODE_ICON_FNS } from './crossing-icons'
 import LogoLegend, { LogoLegendGrid } from './LogoLegend'
 
@@ -46,7 +47,7 @@ const schemeParam = codeParam<SchemeName>('Semantic', [
   ['Semantic', 's'], ['Tyler', 't'], ['Plotly', 'p'],
 ])
 const SCHEME_OPTIONS: ToggleOption<SchemeName>[] =
-  COLOR_SCHEMES.map(s => ({ value: s.name as SchemeName, label: <SchemeSwatch scheme={s} />, tooltip: s.name }))
+  COLOR_SCHEMES.map(s => ({ value: s.name as SchemeName, label: s.name, icon: <SchemeSwatch scheme={s} />, tooltip: `${s.name} colors` }))
 // ?A (valueless) hides annotations; default: on (omitted)
 const annParam: Param<boolean> = {
   encode: (v) => v ? undefined : '',
@@ -54,21 +55,17 @@ const annParam: Param<boolean> = {
 }
 
 const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
-  { value: 'scatter', label: <BubbleIcon />, tooltip: 'Bubble chart' },
+  { value: 'scatter', label: 'Bubbles', icon: <BubbleIcon />, tooltip: 'Bubble chart' },
   { value: 'bar', label: '#', tooltip: 'Grouped bars' },
   { value: 'pct', label: '%', tooltip: 'Stacked %' },
-  { value: 'recovery', label: "vs.\u2009'19", tooltip: 'Recovery vs. 2019' },
+  { value: 'recovery', label: "vs.\u2009'19", icon: <RecoveryIcon />, tooltip: 'Recovery vs. 2019' },
 ]
 
-const DIR_OPTIONS: ToggleOption<Direction>[] = [
-  { value: 'entering', label: 'NJ\u2192NY', tooltip: 'Entering NYC' },
-  { value: 'leaving', label: 'NY\u2192NJ', tooltip: 'Leaving NYC' },
-]
 
 
 const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
-  { value: 'crossing', label: 'crossing', tooltip: 'By crossing' },
-  { value: 'mode', label: 'mode', tooltip: 'By transport mode' },
+  { value: 'crossing', label: 'crossing', icon: <CrossingIcon />, tooltip: 'By crossing' },
+  { value: 'mode', label: 'mode', icon: <ModeIcon />, tooltip: 'By mode' },
 ]
 
 /** Bottom legend: horizontal, 2 rows via tracegroupgap */
@@ -407,8 +404,8 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
       {!clean && (
         <div className="toggle-bar">
           <Toggle options={VIEW_OPTIONS} value={view} onChange={setView} />
-          <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-          <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+          <Toggle options={NJ_DIR_OPTIONS} value={direction} onChange={setDirection} />
+          <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
           <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
           {view === 'scatter' && canonical && (
             <ToggleButton

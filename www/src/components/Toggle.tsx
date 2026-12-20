@@ -1,10 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { useFloating, useHover, useInteractions, offset, flip, shift, FloatingPortal } from '@floating-ui/react'
+import { useControlStyle } from '../lib/control-style'
 import './Toggle.scss'
 
 export interface ToggleOption<V extends string = string> {
   value: V
+  /** Shown when buttons are set to text, or when there's no `icon`. */
   label: ReactNode
+  /** Shown when buttons are set to icons (the default); the tooltip, or else the label, names it. */
+  icon?: ReactNode
   tooltip?: string
   /** Shown, but can't be picked (its tooltip says why). */
   disabled?: boolean
@@ -32,21 +36,24 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   })
   const hover = useHover(context)
   const { getReferenceProps, getFloatingProps } = useInteractions([hover])
+  const icon = useControlStyle() === 'icons' ? opt.icon : undefined
+  const text = typeof opt.label === 'string' ? opt.label : undefined
+  const tooltip = opt.tooltip ?? (icon ? text : undefined)
 
   return (
     <>
       <button
         ref={setReference}
-        className={[active && 'active', opt.disabled && 'disabled'].filter(Boolean).join(' ')}
+        className={[active && 'active', opt.disabled && 'disabled', (icon || text === undefined) && 'icon'].filter(Boolean).join(' ')}
         onClick={opt.disabled ? undefined : onClick}
-        aria-label={typeof opt.label === 'string' ? undefined : opt.tooltip}
+        aria-label={icon || text === undefined ? text ?? opt.tooltip : undefined}
         aria-pressed={active}
         aria-disabled={opt.disabled || undefined}
         {...getReferenceProps()}
       >
-        {opt.label}
+        {icon ?? opt.label}
       </button>
-      {opt.tooltip && open && (
+      {tooltip && open && (
         <FloatingPortal>
           <div
             ref={setFloating}
@@ -54,7 +61,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
             style={floatingStyles}
             {...getFloatingProps()}
           >
-            {opt.tooltip}
+            {tooltip}
           </div>
         </FloatingPortal>
       )}
