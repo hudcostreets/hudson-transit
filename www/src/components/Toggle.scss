@@ -38,8 +38,12 @@
       color: var(--toggle-active-text);
       border-color: var(--toggle-active-bg);
     }
-    &:hover:not(.active) {
+    &:hover:not(.active):not(.disabled) {
       background: var(--toggle-hover);
+    }
+    &.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
   }
 }

@@ -59,17 +59,20 @@ function LabelIcon({ mode }: { mode: LabelMode }) {
 }
 
 /** Bar value labels: the modes the plot offers (`labelModes`), as icons; none when it offers none. */
-export function LabelToggle({ modes, value, onChange }: {
+export function LabelToggle({ modes, value, onChange, unfit = [] }: {
   modes: readonly LabelMode[]
   value: LabelMode
   onChange: (m: LabelMode) => void
+  /** Options that can't show a label at this width: disabled. */
+  unfit?: readonly LabelMode[]
 }) {
   if (modes.length < 2) return null
   const order: LabelMode[] = ['off', 'in', 'out']
   const options: ToggleOption<LabelMode>[] = order.filter(m => modes.includes(m)).map(m => ({
     value: m,
     label: <LabelIcon mode={m} />,
-    tooltip: LABEL_TIPS[m],
+    tooltip: unfit.includes(m) ? `${LABEL_TIPS[m]}: the bars are too narrow here` : LABEL_TIPS[m],
+    disabled: unfit.includes(m),
   }))
   return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
 }

@@ -6,6 +6,8 @@ export interface ToggleOption<V extends string = string> {
   value: V
   label: ReactNode
   tooltip?: string
+  /** Shown, but can't be picked (its tooltip says why). */
+  disabled?: boolean
 }
 
 interface ToggleProps<V extends string = string> {
@@ -35,10 +37,11 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
     <>
       <button
         ref={setReference}
-        className={active ? 'active' : ''}
-        onClick={onClick}
+        className={[active && 'active', opt.disabled && 'disabled'].filter(Boolean).join(' ')}
+        onClick={opt.disabled ? undefined : onClick}
         aria-label={typeof opt.label === 'string' ? undefined : opt.tooltip}
         aria-pressed={active}
+        aria-disabled={opt.disabled || undefined}
         {...getReferenceProps()}
       >
         {opt.label}

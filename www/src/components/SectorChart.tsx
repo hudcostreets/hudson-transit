@@ -1,13 +1,14 @@
 import { useMemo, useRef } from 'react'
 import type { Layout } from 'plotly.js'
 import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
-import { legendBelow, seriesTraces, yearTicks } from 'pltly/plotly'
+import { legendBelow, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { CrossingRecord, Direction } from '../lib/types'
 import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
 import { cbdDirParam, sectorSeries } from '../lib/nyc-series'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
+import { fittedSeriesTraces } from '../lib/label-fit'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
@@ -40,7 +41,7 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
   const timeLabel = timeWindow(timePeriod, direction)
 
   const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
-  const { traces, barmode, yaxis, uniformtext, annotations } = seriesTraces(years, series, {
+  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = fittedSeriesTraces(years, series, {
     mode, value, unit: ' vehicles', labels, plotWidth, plotHeight,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
@@ -73,7 +74,7 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
-        <LabelToggle modes={labelOpts} value={labels} onChange={setLabels} />
+        <LabelToggle modes={labelOpts} value={shownLabels} unfit={unfit} onChange={setLabels} />
         <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle options={timeOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>
