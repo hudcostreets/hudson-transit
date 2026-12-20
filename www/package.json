@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
-    "@rdub/file-tree": "https://github.com/runsascoded/file-tree#ca0c1d8a2b9234e0084655182605e197b9a11d10",
+    "@rdub/file-tree": "https://github.com/runsascoded/file-tree#e3bd406b374cb0ccc0c145c99c0e7f075aedfcab",
     "geo-sankey": "https://github.com/runsascoded/geo-sankey#3af38f772fd03a5455a24f222d90a66e52f93f52",
     "maplibre-gl": "^5.20.0",
     "plotly.js": "https://github.com/runsascoded/plotly.js#4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709",
@@ -28,7 +28,7 @@
     "react-dom": "^19.2.0",
     "react-map-gl": "^8.1.0",
     "react-router-dom": "^7.18.4",
-    "use-kbd": "^0.12.0",
+    "use-kbd": "^0.13.0",
     "use-prms": "https://github.com/runsascoded/use-prms#9f401bc19fcd3313062d6c55d0d91c8257295b20",
     "workers-og": "^0.0.27"
   },
@@ -55,40 +55,5 @@
     "vite": "^7.3.1",
     "vitest": "^4.1.0",
     "wrangler": "^4.141.0"
-  },
-  "pnpm": {
-    "packageExtensions": {
-      "@rdub/file-tree": {
-        "peerDependenciesMeta": {
-          "@rdub/treemap": {
-            "optional": true
-          },
-          "highlight.js": {
-            "optional": true
-          },
-          "hyparquet": {
-            "optional": true
-          },
-          "jq-web": {
-            "optional": true
-          },
-          "react-markdown": {
-            "optional": true
-          },
-          "remark-gfm": {
-            "optional": true
-          },
-          "use-prms": {
-            "optional": true
-          },
-          "wa-sqlite": {
-            "optional": true
-          },
-          "yaml": {
-            "optional": true
-          }
-        }
-      }
-    }
   }
 }
