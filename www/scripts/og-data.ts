@@ -16,7 +16,7 @@ import vehiclesData from '../src/data/vehicles.json'
 import hourlyData from '../src/data/hourly.json'
 import type { HourlyRecord } from '../src/lib/hourly-types'
 import { type Breakdown, hourlySeries, hourlyYears, HOURS, modeShareSeries, sectorSeries } from '../src/lib/nyc-series'
-import type { Series } from '../src/lib/series-traces'
+import type { PlotSeries } from 'pltly/plotly'
 import { CROSSING_LABELS, type CrossingRecord, type Direction, type TimePeriod } from '../src/lib/types'
 import { DEFAULT_SCHEME } from '../src/lib/colors'
 import { buildNycRecords } from '../src/lib/nyc-data'
@@ -51,7 +51,7 @@ const hourly = hourlyData as HourlyRecord[]
 const vehicles = vehiclesData as CrossingRecord[]
 const hYears = hourlyYears(hourly)
 const BREAKDOWNS: Breakdown[] = ['mode', 'sector']
-const og = (x: number[], ss: Series[]): OgChart => ({
+const og = (x: number[], ss: PlotSeries[]): OgChart => ({
   x,
   series: ss.filter(s => s.values.some(v => (v ?? 0) > 0))
     .map(s => ({ label: s.name, color: s.color, values: s.values.map(v => Math.round(v ?? 0)) })),

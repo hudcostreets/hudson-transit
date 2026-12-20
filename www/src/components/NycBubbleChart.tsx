@@ -7,9 +7,9 @@
 
 import { useCallback, useMemo, useRef } from 'react'
 import { useUrlState, codeParam } from 'use-prms'
-import { useContainerWidth, useBreakpoints, useTheme, useCustomHover, useTraceHighlight } from 'pltly/react'
+import { useBreakpoints, useContainerWidth, useCustomHover, usePlotAreaWidth, useTheme, useTraceHighlight } from 'pltly/react'
 import type { UseCustomHoverReturn } from 'pltly/react'
-import { themedLayout } from 'pltly/plotly'
+import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
 import type { Layout, PlotData } from 'plotly.js'
 import type { CrossingRecord, Direction } from '../lib/types'
 import {
@@ -19,10 +19,7 @@ import {
 import { buildNycRecords } from '../lib/nyc-data'
 import { timeOptions, timeParam, timeWindow } from '../lib/time-period'
 import { MODE_COLORS, SECTOR_COLORS, SECTOR_ORDER } from '../lib/nyc-colors'
-import { legendBelow } from '../lib/legend'
 import { marginL, yTitle } from '../lib/plot-layout'
-import { yearTicks } from '../lib/ticks'
-import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import Toggle, { type ToggleOption } from './Toggle'
 import JitteredPlot, { type JitterOffsets } from './JitteredPlot'
 

@@ -1,6 +1,5 @@
-import type { LabelMode, LegendMode, PlotMode, ValueMode } from '../lib/plot-modes'
-import { ICON_COLORS, ICON_H, ICON_W, type IconColors } from '../lib/series-icons'
-import { SeriesIcon } from './SeriesIcon'
+import { ICON_COLORS, ICON_H, ICON_W, type IconColors, type LabelMode, type LegendMode, type PlotMode, type ValueMode } from 'pltly/core'
+import { SeriesIcon } from 'pltly/react'
 import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
 
 const MODE_LABELS: Record<PlotMode, string> = { stack: 'Stacked bars', group: 'Grouped bars', lines: 'Lines' }

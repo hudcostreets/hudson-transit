@@ -1,14 +1,11 @@
 import { useMemo, useRef } from 'react'
 import type { Annotations, Layout } from 'plotly.js'
-import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
+import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import { legendBelow, seriesFractions, seriesTraces, yearTicks } from 'pltly/plotly'
+import { FADE_OPACITY, legendModeParam, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { PeakRecord } from '../lib/hourly-types'
-import { legendBelow } from '../lib/legend'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
-import { FADE_OPACITY, legendModeParam, valueParam } from '../lib/plot-modes'
-import { fractions, seriesTraces } from '../lib/series-traces'
-import { yearTicks } from '../lib/ticks'
-import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import { LegendModeToggle, ValueToggle } from './PlotToggles'
 import { Abbr } from './Tooltip'
 
@@ -47,7 +44,7 @@ export default function PeakChart({ data }: { data: PeakRecord[] }) {
   // All persons' peak year, its 2020 low, and the latest year (as a share of the peak)
   const annotations = useMemo((): Partial<Annotations>[] => {
     const values = series[0].values.map(v => v ?? 0)
-    const fracs = fractions(series, 'peak')[0].map(f => f ?? 0)
+    const fracs = seriesFractions(series, 'peak')[0].map(f => f ?? 0)
     const y = (i: number) => pct ? fracs[i] : values[i]
     const peakIdx = values.indexOf(Math.max(...values))
     const covidIdx = years.indexOf(2020)

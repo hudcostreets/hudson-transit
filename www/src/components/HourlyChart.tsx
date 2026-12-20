@@ -1,18 +1,15 @@
 import { useMemo, useRef } from 'react'
 import type { Layout } from 'plotly.js'
-import { Plot, useContainerWidth, useBreakpoints, useTheme } from 'pltly/react'
+import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import { hourTicks, legendBelow, seriesTraces } from 'pltly/plotly'
+import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { HourlyRecord } from '../lib/hourly-types'
 import type { Direction } from '../lib/types'
-import { legendBelow } from '../lib/legend'
 import { usePageYear } from '../lib/page-year'
 import { YearSlider } from './YearSlider'
 import { type Breakdown, breakdownParam, cbdDirParam, HOUR_NAMES, hourlySeries, hourlyYears } from '../lib/nyc-series'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
-import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from '../lib/plot-modes'
-import { seriesTraces } from '../lib/series-traces'
-import { hourTicks } from '../lib/ticks'
-import { usePlotAreaWidth } from '../lib/usePlotAreaWidth'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { Abbr } from './Tooltip'
@@ -52,10 +49,11 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
   const ticks = hourTicks(plotWidth)
 
   const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
+  const bargap = 0.15
   const labelOpts = labelModes(mode, value)
   const labels = resolveLabels(requestedLabels, labelOpts)
   const { traces, barmode, yaxis, uniformtext, annotations } = seriesTraces(HOUR_NAMES, series, {
-    mode, value, labels, plotWidth, plotHeight,
+    mode, value, labels, plotWidth, plotHeight, bargap,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
   const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
@@ -65,7 +63,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
     barmode,
     ...uniformtext && { uniformtext },
     annotations,
-    bargap: 0.15,
+    bargap,
     xaxis: {
       ...base.xaxis,
       type: 'category',

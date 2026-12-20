@@ -3,8 +3,8 @@
 import { codeParam } from 'use-prms/core'
 import type { HourlyRecord } from './hourly-types'
 import { MODE_COLORS, MODE_ORDER } from './mode-share-colors'
-import type { Series } from './series-traces'
 import type { CrossingRecord, Direction, TimePeriod } from './types'
+import type { PlotSeries } from 'pltly/plotly'
 
 /** Entering / leaving the CBD: `?<key>=l` for leaving. */
 export const cbdDirParam = codeParam<Direction>('entering', [['entering', 'e'], ['leaving', 'l']])
@@ -44,7 +44,7 @@ export function hourlyYears(data: HourlyRecord[]): number[] {
 }
 
 /** Persons crossing into (or out of) the CBD in each hour of `year`, by mode or sector. */
-export function hourlySeries(data: HourlyRecord[], direction: Direction, breakdown: Breakdown, year: number): Series[] {
+export function hourlySeries(data: HourlyRecord[], direction: Direction, breakdown: Breakdown, year: number): PlotSeries[] {
   const filtered = data.filter(r => r.category === breakdown && r.direction === direction && r.year === year)
   const keys = breakdown === 'mode' ? MODE_ORDER : HOURLY_SECTOR_ORDER
   return keys.map(key => {
@@ -58,7 +58,7 @@ export function hourlySeries(data: HourlyRecord[], direction: Direction, breakdo
 }
 
 /** Each mode's daily total (its 24 hours summed), per year. */
-export function modeShareSeries(data: HourlyRecord[], direction: Direction): { years: number[], series: Series[] } {
+export function modeShareSeries(data: HourlyRecord[], direction: Direction): { years: number[], series: PlotSeries[] } {
   const filtered = data.filter(r => r.category === 'mode' && r.direction === direction)
   const years = [...new Set(filtered.map(r => r.year))].sort((a, b) => a - b)
   const series = MODE_ORDER.map(m => ({
@@ -70,7 +70,7 @@ export function modeShareSeries(data: HourlyRecord[], direction: Direction): { y
 }
 
 /** Motor vehicles crossing into (or out of) the CBD by sector, per year. */
-export function sectorSeries(data: CrossingRecord[], direction: Direction, timePeriod: TimePeriod): { years: number[], series: Series[] } {
+export function sectorSeries(data: CrossingRecord[], direction: Direction, timePeriod: TimePeriod): { years: number[], series: PlotSeries[] } {
   const filtered = data.filter(r => r.direction === direction && r.time_period === timePeriod)
   const years = [...new Set(filtered.map(r => r.year))].sort((a, b) => a - b)
   const series = VEHICLE_SECTORS.map(sector => ({

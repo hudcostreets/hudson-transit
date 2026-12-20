@@ -29,3 +29,7 @@ Keep `PlotToggles.tsx`: the shared toggles wait for a shared `Seg` (pltly's `spe
 The local copies are gone, `vitest run` passes, and the mode share, sector and hourly charts look right at desktop and phone widths, in each mode, with labels on.
 
 [`plot-kit.md`]: https://gitlab.com/runsascoded/js/pltly/-/blob/main/specs/plot-kit.md
+
+## As done
+
+hbt pins pltly dist `c7b7a5b`. The eight local files and their two tests are gone; imports moved to `pltly/core` (modes, codecs, icons' shapes, `fmtNum` / `fmtPct`), `pltly/plotly` (ticks, legend, `seriesTraces`, `seriesFractions`, `PlotSeries`) and `pltly/react` (`usePlotAreaWidth`, `SeriesIcon`). `scripts/og-data.ts` takes `PlotSeries` too. `HourlyChart` passes its `bargap` (0.15) to `seriesTraces`. Checked at 1480px and 412px: every chart draws as before, with the plot areas ~10px taller. At 412px, the hourly and daily bars are too narrow for any inside label, so the label toggle does nothing there; that's handled next, in hbt.
