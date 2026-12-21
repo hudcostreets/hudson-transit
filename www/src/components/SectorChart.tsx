@@ -37,7 +37,7 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
   const timeLabel = timeWindow(timePeriod, direction)
 
   const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
-  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = seriesTraces(years, series, {
+  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, labelOptions } = seriesTraces(years, series, {
     mode, value, unit: ' vehicles', labels, plotWidth, plotHeight,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
@@ -70,7 +70,7 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
-        <LabelToggle modes={labelOpts} value={shownLabels} plotMode={mode} unfit={unfit} onChange={setLabels} />
+        <LabelToggle options={labelOptions} value={shownLabels} onChange={setLabels} />
         <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>

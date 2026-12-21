@@ -37,3 +37,10 @@ The same dist also stops `pltly/react` bundling the SVG backend, and hbt's bundl
 The label buttons behave as they do now (three always shown, the same ones disabled, with the same tooltips) on the hourly, daily and sector charts, in Chrome at 412px and on desktop.
 
 [spec]: https://github.com/runsascoded/pltly/blob/main/specs/done/stable-label-options.md
+
+## As done
+
+- `.pds.json` points pltly at GitHub (`runsascoded/pltly`); `package.json` pins dist `6a6a7ca` (`0.1.0-dist.6c024e4`).
+- `LabelToggle` takes `options` (`seriesTraces(…).labelOptions`), `value` and `onChange`; `labelOff` is gone, and `LABEL_OFF` maps each `LabelOff` to its tooltip text. The three charts pass `labelOptions` and still call `labelModes` for `resolveLabels`.
+- Built JS fell from 21,166,351 to 21,054,012 bytes (−112 KB), the SVG backend no longer bundled.
+- Checked in Chrome (HCCS profile) at `m3:3847/nyc?p=h&y=2019`, all three charts: desktop and a 412px iframe give the same disabled buttons as before (`%` → "Above" off; lines → "Inside" and "Above" off; hourly at 412px → "Inside" off, tooltip "…: the bars are too narrow here"), and the `%` button doesn't move.

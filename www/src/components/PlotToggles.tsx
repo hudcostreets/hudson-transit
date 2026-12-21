@@ -1,4 +1,4 @@
-import { ICON_COLORS, ICON_H, ICON_W, type IconColors, type LabelMode, type LegendMode, type PlotMode, type ValueMode } from 'pltly/core'
+import { ICON_COLORS, ICON_H, ICON_W, type IconColors, type LabelMode, type LabelOff, type LabelOption, type LegendMode, type PlotMode, type ValueMode } from 'pltly/core'
 import { SeriesIcon } from 'pltly/react'
 import { useControlStyle } from '../lib/control-style'
 import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
@@ -62,40 +62,29 @@ function LabelIcon({ mode }: { mode: LabelMode }) {
   )
 }
 
-/** Bar value labels: the modes the plot offers (`labelModes`), as icons; none when it offers none. */
-/** Why a label option is off, if it is. The buttons stay put either way, so the row doesn't change width as the
- *  plot's mode or value does. */
-function labelOff(m: LabelMode, offered: readonly LabelMode[], plotMode: PlotMode, unfit: readonly LabelMode[]): string | undefined {
-  if (m === 'off') return undefined
-  if (plotMode === 'lines') return 'lines have no value labels'
-  if (!offered.includes(m)) return 'every stack is 100%'
-  if (unfit.includes(m)) return 'the bars are too narrow here'
-  return undefined
+/** Why a label option is disabled, for its tooltip. */
+const LABEL_OFF: Record<LabelOff, string> = {
+  lines: 'lines have no value labels',
+  total: 'every stack is 100%',
+  narrow: 'the bars are too narrow here',
 }
 
-/** Value labels: none, inside, above. All three always show; the ones this plot can't draw (`modes` leaves them
- *  out, or `unfit` says they don't fit) are disabled, with a tooltip saying why. */
-export function LabelToggle({ modes, value, onChange, plotMode, unfit = [] }: {
-  /** The options this plot offers (`labelModes`) */
-  modes: readonly LabelMode[]
+/** Value labels: none, inside, above. All three always show, so the row keeps its width as the plot's mode or value
+ *  changes; the ones this plot can't draw are disabled, with a tooltip saying why. */
+export function LabelToggle({ options, value, onChange }: {
+  /** `seriesTraces(…).labelOptions` */
+  options: readonly LabelOption[]
   value: LabelMode
   onChange: (m: LabelMode) => void
-  plotMode: PlotMode
-  /** Options that can't show a label at this width */
-  unfit?: readonly LabelMode[]
 }) {
-  const order: LabelMode[] = ['off', 'in', 'out']
-  const options: ToggleOption<LabelMode>[] = order.map(m => {
-    const off = labelOff(m, modes, plotMode, unfit)
-    return {
-      value: m,
-      label: LABEL_TEXT[m],
-      icon: <LabelIcon mode={m} />,
-      tooltip: off ? `${LABEL_TIPS[m]}: ${off}` : LABEL_TIPS[m],
-      disabled: !!off,
-    }
-  })
-  return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
+  const buttons: ToggleOption<LabelMode>[] = options.map(({ mode, off }) => ({
+    value: mode,
+    label: LABEL_TEXT[mode],
+    icon: <LabelIcon mode={mode} />,
+    tooltip: off ? `${LABEL_TIPS[mode]}: ${LABEL_OFF[off]}` : LABEL_TIPS[mode],
+    disabled: !!off,
+  }))
+  return <Toggle options={buttons} value={value} onChange={onChange} className="mode-toggle" />
 }
 
 const LEGEND_TEXT: Record<LegendMode, string> = { solo: 'Solo', highlight: 'Highlight' }

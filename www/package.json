@@ -23,7 +23,7 @@
     "geo-sankey": "https://github.com/runsascoded/geo-sankey#3af38f772fd03a5455a24f222d90a66e52f93f52",
     "maplibre-gl": "^5.20.0",
     "plotly.js": "https://github.com/runsascoded/plotly.js#4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709",
-    "pltly": "https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz",
+    "pltly": "https://github.com/runsascoded/pltly#6a6a7ca8a31a58d069bc3c1a3d65082d6036f897",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-map-gl": "^8.1.0",

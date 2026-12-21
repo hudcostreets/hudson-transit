@@ -48,7 +48,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
   const bargap = 0.15
   const labelOpts = labelModes(mode, value)
   const labels = resolveLabels(requestedLabels, labelOpts)
-  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = seriesTraces(HOUR_NAMES, series, {
+  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, labelOptions } = seriesTraces(HOUR_NAMES, series, {
     mode, value, labels, plotWidth, plotHeight, bargap,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
@@ -84,7 +84,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each hour's total" />
-        <LabelToggle modes={labelOpts} value={shownLabels} plotMode={mode} unfit={unfit} onChange={setLabels} />
+        <LabelToggle options={labelOptions} value={shownLabels} onChange={setLabels} />
         <Toggle options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
         <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <YearSlider years={years} value={year} onChange={setYear} />
