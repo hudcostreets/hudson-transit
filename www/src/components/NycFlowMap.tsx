@@ -10,7 +10,7 @@
 //   appendix_iii_detail.json → subway/rail per line, hourly (rolled into time_period)
 //   appendix_iii.json        → ferries by sector, hourly (rolled into time_period)
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MaplibreMap } from 'maplibre-gl'
@@ -109,6 +109,18 @@ function defaultMapHeight(): number {
   return Math.min(Math.round(window.innerHeight * 0.85), 1000)
 }
 
+/** The hover box beside the pointer: below-right of it, flipped left / up near the map's right / bottom edges. */
+function hoverBoxPosition(pt: { x: number; y: number }, el: HTMLElement): CSSProperties {
+  const gap = 14
+  const flipX = pt.x > el.clientWidth * 0.6
+  const flipY = pt.y > el.clientHeight - 60
+  return {
+    left: pt.x + (flipX ? -gap : gap),
+    top: pt.y + (flipY ? -gap : gap),
+    transform: `translate(${flipX ? '-100%' : '0'}, ${flipY ? '-100%' : '0'})`,
+  }
+}
+
 export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Props) {
   const [direction, setDirection] = useUrlState('d', dirParam)
   const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
@@ -119,6 +131,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   const mapRef = useRef<MapRef>(null)
   const [mapView, setMapView] = useMapView(defaultView)
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
+  // The hover box's place, beside the pointer
+  const [hoverBox, setHoverBox] = useState<CSSProperties | null>(null)
   const [mapHeight, setMapHeight] = useState(() => {
     if (typeof sessionStorage === 'undefined') return defaultMapHeight()
     const stored = sessionStorage.getItem(NYC_FLOW_MAP_HEIGHT_KEY)
@@ -352,12 +366,13 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           onMove={e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
           {...FOCUS_TO_ZOOM}
           onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
-          interactiveLayerIds={['flow-fills']}
+          interactiveLayerIds={['flow-fills', 'flow-hover']}
           onMouseMove={e => {
             const f = e.features?.[0]
             setHoveredKey((f?.properties?.key as string) ?? null)
+            setHoverBox(f ? hoverBoxPosition(e.point, e.target.getContainer()) : null)
           }}
-          onMouseLeave={() => setHoveredKey(null)}
+          onMouseLeave={() => { setHoveredKey(null); setHoverBox(null) }}
         >
           <Source id="cbd-outline" type="geojson" data={{
             type: 'Feature',
@@ -387,11 +402,19 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
                   : 0.82,
               }) as any}
             />
+            {/* The hovered flow again, on top, so a small one under a wide ribbon shows whole */}
+            <Layer
+              id="flow-hover"
+              type="fill"
+              filter={['==', ['get', 'key'], hoveredKey ?? '']}
+              paint={flowFillPaint({ 'fill-opacity': 0.95 })}
+            />
           </Source>
           {crossingLabels.map(s => {
             const a = SECTOR_ANCHORS[s.sector]
             const hoveredCid = hoveredKey?.split('|')[0]
             const dimmed = hoveredKey != null && hoveredCid !== s.crossingId
+            const hovered = hoveredKey != null && hoveredCid === s.crossingId
             return (
               <Marker
                 key={s.crossingId}
@@ -399,14 +422,13 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
                 latitude={s.pos[0]}
                 anchor={a.anchor}
                 offset={a.offset}
-                style={{
-                  pointerEvents: 'none',
-                  opacity: dimmed ? 0.2 : 1,
-                  transition: 'opacity 120ms ease',
-                }}
+                style={{ pointerEvents: 'none', zIndex: hovered ? 2 : 1 }}
               >
+                {/* Dimmed here, not on the `Marker`: MapLibre rewrites the marker element's opacity on every render */}
                 <div
                   style={{
+                    opacity: dimmed ? 0.12 : 1,
+                    transition: 'opacity 120ms ease',
                     background: 'rgba(0,0,0,0.82)', color: '#eee',
                     padding: '2px 6px', borderRadius: 3, fontSize: 11,
                     whiteSpace: 'nowrap', borderLeft: `3px solid ${MODE_COLORS[s.topMode]}`,
@@ -428,8 +450,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           const cdef = CROSSINGS[cid]
           return (
             <div style={{
-              position: 'absolute', top: 10, left: 10, padding: '6px 10px',
-              background: 'rgba(0,0,0,0.78)', color: '#eee', borderRadius: 4, fontSize: 13,
+              ...(hoverBox ?? { top: 10, left: 10 }),
+              position: 'absolute', padding: '6px 10px', zIndex: 3, whiteSpace: 'nowrap',
+              background: 'rgba(0,0,0,0.85)', color: '#eee', borderRadius: 4, fontSize: 13,
               pointerEvents: 'none',
             }}>
               <strong>{cdef?.name ?? cid} · {f.mode}</strong>: {Math.round(f.persons).toLocaleString()} persons
