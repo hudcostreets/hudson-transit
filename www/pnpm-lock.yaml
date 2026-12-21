@@ -24,8 +24,8 @@ importers:
         specifier: https://github.com/runsascoded/plotly.js#4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709
         version: https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709
       pltly:
-        specifier: https://gitlab.com/runsascoded/js/pltly/-/archive/c7b7a5b9197909cb4158f045425f1bd9e9f2fef1/pltly-c7b7a5b9197909cb4158f045425f1bd9e9f2fef1.tar.gz
-        version: https://gitlab.com/runsascoded/js/pltly/-/archive/c7b7a5b9197909cb4158f045425f1bd9e9f2fef1/pltly-c7b7a5b9197909cb4158f045425f1bd9e9f2fef1.tar.gz(plotly.js@https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709)(react@19.2.4)
+        specifier: https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz
+        version: https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz(plotly.js@https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       react:
         specifier: ^19.2.0
         version: 19.2.4
@@ -3186,12 +3186,16 @@ packages:
     version: 3.3.1-dist.f302eb6
     engines: {node: '>=18.0.0'}
 
-  pltly@https://gitlab.com/runsascoded/js/pltly/-/archive/c7b7a5b9197909cb4158f045425f1bd9e9f2fef1/pltly-c7b7a5b9197909cb4158f045425f1bd9e9f2fef1.tar.gz:
-    resolution: {tarball: https://gitlab.com/runsascoded/js/pltly/-/archive/c7b7a5b9197909cb4158f045425f1bd9e9f2fef1/pltly-c7b7a5b9197909cb4158f045425f1bd9e9f2fef1.tar.gz}
-    version: 0.1.0-dist.cf53bb7
+  pltly@https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz:
+    resolution: {tarball: https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz}
+    version: 0.1.0-dist.7b4a3fb
     peerDependencies:
       plotly.js: '>=2'
       react: '>=17'
+      react-dom: '>=17'
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
 
   pngjs@7.0.0:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
@@ -7090,12 +7094,14 @@ snapshots:
       - mapbox-gl
       - supports-color
 
-  pltly@https://gitlab.com/runsascoded/js/pltly/-/archive/c7b7a5b9197909cb4158f045425f1bd9e9f2fef1/pltly-c7b7a5b9197909cb4158f045425f1bd9e9f2fef1.tar.gz(plotly.js@https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709)(react@19.2.4):
+  pltly@https://gitlab.com/runsascoded/js/pltly/-/archive/e290dad0fe016916ee7aec660e7b54df239d91da/pltly-e290dad0fe016916ee7aec660e7b54df239d91da.tar.gz(plotly.js@https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709)(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
       d3-format: 3.1.2
       d3-time-format: 4.1.0
       plotly.js: https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709
       react: 19.2.4
+    optionalDependencies:
+      react-dom: 19.2.4(react@19.2.4)
 
   pngjs@7.0.0: {}
 

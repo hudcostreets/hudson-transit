@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import type { Layout } from 'plotly.js'
 import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
-import { hourTicks, legendBelow } from 'pltly/plotly'
+import { hourTicks, legendBelow, seriesTraces } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { HourlyRecord } from '../lib/hourly-types'
@@ -9,7 +9,6 @@ import { usePageYear } from '../lib/page-year'
 import { YearSlider } from './YearSlider'
 import { type Breakdown, breakdownParam, cbdDirParam, HOUR_NAMES, hourlySeries, hourlyYears } from '../lib/nyc-series'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
-import { fittedSeriesTraces } from '../lib/label-fit'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { CBD_DIR_OPTIONS, MODE_OPTION, SECTOR_OPTION } from '../lib/control-options'
@@ -49,7 +48,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
   const bargap = 0.15
   const labelOpts = labelModes(mode, value)
   const labels = resolveLabels(requestedLabels, labelOpts)
-  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = fittedSeriesTraces(HOUR_NAMES, series, {
+  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = seriesTraces(HOUR_NAMES, series, {
     mode, value, labels, plotWidth, plotHeight, bargap,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })

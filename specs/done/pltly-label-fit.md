@@ -32,3 +32,13 @@ And from pltly's spec ("What differs from hbt's wrapper"):
 [`ModeShareChart.tsx`]: ../www/src/components/ModeShareChart.tsx
 [`HourlyChart.tsx`]: ../www/src/components/HourlyChart.tsx
 [`SectorChart.tsx`]: ../www/src/components/SectorChart.tsx
+
+## As done
+
+- pltly is on dist `e290dad` (`pds gl pltly`; it was the dist branch's HEAD). `HourlyChart`, `ModeShareChart` and `SectorChart` call `seriesTraces` from `pltly/plotly` with the same arguments (hourly keeps `bargap: 0.15`). `label-fit.ts` and its 10 tests are gone; `tsc`, the remaining 38 tests and eslint pass.
+- No bundle change from the SVG backend: hbt's previous pltly (`cf53bb7`) already imported `SvgBackendPlot` statically. pltly's `lazy-svg-backend.md` (from path) will take it out of hbt's bundle too.
+- Checked in Chrome at 412px (iframe) and 1173px:
+  - Hourly, stacked counts: totals above (28k, 14k, 620k, 202k, 68k), "Inside" disabled. Stacked %: "Inside" disabled, so "No labels" is the only option.
+  - Daily by mode, stacked: labels inside, turned 90°.
+  - Sectors, grouped counts, labels above: the tallest bar each year plus '22 New Jersey; "Inside" disabled.
+  - Desktop: labels inside, across, as before.

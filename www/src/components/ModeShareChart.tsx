@@ -1,13 +1,12 @@
 import { useMemo, useRef } from 'react'
 import type { Layout } from 'plotly.js'
 import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
-import { legendBelow, yearTicks } from 'pltly/plotly'
+import { legendBelow, seriesTraces, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
 import type { HourlyRecord } from '../lib/hourly-types'
 import { cbdDirParam, modeShareSeries } from '../lib/nyc-series'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
-import { fittedSeriesTraces } from '../lib/label-fit'
 import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotToggles'
 import Toggle from './Toggle'
 import { CBD_DIR_OPTIONS } from '../lib/control-options'
@@ -36,7 +35,7 @@ export default function ModeShareChart({ data }: { data: HourlyRecord[] }) {
   const plotHeight = narrow ? PLOT_PX.narrow : PLOT_PX.wide
   const labelOpts = labelModes(mode, value)
   const labels = resolveLabels(requestedLabels, labelOpts)
-  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = fittedSeriesTraces(years, series, {
+  const { traces, barmode, yaxis, uniformtext, annotations, labels: shownLabels, unfit } = seriesTraces(years, series, {
     mode, value, labels, plotWidth, plotHeight,
   })
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
