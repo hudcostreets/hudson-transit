@@ -70,7 +70,7 @@ export default function SectorChart({ data }: { data: CrossingRecord[] }) {
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
-        <LabelToggle modes={labelOpts} value={shownLabels} unfit={unfit} onChange={setLabels} />
+        <LabelToggle modes={labelOpts} value={shownLabels} plotMode={mode} unfit={unfit} onChange={setLabels} />
         <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>

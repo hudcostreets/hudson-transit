@@ -84,7 +84,7 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each hour's total" />
-        <LabelToggle modes={labelOpts} value={shownLabels} unfit={unfit} onChange={setLabels} />
+        <LabelToggle modes={labelOpts} value={shownLabels} plotMode={mode} unfit={unfit} onChange={setLabels} />
         <Toggle options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
         <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <YearSlider years={years} value={year} onChange={setYear} />

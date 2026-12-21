@@ -63,22 +63,38 @@ function LabelIcon({ mode }: { mode: LabelMode }) {
 }
 
 /** Bar value labels: the modes the plot offers (`labelModes`), as icons; none when it offers none. */
-export function LabelToggle({ modes, value, onChange, unfit = [] }: {
+/** Why a label option is off, if it is. The buttons stay put either way, so the row doesn't change width as the
+ *  plot's mode or value does. */
+function labelOff(m: LabelMode, offered: readonly LabelMode[], plotMode: PlotMode, unfit: readonly LabelMode[]): string | undefined {
+  if (m === 'off') return undefined
+  if (plotMode === 'lines') return 'lines have no value labels'
+  if (!offered.includes(m)) return 'every stack is 100%'
+  if (unfit.includes(m)) return 'the bars are too narrow here'
+  return undefined
+}
+
+/** Value labels: none, inside, above. All three always show; the ones this plot can't draw (`modes` leaves them
+ *  out, or `unfit` says they don't fit) are disabled, with a tooltip saying why. */
+export function LabelToggle({ modes, value, onChange, plotMode, unfit = [] }: {
+  /** The options this plot offers (`labelModes`) */
   modes: readonly LabelMode[]
   value: LabelMode
   onChange: (m: LabelMode) => void
-  /** Options that can't show a label at this width: disabled. */
+  plotMode: PlotMode
+  /** Options that can't show a label at this width */
   unfit?: readonly LabelMode[]
 }) {
-  if (modes.length < 2) return null
   const order: LabelMode[] = ['off', 'in', 'out']
-  const options: ToggleOption<LabelMode>[] = order.filter(m => modes.includes(m)).map(m => ({
-    value: m,
-    label: LABEL_TEXT[m],
-    icon: <LabelIcon mode={m} />,
-    tooltip: unfit.includes(m) ? `${LABEL_TIPS[m]}: the bars are too narrow here` : LABEL_TIPS[m],
-    disabled: unfit.includes(m),
-  }))
+  const options: ToggleOption<LabelMode>[] = order.map(m => {
+    const off = labelOff(m, modes, plotMode, unfit)
+    return {
+      value: m,
+      label: LABEL_TEXT[m],
+      icon: <LabelIcon mode={m} />,
+      tooltip: off ? `${LABEL_TIPS[m]}: ${off}` : LABEL_TIPS[m],
+      disabled: !!off,
+    }
+  })
   return <Toggle options={options} value={value} onChange={onChange} className="mode-toggle" />
 }
 
