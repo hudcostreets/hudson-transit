@@ -465,7 +465,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
         <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
         <Toggle options={SUBWAY_OPTIONS} value={subwayGrouping} onChange={setSubwayGrouping} />
-        <YearSlider years={years} value={year} onChange={setYear} />
+        <YearSlider years={years} value={year} onChange={setYear} keys />
         <MapControls
           widthScale={widthScale} setWidthScale={setWidthScale}
           geoScale={geoScale} setGeoScale={setGeoScale}

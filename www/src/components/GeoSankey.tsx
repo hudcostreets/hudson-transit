@@ -33,6 +33,8 @@ import {
   NodeOverlay,
 } from 'geo-sankey/react'
 import { INDEX_PARAMS } from '../lib/param-docs'
+import { useYearPlayer } from '../lib/year-player'
+import { PlayButton } from './PlayButton'
 
 const { max } = Math
 
@@ -372,6 +374,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [timePeriod, setTimePeriod] = useUrlState('t', timeParam, { describe: INDEX_PARAMS.t })
   const [year, setYear] = useUrlState('y', yearParam, { describe: INDEX_PARAMS.y })
   const selectedYear = year ?? latestYear
+  const player = useYearPlayer(years, selectedYear, setYear, { keys: true })
 
   const [geoScale, setGeoScale] = useMapGeoScale()
   const [widthScale, setWidthScale] = useMapWidthScale()
@@ -1321,6 +1324,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           value={timePeriod}
           onChange={v => setTimePeriod(v as TimePeriod)}
         />
+        <PlayButton player={player} />
         <select
           value={String(selectedYear)}
           onChange={e => setYear(parseInt(e.target.value))}

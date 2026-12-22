@@ -191,6 +191,20 @@ body {
   margin-top: 8px;
 }
 
+.year-control {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.play-button {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  .ctl-icon { display: block; }
+}
+
 .slider-control {
   display: flex;
   align-self: center;

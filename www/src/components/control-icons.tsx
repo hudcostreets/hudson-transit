@@ -107,3 +107,14 @@ export const ClipIcon = () => <Icon>
   <path d="M1 2.5h18" strokeDasharray="1.5 2" opacity={0.6} />
   <path d="M2 13l4-1.5 3 1.5L11 .5l2.5 12.5 4.5-1.5" />
 </Icon>
+
+/** Play through the years */
+export const PlayIcon = () => <Icon fill>
+  <path d="M7 3.5v9l7.5-4.5z" />
+</Icon>
+
+/** Pause */
+export const PauseIcon = () => <Icon fill>
+  <rect x="6" y="3.5" width="2.6" height="9" rx="0.6" stroke="none" />
+  <rect x="11.4" y="3.5" width="2.6" height="9" rx="0.6" stroke="none" />
+</Icon>

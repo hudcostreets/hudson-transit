@@ -94,3 +94,12 @@ Shape:
 - Single shared scrubber covering both maps (synced), or one per map? Synced feels nicer if both are on screen, but they're on separate routes/sections today.
 - Pingpong loop a useful mode here, or just `loop`/`once`? `path`'s avg-hourly map seems to just loop; probably enough.
 - Does the year selector's `'24` short-form survive animation, or do we want full 2024 once a scrubber is visible? Cosmetic; punt.
+
+## As done
+
+- **One player per page, not per map.** The year is page-wide (`?y=`), so every year control plays the same timeline: `/nyc`'s two sliders (flow map, hourly chart) and `/`'s map dropdown each get a ▶ / ⏸ button (`PlayButton`). `lib/year-player.ts` keeps which control's timer is running in a small store, so the buttons all show ⏸ while any plays, pausing any stops it, and two timers never run at once.
+- **Timing:** 900 ms a year (`YEAR_STEP_MS`), looping. Pressing ▶ on the last year starts over from the first. Dragging the slider while playing carries on from there.
+- **Hotkeys** (`useYearPlayer(…, { keys: true })`, bound by the page's map only, so they're registered once): `y` play / pause, `[` / `]` previous / next year.
+- **URL:** `?y=` updates on every step, by `replaceState` (use-prms' default), so playing doesn't fill the back button; pausing leaves a link to the year on screen.
+- **Not done (yet):** speed control, a loop / once toggle, a ticked scrubber with hover preview (the existing slider serves), and interpolating sizes between years. `lib/year-player.ts` is React + use-kbd only, so `crashes` can borrow it, or it can move to pltly once both use it.
+- **Open questions, answered:** synced (one page-wide timeline); loop only; the `'24` dropdown label on `/` stays.
