@@ -301,9 +301,23 @@ async function handleFiles(request: Request, env: Env): Promise<Response> {
   return await handlers.handle(request) ?? new Response('not found', { status: 404 })
 }
 
+/** A hashed build file, or a 404 nothing caches. The asset server answers a missing file with `index.html` (the SPA
+ *  fallback), and production marks every `/assets/*` response `immutable` for a year: a browser asking for a new chunk
+ *  before a deploy reached its edge would keep HTML as that chunk. */
+async function serveAsset(request: Request, env: Env): Promise<Response> {
+  const response = await env.ASSETS.fetch(request)
+  if (!(response.headers.get('content-type') ?? '').includes('text/html')) {
+    return response
+  }
+  return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } })
+}
+
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url)
+    if (url.pathname.startsWith('/assets/')) {
+      return serveAsset(request, env)
+    }
     if (url.pathname.startsWith(`${FILES_API}/`)) {
       return handleFiles(request, env)
     }
