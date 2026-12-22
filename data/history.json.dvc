@@ -1,6 +1,6 @@
 outs:
-- md5: b06c0975601f55fbe721f3a86a556a6f
-  size: 77004
+- md5: 4980f7c4284cdceb194eac78606f5b62
+  size: 76900
   hash: md5
   path: history.json
 meta:

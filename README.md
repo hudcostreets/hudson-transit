@@ -42,13 +42,13 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 | `peak_accumulation.json` | 148 | Tables 21B-23B | Peak persons in Manhattan Hub, 1973–2024 |
 | `appendix_iii.json` | 17,606 | AppendixIII A-F | Sector-level hourly data (bus, subway, rail, ferry) |
 | `appendix_iii_detail.json` | 102,581 | AppendixIII B-G | Per-facility/line hourly data (subway lines, rail, roads, bikes) |
-| `history.json` | 809 | AppendixI Table 1A | 24hr persons by mode and by sector, and motor vehicles by sector, 1932–2024 (2024 vehicles from Table 16; see below) |
+| `history.json` | 809 | AppendixI Table 1A | 24hr persons by mode and by sector, and motor vehicles by sector, 1932–2024 |
 | `employment.json` | 34 | AppendixI Table 3 | Persons entering (24hr, 7–10 AM, 8–9 AM) vs. jobs in the Hub, 1991–2024 |
 | `crowding.json` | 398 | AppendixI Table 8 | 8–9 AM sq ft per transit rider by sector and mode, 2004–2024 (merged across reports) |
 
 See [`specs/extraction.md`] for full schema documentation and extraction notes.
 
-The first 2024 release's Table 1A put persons in the 2024 motor-vehicle column; NYMTC's corrected release (Dec 2026) fixed it. `extract.py` checks Table 1A's vehicles against Table 16 and takes Table 16's sums (tagged `source: "Table 16"`) wherever they differ by more than 1%, so either release extracts the same (`2024/` still holds the first release).
+The first 2024 release's Table 1A put persons in the 2024 motor-vehicle column; NYMTC's corrected release (Dec 4, 2026), which `2024/` now holds, fixed it. `extract.py` still checks Table 1A's vehicles against Table 16 and takes Table 16's sums (tagged `source: "Table 16"`) wherever they differ by more than 1%, so either release extracts the same.
 
 ## Visualizations
 

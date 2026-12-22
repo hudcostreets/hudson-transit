@@ -4833,28 +4833,24 @@
     "year": 2024,
     "group": "vehicles",
     "key": "60th_street",
-    "thousands": 270.432,
-    "source": "Table 16"
+    "thousands": 270.432
   },
   {
     "year": 2024,
     "group": "vehicles",
     "key": "brooklyn",
-    "thousands": 158.926,
-    "source": "Table 16"
+    "thousands": 158.926
   },
   {
     "year": 2024,
     "group": "vehicles",
     "key": "nj",
-    "thousands": 93.154,
-    "source": "Table 16"
+    "thousands": 93.154
   },
   {
     "year": 2024,
     "group": "vehicles",
     "key": "queens",
-    "thousands": 96.458,
-    "source": "Table 16"
+    "thousands": 96.458
   }
 ]
