@@ -13,11 +13,12 @@ import appendixIiiDetailData from './data/appendix_iii_detail.json'
 import historyData from './data/history.json'
 import employmentData from './data/employment.json'
 import crowdingData from './data/crowding.json'
+import reverseData from './data/reverse.json'
 import type { CrossingRecord } from './lib/types'
 import type { HourlyRecord, PeakRecord } from './lib/hourly-types'
 import type { AppendixIIIRecord } from './lib/nyc-types'
 import type { AppendixIIIDetailRecord } from './lib/nyc-data'
-import type { CrowdingRecord, EmploymentRecord, HistoryRecord } from './lib/history-types'
+import type { CrowdingRecord, EmploymentRecord, HistoryRecord, ReverseRecord } from './lib/history-types'
 import UnifiedChart from './components/UnifiedChart'
 import SectorChart from './components/SectorChart'
 import HourlyChart from './components/HourlyChart'
@@ -29,6 +30,7 @@ import NycFlowMap from './components/NycFlowMap'
 import HistoryChart from './components/HistoryChart'
 import JobsChart from './components/JobsChart'
 import CrowdingChart from './components/CrowdingChart'
+import ReverseChart from './components/ReverseChart'
 import { SectionSpy } from './components/SectionSpy'
 import { SiteActions, SiteHeader } from './components/SiteNav'
 import { PAGES, pageOf } from './lib/pages'
@@ -45,6 +47,7 @@ const appendixIiiDetail = appendixIiiDetailData as AppendixIIIDetailRecord[]
 const history = historyData as HistoryRecord[]
 const employment = employmentData as EmploymentRecord[]
 const crowding = crowdingData as CrowdingRecord[]
+const reverse = reverseData as ReverseRecord[]
 
 function GitHubIcon() {
   return (
@@ -149,6 +152,9 @@ function App() {
             </section>
             <section id="jobs">
               <JobsChart data={employment} hourly={hourly} />
+            </section>
+            <section id="reverse">
+              <ReverseChart data={reverse} employment={employment} />
             </section>
             <section id="crowding">
               <CrowdingChart data={crowding} />

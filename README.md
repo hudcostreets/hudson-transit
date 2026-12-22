@@ -45,6 +45,7 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 | `history.json` | 809 | AppendixI Table 1A | 24hr persons by mode and by sector, and motor vehicles by sector, 1932–2024 |
 | `employment.json` | 34 | AppendixI Table 3 | Persons entering (24hr, 7–10 AM, 8–9 AM) vs. jobs in the Hub, 1991–2024 |
 | `crowding.json` | 398 | AppendixI Table 8 | 8–9 AM sq ft per transit rider by sector and mode, 2004–2024 (merged across reports) |
+| `reverse.json` | 270 | AppendixI Table 12 | Persons leaving the Hub 7–10 AM (against the morning flow) by sector and by mode, 2004–2024 (merged across reports; 2018 from the 2022 report, whose rows add up) |
 
 See [`specs/extraction.md`] for full schema documentation and extraction notes.
 

@@ -7,4 +7,4 @@ meta:
   computation:
     cmd: ./extract.py extract
     git_deps:
-      ../extract.py: 8681e1dacdbaaec7bab7dbeb6a6a9c887b59ce7d
+      ../extract.py: c7bd377a098ebcfa376a7b74521b140be147e417

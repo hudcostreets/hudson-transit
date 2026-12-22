@@ -79,6 +79,11 @@ export const HISTORY_PARAMS = {
   cl: plotParams('Room per rider').legend,
   cb: { label: 'Room per rider: 2020', values: { b: 'Above an axis break', c: 'Clipped' } },
   cy: { label: 'Room per rider: y-axis', values: { f: 'Fit to the data', 0: 'From 0' } },
+  ob: { label: 'Leaving in the morning: breakdown', values: { m: 'By mode', s: 'By sector' } },
+  om: plotParams('Leaving in the morning').mode,
+  ov: plotParams('Leaving in the morning').value,
+  on: plotParams('Leaving in the morning').labels,
+  ol: plotParams('Leaving in the morning').legend,
 } satisfies Record<string, ParamDescribe>
 
 /** Every page: the color theme. */

@@ -31,6 +31,7 @@ export const PAGE_SECTIONS: Record<Page, readonly Section[]> = {
   history: [
     { id: 'history', code: 't', title: 'People entering the Hub, 1932–2024' },
     { id: 'jobs', code: 'j', title: 'Jobs vs. people entering the Hub' },
+    { id: 'reverse', code: 'o', title: 'Leaving the Hub in the morning peak' },
     { id: 'crowding', code: 'r', title: 'Room per rider' },
   ],
   files: [],

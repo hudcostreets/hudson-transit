@@ -1,0 +1,10 @@
+outs:
+- md5: c8b8f1da3a436d7382596177cf7ae064
+  size: 24626
+  hash: md5
+  path: reverse.json
+meta:
+  computation:
+    cmd: ./extract.py extract
+    git_deps:
+      ../extract.py: c7bd377a098ebcfa376a7b74521b140be147e417

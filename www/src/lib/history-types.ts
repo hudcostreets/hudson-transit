@@ -30,3 +30,14 @@ export interface CrowdingRecord {
   mode: 'Subway express' | 'Subway local' | 'Subway' | 'Rail' | 'Bus' | 'Ferry' | 'Tram' | 'All'
   sq_ft: number
 }
+
+/** Table 12: people leaving the Hub in the AM peak period (7–10 AM), against the morning flow, by sector or by
+ *  mode. Includes through trips. */
+export interface ReverseRecord {
+  year: number
+  group: 'sector' | 'mode'
+  key: Sector | ReverseMode
+  persons: number
+}
+
+export type ReverseMode = 'Auto' | 'Bus' | 'Subway' | 'Rail' | 'Ferry' | 'Tram' | 'Bike'

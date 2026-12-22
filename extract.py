@@ -1858,6 +1858,82 @@ def load_crowding(xl_path: Path) -> list[dict]:
     return records
 
 
+REVERSE_SECTORS = {
+    '60TH STREET': '60th_street',
+    'BROOKLYN': 'brooklyn',
+    'QUEENS': 'queens',
+    'NEW JERSEY': 'nj',
+    'STATEN ISLAND': 'staten_island',
+    'ROOSEVELT ISLAND': 'roosevelt_island',
+}
+REVERSE_MODES = {
+    'AUTOS, TAXIS, VANS AND TRUCKS': 'Auto',
+    'BUS': 'Bus',
+    'SUBWAY': 'Subway',
+    'SUBURBAN AND INTERCITY RAIL': 'Rail',
+    'FERRY': 'Ferry',
+    'TRAMWAY': 'Tram',
+    'BICYCLE': 'Bike',
+}
+REVERSE_TOTALS = {'TOTAL, ALL SECTORS': 'sector', 'TOTAL, ALL MODES': 'mode'}
+
+
+def load_reverse(xl_path: Path) -> tuple[list[dict], dict[tuple[str, int], float]]:
+    """Parse Table 12: people leaving the Hub in the AM peak period (7–10 AM), against the morning
+    flow, by sector and by mode. Returns the records and NYMTC's totals, by (group, year)."""
+    ws = read_excel(xl_path, sheet_name='Table12', header=None)
+    cols: dict[int, int] = {}
+    records, totals = [], {}
+    for ri in range(len(ws)):
+        row = list(ws.iloc[ri])
+        header = _year_columns(row)
+        if header:
+            cols = header
+            continue
+        label = next((_label(c) for c in row if isinstance(c, str) and c.strip()), '')
+        values = {yr: _number(row[ci]) for ci, yr in cols.items()}
+        values = {yr: v for yr, v in values.items() if v is not None}
+        if not values:
+            continue
+        if label in REVERSE_TOTALS:
+            totals.update({(REVERSE_TOTALS[label], yr): v for yr, v in values.items()})
+            continue
+        if label in REVERSE_SECTORS:
+            group, key = 'sector', REVERSE_SECTORS[label]
+        elif label in REVERSE_MODES:
+            group, key = 'mode', REVERSE_MODES[label]
+        else:
+            raise ValueError(f"{xl_path.name} Table12 row {ri}: unrecognized label {label!r}")
+        records.extend({'year': yr, 'group': group, 'key': key, 'persons': int(v)} for yr, v in values.items())
+    return records, totals
+
+
+def merge_reverse(reports: list[tuple[int, list[dict], dict[tuple[str, int], float]]]) -> tuple[list[dict], list[str]]:
+    """Merge Table 12 across reports, newest report first. A year whose sector rows and mode rows
+    don't both sum to the same total (within 0.1%) falls back to the next report where they do (the 2024
+    report's 2018 Queens count is 17,786 short; the 2022 report's adds up). Returns the records and
+    a line per fallback."""
+    def consistent(records: list[dict], totals: dict, year: int) -> bool:
+        """Sector rows, mode rows and both totals agree to within 0.1% (older reports' rows are
+        off by up to ~200 people from rounding)."""
+        sums = {g: sum(r['persons'] for r in records if r['year'] == year and r['group'] == g) for g in ('sector', 'mode')}
+        values = [sums['sector'], sums['mode'], *(totals[(g, year)] for g in sums if (g, year) in totals)]
+        return max(values) - min(values) <= 0.001 * max(values)
+
+    years = sorted({r['year'] for _, records, _ in reports for r in records})
+    merged, notes = [], []
+    for year in years:
+        have = [(ry, records, totals) for ry, records, totals in reports if any(r['year'] == year for r in records)]
+        ok = [(ry, records) for ry, records, totals in have if consistent(records, totals, year)]
+        report_year, records = ok[0] if ok else have[0][:2]
+        if report_year != have[0][0]:
+            notes.append(f"{year}: the {have[0][0]} report's rows don't add up; took the {report_year} report's")
+        elif not ok:
+            notes.append(f"{year}: no report's rows add up; took the {report_year} report's")
+        merged.extend(r for r in records if r['year'] == year)
+    return sorted(merged, key=lambda r: (r['year'], r['group'], r['key'])), notes
+
+
 @group()
 def cli():
     """Extract NYMTC Hub Bound Travel data."""
@@ -2072,7 +2148,7 @@ def extract(output_dir: str, years_filter: tuple[int, ...]):
     print(f"Wrote {len(all_detail)} AppendixIII detail records to {detail_path}")
 
     # Appendix I time series. Tables 1A and 3 span every survey year, so the newest report's
-    # suffice; Table 8 spans 11 years per report, so merge them, newest report first.
+    # suffice; Tables 8 and 12 span 8–11 years per report, so merge them, newest report first.
     appendix_i = appendix_i_files(years)
     if not appendix_i:
         raise FileNotFoundError("No Appendix I workbooks found")
@@ -2091,8 +2167,13 @@ def extract(output_dir: str, years_filter: tuple[int, ...]):
             crowding[(r['year'], r['sector'], r['mode'])] = r
         print(f"  Table8 {year}: {len(records)} records ({len(new)} new)")
 
+    reverse, notes = merge_reverse([(year, *load_reverse(xl_path)) for year, xl_path in appendix_i])
+    for note in notes:
+        print(f"  Table12 {note}")
+
     for name, records in [
         ('history', history),
+        ('reverse', reverse),
         ('employment', employment),
         ('crowding', sorted(crowding.values(), key=lambda r: (r['year'], r['sector'], r['mode']))),
     ]:

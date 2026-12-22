@@ -164,7 +164,7 @@ function pageOgMeta(url: URL, version: string): OgMeta {
   if (/^\/history\/?$/.test(url.pathname)) {
     return {
       title: `History — ${SITE_TITLE}`,
-      description: `People entering Manhattan's Central Business District by mode and sector since 1932, jobs vs. entries since 1991, and transit crowding since 2004. ${SOURCE}`,
+      description: `People entering Manhattan's Central Business District by mode and sector since 1932, jobs vs. entries since 1991, people leaving in the morning peak and transit crowding since 2004. ${SOURCE}`,
       url: pageUrl,
       image: staticImage,
       imageAlt: STATIC_IMAGE_ALT,
