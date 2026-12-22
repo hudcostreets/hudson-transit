@@ -3,6 +3,8 @@
 import { codeParam } from 'use-prms/core'
 import type { HourlyRecord } from './hourly-types'
 import { MODE_COLORS, MODE_ORDER } from './mode-share-colors'
+import { SECTOR_COLORS } from './nyc-colors'
+import type { Sector } from './nyc-types'
 import type { CrossingRecord, Direction, TimePeriod } from './types'
 import type { PlotSeries } from 'pltly/plotly'
 
@@ -15,14 +17,6 @@ export const breakdownParam = codeParam<Breakdown>('mode', [['mode', 'm'], ['sec
 
 /** `hourly.json`'s sectors. */
 export const HOURLY_SECTOR_ORDER = ['60th_street', 'brooklyn', 'queens', 'nj', 'staten_island', 'roosevelt_island']
-export const SECTOR_COLORS: Record<string, string> = {
-  '60th_street': '#e8a838',
-  brooklyn: '#e05555',
-  queens: '#7b68ee',
-  nj: '#2daa6e',
-  staten_island: '#0099c6',
-  roosevelt_island: '#990099',
-}
 export const SECTOR_LABELS: Record<string, string> = {
   '60th_street': '60th Street',
   brooklyn: 'Brooklyn',
@@ -51,7 +45,7 @@ export function hourlySeries(data: HourlyRecord[], direction: Direction, breakdo
     const byHour = new Map(filtered.filter(r => r.key === key).map(r => [r.hour, r.persons]))
     return {
       name: breakdown === 'mode' ? key : SECTOR_LABELS[key] ?? key,
-      color: breakdown === 'mode' ? MODE_COLORS[key] : SECTOR_COLORS[key],
+      color: breakdown === 'mode' ? MODE_COLORS[key] : SECTOR_COLORS[key as Sector],
       values: HOURS.map(h => byHour.get(h) ?? 0),
     }
   }).filter(s => s.values.some(v => v > 0))

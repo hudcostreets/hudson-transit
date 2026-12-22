@@ -29,7 +29,7 @@ const SECTOR_INFO: Record<SectorKey, { label: string, short: string, color: stri
   brooklyn: { label: 'Brooklyn', short: 'Brooklyn', color: SECTOR_COLORS.brooklyn, symbol: 'diamond' },
   queens: { label: 'Queens', short: 'Queens', color: SECTOR_COLORS.queens, symbol: 'triangle-up' },
   // Gray, as in `HistoryChart`: the shared sector orange would collide with NJ's
-  staten_island: { label: 'Staten Island', short: 'Staten Is.', color: '#8c8c8c', symbol: 'star' },
+  staten_island: { label: 'Staten Island', short: 'Staten Is.', color: SECTOR_COLORS.staten_island, symbol: 'star' },
   roosevelt_island: { label: 'Roosevelt Island', short: 'Roosevelt Is.', color: SECTOR_COLORS.roosevelt_island, symbol: 'x' },
 }
 const MODE_INFO: Record<ModeKey, { label: string, color: string }> = {

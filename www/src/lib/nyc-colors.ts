@@ -10,13 +10,17 @@ export const MODE_COLORS: Record<NycMode, string> = {
   Rail: DEFAULT_SCHEME.mode.Rail,
   Ferry: DEFAULT_SCHEME.mode.Ferries,
 }
+/** Every chart's sector colors (one per sector, site-wide). The four big sectors clear the data-viz palette checks
+ *  against every pair, in both themes: ΔE (OKLab ×100) ≥ 9.2 under protan/deutan simulation and ≥ 15.2 with normal
+ *  vision. Staten Island is a deliberate gray; Roosevelt Island's green clears its stack neighbor, but sits 3.6 from
+ *  New Jersey's orange under red-green colorblindness, so the bubble chart tells those two apart by size. */
 export const SECTOR_COLORS: Record<Sector, string> = {
-  nj: '#EF8D2E',
-  queens: '#9333EA',
-  brooklyn: '#14B8A6',
-  '60th_street': '#4F46E5',
-  staten_island: '#FFA500',
-  roosevelt_island: '#FECB52',
+  '60th_street': '#338ced',
+  queens: '#6a4ce2',
+  brooklyn: '#00b894',
+  nj: '#f47230',
+  staten_island: '#8c8c8c',
+  roosevelt_island: '#008a17',
 }
 
 export const SECTOR_ORDER: Sector[] = ['60th_street', 'queens', 'brooklyn', 'nj', 'staten_island', 'roosevelt_island']

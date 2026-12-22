@@ -48,7 +48,7 @@ const SECTOR_SERIES: Series[] = [
   { label: 'North of 60th St', color: SECTOR_COLORS['60th_street'], keys: ['60th_street'] },
   { label: 'Brooklyn', color: SECTOR_COLORS.brooklyn, keys: ['brooklyn'] },
   { label: 'Queens', color: SECTOR_COLORS.queens, keys: ['queens'] },
-  { label: 'Staten Is. & Roosevelt Is.', color: '#8c8c8c', keys: ['staten_island', 'roosevelt_island'] },
+  { label: 'Staten Is. & Roosevelt Is.', color: SECTOR_COLORS.staten_island, keys: ['staten_island', 'roosevelt_island'] },
 ]
 
 /** How much of the stacked areas shows between survey years: 1 = no fade, 0 = hidden. */
