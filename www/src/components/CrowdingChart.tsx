@@ -4,7 +4,7 @@ import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } f
 import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, legendModeParam } from 'pltly/core'
 import { useActions } from 'use-kbd'
-import { codeParam, codesParam, useUrlState, type Param } from 'use-prms'
+import { codeParam, codesParam, useUrlState } from 'use-prms'
 import { LegendModeToggle } from './PlotToggles'
 import type { CrowdingRecord } from '../lib/history-types'
 import { MODE_COLORS } from '../lib/mode-share-colors'
@@ -68,18 +68,10 @@ const LEAVES: Leaf[] = [
   leaf('roosevelt_island', 'Tram', 'tram', 'tram'),
 ]
 
-const SECTOR_CODES: Record<SectorKey, string> = {
+/** Omitted from the URL at the 4 big sectors, not at "all". */
+const sectorsParam = codesParam<SectorKey>(SECTORS, {
   nj: 'j', '60th_street': '6', brooklyn: 'b', queens: 'q', staten_island: 's', roosevelt_island: 'r',
-}
-/** Like `codesParam`, but omitted from the URL at the 4 big sectors rather than at "all". */
-const sectorsParam: Param<SectorKey[]> = {
-  encode: vs => vs.length === MAIN_SECTORS.length && MAIN_SECTORS.every(s => vs.includes(s))
-    ? undefined
-    : SECTORS.filter(s => vs.includes(s)).map(s => SECTOR_CODES[s]).join(''),
-  decode: e => e === undefined
-    ? MAIN_SECTORS
-    : SECTORS.filter(s => e.includes(SECTOR_CODES[s])),
-}
+}, { default: MAIN_SECTORS })
 /** `c <key>` shows one sector by mode; Brooklyn takes `k`, since `c b` is buses. */
 const SECTOR_KEYS: Partial<Record<SectorKey, string>> = { nj: 'j', '60th_street': '6', brooklyn: 'k', queens: 'q' }
 const modesParam = codesParam<ModeKey>(MODES, { subway: 's', rail: 'r', bus: 'b', ferry: 'f', tram: 't' })

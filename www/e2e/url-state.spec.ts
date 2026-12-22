@@ -95,6 +95,27 @@ test.describe('URL state', () => {
     await expect(button(page, 'hourly', 'By sector')).toHaveAttribute('aria-pressed', 'true')
   })
 
+  test('/history #crowding: the sector filter writes `?cs=`, omitted at its default (the 4 big sectors)', async ({ page }) => {
+    // Two loads of the heaviest page, and four interactions that each redraw its charts (3-5s apiece under load)
+    test.slow()
+    await page.goto('/history')
+    const sectors = page.locator('section#crowding details.filter-dropdown').first()
+    const summary = sectors.locator('summary')
+    const box = (name: string) => sectors.getByRole('checkbox', { name, exact: true })
+    await expect(summary).toHaveText('4 sectors')
+    await summary.click()
+    await box('Staten Island').check()
+    await expect.poll(() => params(page)).toEqual({ cs: 'j6bqs' })
+    await expect(summary).toHaveText('5 sectors')
+    await page.reload()
+    await expect(summary).toHaveText('5 sectors')
+    expect(params(page)).toEqual({ cs: 'j6bqs' })
+    await summary.click()
+    await box('Staten Island').uncheck()
+    await expect.poll(() => params(page)).toEqual({})
+    await expect(summary).toHaveText('4 sectors')
+  })
+
   test('/nyc\'s year sliders share `?y=`', async ({ page }) => {
     await page.goto('/nyc')
     const sliders = page.getByRole('slider', { name: 'Year' })
