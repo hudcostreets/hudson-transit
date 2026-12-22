@@ -1,0 +1,12 @@
+outs:
+- md5: 934bb5342d2c10b70451b3d57126e15a
+  size: 7947
+  hash: md5
+  path: history.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      history.json: 4980f7c4284cdceb194eac78606f5b62
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

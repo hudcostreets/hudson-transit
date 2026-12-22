@@ -1,0 +1,12 @@
+outs:
+- md5: 91df85d1e40be4cba35fa327f67f9c91
+  size: 4950
+  hash: md5
+  path: crowding.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      crowding.json: 82a836915dfde98001e7209d51ab7bd3
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

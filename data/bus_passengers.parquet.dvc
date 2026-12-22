@@ -1,0 +1,12 @@
+outs:
+- md5: 8e79a42bfb76d421e3a8dcf0d0c010e3
+  size: 11331
+  hash: md5
+  path: bus_passengers.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      bus_passengers.json: d8e7fbef1ce640547733ef630f27b287
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

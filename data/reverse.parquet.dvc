@@ -1,0 +1,12 @@
+outs:
+- md5: 4f28f62b68d46389261ed794081c03af
+  size: 4643
+  hash: md5
+  path: reverse.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      reverse.json: c8b8f1da3a436d7382596177cf7ae064
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

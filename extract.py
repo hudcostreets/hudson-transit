@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["click", "openpyxl", "pandas", "utz"]
+# dependencies = ["click", "openpyxl", "pandas", "pyarrow", "utz"]
 # ///
 """Extract NYMTC Hub Bound Travel data from Excel files into JSON."""
 
@@ -13,7 +13,7 @@ from os.path import basename, join
 from pathlib import Path
 
 from click import group, option
-from pandas import isna, read_excel
+from pandas import DataFrame, isna, read_excel
 
 
 def discover_years(base: str = ".") -> dict[int, Path]:
@@ -2183,6 +2183,19 @@ def extract(output_dir: str, years_filter: tuple[int, ...]):
             f.write('\n')
         print(f"Wrote {len(records)} {name} records to {path}")
 
+
+
+@cli.command()
+@option('-d', '--data-dir', default='data', help='Directory of extracted JSON files.')
+def parquet(data_dir: str):
+    """Write a Parquet copy of each extracted JSON file (`<name>.json` → `<name>.parquet`), for pandas, DuckDB and
+    `/files`' table viewer. Columns keep their JSON types; missing values are nulls."""
+    for json_path in sorted(Path(data_dir).glob('*.json')):
+        records = json.loads(json_path.read_text())
+        df = DataFrame.from_records(records).convert_dtypes(dtype_backend='pyarrow')
+        out = json_path.with_suffix('.parquet')
+        df.to_parquet(out, index=False, compression='snappy')
+        print(f"Wrote {len(df)} rows × {len(df.columns)} columns to {out} ({out.stat().st_size:,} bytes)")
 
 if __name__ == '__main__':
     cli()

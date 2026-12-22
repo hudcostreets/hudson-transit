@@ -1,0 +1,12 @@
+outs:
+- md5: 3334c8368ac115a45d8c68f15693cc2c
+  size: 7916
+  hash: md5
+  path: crossings.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      crossings.json: 5a324a0fb40a992aefa96c1ff9d1ecb4
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

@@ -1,0 +1,12 @@
+outs:
+- md5: d9c68216d34ec690c61d5ccfba741ff3
+  size: 5132
+  hash: md5
+  path: modes.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      modes.json: 7b40bf3e2e1e0175b75abc82bcedc017
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

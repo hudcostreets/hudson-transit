@@ -1,0 +1,12 @@
+outs:
+- md5: 72249151230550287303ba72b34cc7d7
+  size: 4738
+  hash: md5
+  path: employment.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      employment.json: 5ec4fcdb1bf417abd60546c5cdf43dcc
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

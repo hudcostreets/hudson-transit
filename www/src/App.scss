@@ -137,6 +137,24 @@ body {
   margin: 0 0 1em;
 }
 
+.files-usage {
+  color: var(--text-muted);
+  margin: -0.5em 0 1em;
+  font-size: 0.9rem;
+
+  summary { cursor: pointer; color: var(--link); }
+  p { margin: 0.5em 0; }
+  pre {
+    margin: 0.25em 0 0.75em;
+    padding: 0.6em 0.8em;
+    overflow-x: auto;
+    border-radius: 4px;
+    background: var(--toggle-bg);
+    color: var(--text);
+    font-size: 0.85rem;
+  }
+}
+
 .app {
   max-width: 1200px;
   margin: 0 auto;

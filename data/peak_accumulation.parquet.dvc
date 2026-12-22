@@ -1,0 +1,12 @@
+outs:
+- md5: 2b30979713bdcadf7d41d5b8cd6beb9c
+  size: 4383
+  hash: md5
+  path: peak_accumulation.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      peak_accumulation.json: 1fa29cabe4d41bc596e97859bf76817c
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

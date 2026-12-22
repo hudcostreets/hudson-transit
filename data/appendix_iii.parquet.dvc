@@ -1,0 +1,12 @@
+outs:
+- md5: 7eaffaec936c8dbaa86638785ee5451e
+  size: 53561
+  hash: md5
+  path: appendix_iii.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      appendix_iii.json: a317b9425e0ea1c6c8592a3ab81b3595
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

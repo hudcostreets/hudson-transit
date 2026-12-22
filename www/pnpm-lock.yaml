@@ -13,13 +13,19 @@ importers:
         version: 0.27.19(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@rdub/file-tree':
         specifier: https://github.com/runsascoded/file-tree#e3bd406b374cb0ccc0c145c99c0e7f075aedfcab
-        version: https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@0.13.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/2b758393145d57c690f545e9892cadf201009e75(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))
+        version: https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(hyparquet@1.35.3)(pdfjs-dist@6.5.438)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@0.13.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/2b758393145d57c690f545e9892cadf201009e75(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))
       geo-sankey:
         specifier: https://github.com/runsascoded/geo-sankey#3af38f772fd03a5455a24f222d90a66e52f93f52
         version: https://codeload.github.com/runsascoded/geo-sankey/tar.gz/3af38f772fd03a5455a24f222d90a66e52f93f52(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      hyparquet:
+        specifier: ^1.35.3
+        version: 1.35.3
       maplibre-gl:
         specifier: ^5.20.0
         version: 5.20.0
+      pdfjs-dist:
+        specifier: ^6.5.438
+        version: 6.5.438
       plotly.js:
         specifier: https://github.com/runsascoded/plotly.js#4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709
         version: https://codeload.github.com/runsascoded/plotly.js/tar.gz/4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709
@@ -1099,6 +1105,76 @@ packages:
 
   '@microsoft/tsdoc@0.16.0':
     resolution: {integrity: sha512-xgAyonlVVS+q7Vc7qLW0UrJU7rSFcETRWsqdXZtjzRU8dF+6CkozTK4V4y1LwOX7j8r/vHphjDeMeGI4tNGeGA==}
+
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    resolution: {integrity: sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    resolution: {integrity: sha512-DazlaWwTa1xIdROpA8e95ttU4yNedl6brXbqBm+upoQ/1WIpmDu4zwanYp6ftGIbrjMld/OjJK15kFrDPWLoEQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    resolution: {integrity: sha512-XU9zFjeRusfeP49/Dk4CNqvMzxOiBtrl6Qoyndp2Wxk0LhJxgiUhhSMGLIripipZZKfKJOo1h/k8FswMVk0PuA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    resolution: {integrity: sha512-24R1MI8ZcWSrqU5rD+hRelWsoExMc4Bo8vRbIIge4f5X97P4pvrPMIMV0e5szSyU9y5aF8gA+CCXwWWRwFthYg==}
+    engines: {node: '>= 10'}
+    cpu: [arm]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    resolution: {integrity: sha512-2pxxAlQ3wTYxqZnuqXhQbE4sTvLC1/dYkuPpudggCgvQXRb6KYm6K01UAL2kWqpkTqFmy6kHfIjLJ/86vQhOnQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    resolution: {integrity: sha512-+Ksk8ilbmbA4oMu+BfOL/WZMeDY0Z40TblthqS8Ssr6K7MFXh9707O1H3uJcVx3H7plXWsDuycGai20FBRO0sg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    resolution: {integrity: sha512-B7Y0cljUn/kTmDiSJ7q94axEvQMJLoJZX8FDf8+JdvAkQiUR2tHnDomGIxtHsvXGmzf3UE736YdtvNLEfCDjdg==}
+    engines: {node: '>= 10'}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    resolution: {integrity: sha512-1/7y8Yx589PcQE8Xuvc0ZLRwEsjA1FonfV+ZWUS4s+pwI6Aa5i+VHUhAv+pR1692A+mIjuaH5FpH89+CFK0Nng==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    resolution: {integrity: sha512-fiO90vFdt9Kq3v+sPHSczzbpRi2CTMx6NQdfD31zfJFeouXVR8EeiGyHpXuV5wwE6ui7IQLmVTHq7Uz3V0xq/w==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    resolution: {integrity: sha512-COZrzxhGGpWwP+3xMtppDz3J7ycLKsIZfClKxAmJRZFR5sVmiujy+ShnMyzmQtzTzpFInxkzQ35maAxYjR88kA==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    resolution: {integrity: sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@napi-rs/canvas@1.2.1':
+    resolution: {integrity: sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==}
+    engines: {node: '>= 10'}
 
   '@parcel/watcher-android-arm64@2.5.6':
     resolution: {integrity: sha512-YQxSS34tPF/6ZG7r/Ih9xy+kP/WwediEUsqmtf0cuCV5TPPKw/PQHRhueUo6JdeFJaqV3pyjm0GdYjZotbRt/A==}
@@ -2718,6 +2794,9 @@ packages:
     resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
     engines: {node: '>= 14'}
 
+  hyparquet@1.35.3:
+    resolution: {integrity: sha512-iBBq9l7g5oVRDO7y9x0/Sst8/hcH3NSNuJ2lsIiDDasi3eRFsKK89pjv6gDjZSShWsHjdH7MW0HjtqvXZyRWRQ==}
+
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
     engines: {node: '>=0.10.0'}
@@ -3148,6 +3227,10 @@ packages:
   pbf@4.0.1:
     resolution: {integrity: sha512-SuLdBvS42z33m8ejRbInMapQe8n0D3vN/Xd5fmWM3tufNgRQFBpaW2YVJxQZV4iPNqb0vEFvssMEo5w9c6BTIA==}
     hasBin: true
+
+  pdfjs-dist@6.5.438:
+    resolution: {integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==}
+    engines: {node: '>=22.13.0 || >=24'}
 
   pend@1.2.0:
     resolution: {integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==}
@@ -4812,6 +4895,54 @@ snapshots:
 
   '@microsoft/tsdoc@0.16.0': {}
 
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas@1.2.1':
+    optionalDependencies:
+      '@napi-rs/canvas-android-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-x64': 1.2.1
+      '@napi-rs/canvas-linux-arm-gnueabihf': 1.2.1
+      '@napi-rs/canvas-linux-arm64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-arm64-musl': 1.2.1
+      '@napi-rs/canvas-linux-riscv64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-musl': 1.2.1
+      '@napi-rs/canvas-win32-arm64-msvc': 1.2.1
+      '@napi-rs/canvas-win32-x64-msvc': 1.2.1
+    optional: true
+
   '@parcel/watcher-android-arm64@2.5.6':
     optional: true
 
@@ -4977,11 +5108,13 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@rdub/file-tree@https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@0.13.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/2b758393145d57c690f545e9892cadf201009e75(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))':
+  '@rdub/file-tree@https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(hyparquet@1.35.3)(pdfjs-dist@6.5.438)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@0.13.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/2b758393145d57c690f545e9892cadf201009e75(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))':
     dependencies:
       aws4fetch: 1.0.20
       fzstd: 0.1.1
     optionalDependencies:
+      hyparquet: 1.35.3
+      pdfjs-dist: 6.5.438
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
       react-router-dom: 7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -6591,6 +6724,8 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  hyparquet@1.35.3: {}
+
   iconv-lite@0.4.24:
     dependencies:
       safer-buffer: 2.1.2
@@ -7012,6 +7147,10 @@ snapshots:
   pbf@4.0.1:
     dependencies:
       resolve-protobuf-schema: 2.1.0
+
+  pdfjs-dist@6.5.438:
+    optionalDependencies:
+      '@napi-rs/canvas': 1.2.1
 
   pend@1.2.0: {}
 

@@ -133,3 +133,13 @@ const data = await resp.json()
 3. Build `<DataExplorer>` component with hyparquet
 4. Add route/navigation for `/data` page
 5. Add download buttons and usage docs
+
+## As done (2026-12-21)
+
+The plan above predates the Worker, the R2 mirror and `/files` (`specs/workers-assets-r2-files.md`), which took over most of it: no `/data` page or `www/public/data/`; the R2 bucket is the file server, and `/files` the explorer.
+
+- **Parquet:** `./extract.py parquet` writes `data/<name>.parquet` beside each `data/<name>.json` (pyarrow, snappy, typed columns, nulls for gaps; re-runs are byte-identical). DVX-tracked with provenance (`deps:` the JSON, `git_deps:` `extract.py`), git-ignored (`data/.gitignore`), and mirrored to R2's `data/`. The site's charts still import the JSON.
+- **Table browser:** `/files` registers file-tree's Parquet viewer (paged, sortable, row filter, schema) and pdf.js viewer, each loaded when first used, plus its JSON tree. The PDF viewer also fixes the reports on phones: the `<iframe>` fallback showed nothing on Android. Viewer state (page, sort, PDF page) is in the URL (`useUrlPersistedState`).
+- **"API":** every file downloads from `https://hbt.hccs.dev/api/files/get?path=<path>` (Range and HEAD work, so DuckDB reads Parquet remotely). A "Reading the data from code" note on `/files` shows DuckDB and pandas. pandas needs `storage_options={'User-Agent': …}`: Cloudflare 403s `Python-urllib`'s default User-Agent zone-wide.
+- **Dev:** Vite proxies `/api` to production, so `/files` works on the dev server.
+- **Not done:** CSV export, and per-column dropdown filters (the viewer's row filter covers most of it).

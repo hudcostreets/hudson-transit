@@ -1,0 +1,12 @@
+outs:
+- md5: 7a9d7254a24794f18a5793de3e9b0c6e
+  size: 50127
+  hash: md5
+  path: hourly.parquet
+meta:
+  computation:
+    cmd: ./extract.py parquet
+    deps:
+      hourly.json: 97610a74f0f493f8dc9b359edeadc2ba
+    git_deps:
+      ../extract.py: 737d340a016bebb66db1096c97b90979e078fa1c

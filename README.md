@@ -30,7 +30,7 @@ Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportio
 
 ## Data
 
-11 normalized JSON files extracted from NYMTC Appendix I, II, and III Excel workbooks, totaling ~134k records. All extractions are idempotent, DVX-tracked, and cached to R2.
+12 normalized JSON files extracted from NYMTC Appendix I, II, and III Excel workbooks, totaling ~134k records, each with a Parquet copy (`data/<name>.parquet`). All extractions are idempotent, DVX-tracked, and cached to R2. Both formats are browsable at [hbt.hccs.dev/files/data](https://hbt.hccs.dev/files/data), and download from `https://hbt.hccs.dev/api/files/get?path=data/<file>` (e.g. DuckDB: `FROM 'https://hbt.hccs.dev/api/files/get?path=data/reverse.parquet'`).
 
 | File | Records | Source | Description |
 |------|---------|--------|-------------|
@@ -83,6 +83,7 @@ Every page has a header linking the others, and keyboard actions via [use-kbd]: 
 ```bash
 pip install -e .
 ./extract.py extract    # Extract all tables → data/*.json
+./extract.py parquet    # data/*.json → data/*.parquet
 dvx push                # Push to R2 cache
 ```
 
