@@ -4,6 +4,7 @@ import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } f
 import { legendBelow, type PlotSeries, seriesTraces, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
+import { fmtCount } from '../lib/format'
 import type { EmploymentRecord, ReverseRecord } from '../lib/history-types'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
@@ -47,7 +48,6 @@ const SECTOR_SERIES: Series[] = [
   { label: 'Staten Is. & Roosevelt Is.', color: SECTOR_COLORS.staten_island, keys: ['staten_island', 'roosevelt_island'] },
 ]
 
-const fmtCount = (n: number) => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${Math.round(n / 1000)}k`
 
 export default function ReverseChart({ data, employment }: { data: ReverseRecord[], employment: EmploymentRecord[] }) {
   const [breakdown, setBreakdown] = useUrlState('ob', breakdownParam, { describe: HISTORY_PARAMS.ob })

@@ -37,6 +37,7 @@ import MapControls, {
 } from './MapControls'
 import { CrossingIcon, SKIP_LABEL_CROSSINGS } from './nyc-crossing-icons'
 import { NYC_PARAMS } from '../lib/param-docs'
+import { fmtCount } from '../lib/format'
 
 const REF_LAT = 40.74
 const STACK_GAP = 3    // px gap between parallel ribbons at same crossing
@@ -339,7 +340,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   return (
     <div className="geo-sankey">
       <h2>NYC-wide CBD flows</h2>
-      <p className="chart-subtitle">{dirLabel}, {timeLabel}, {Math.round(totalPersons / 1000)}k total · {year}</p>
+      <p className="chart-subtitle">{dirLabel}, {timeLabel}, {fmtCount(totalPersons)} total · {year}</p>
       <div
         ref={containerRef}
         style={{
@@ -438,7 +439,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
                 >
                   <CrossingIcon crossingId={s.crossingId} size={14} />
                   <strong>{s.name}</strong>{' '}
-                  <span style={{ opacity: 0.85 }}>{s.persons >= 1000 ? `${(s.persons / 1000).toFixed(0)}k` : Math.round(s.persons).toLocaleString()}</span>
+                  <span style={{ opacity: 0.85 }}>{fmtCount(s.persons)}</span>
                 </div>
               </Marker>
             )
