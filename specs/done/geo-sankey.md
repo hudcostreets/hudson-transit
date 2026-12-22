@@ -115,3 +115,7 @@ Needs [`specs/extraction.md`] Phase 1 (all-sector crossing-level data) at minimu
 - Sector selector (show one sector at a time, or all)
 
 [`specs/extraction.md`]: extraction.md
+
+## As done
+
+Option C (map background, simplified geometry) shipped as `www/src/components/GeoSankey.tsx`, the flow map on `/`: NJ ↔ Manhattan ribbons per crossing or mode, sized by passengers, with the multi-source ferry network. Its geometry engine became the [`geo-sankey`](https://github.com/runsascoded/geo-sankey) library, which `/nyc`'s all-sector map (`specs/done/nyc-flow-map.md`) also uses.

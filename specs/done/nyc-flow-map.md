@@ -139,3 +139,7 @@ Some annotations the chart should prefer to surface:
 - Does the `geo-sankey` library handle the increased graph size well?
   Current ferry graph has 10 nodes; an all-NYC version would have
   dozens. May need optimization or batched rendering.
+
+## As done
+
+All six phases shipped as `www/src/components/NycFlowMap.tsx`, a separate map on `/nyc` (`?p=f`), not a replacement for `/`'s: every sector, Staten Island and Roosevelt Island included, with the 60th St subway pairs merged or split (`?sub=`). Hovering a flow dims the other labels, draws that flow above the rest, and shows its counts beside the pointer.

@@ -1,5 +1,7 @@
 # hbt: GHP → Workers + Assets, public R2 mirror, `/files` browser, dynamic OGIs
 
+**Status (2026-12-21):** §1–§4 shipped. Left: picking the default card layout at `/og/review` (chart or map), and whether to move the data out of the JS bundle.
+
 Supersedes `specs/s3-to-r2-hccs.md` (whose FE/CI assumptions don't hold for hbt; see "Status quo").
 
 ## Status quo

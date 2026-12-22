@@ -1,5 +1,7 @@
 # `/nyc` bubble chart — all-sector passenger volumes
 
+**Status (2026-12-21):** phases 1–2 shipped (`NycBubbleChart`, `/nyc?p=b`; North of 60th St has its own color). Left: phase 3's per-sector annotations (COVID dip, ferry growth from 2017) and the auto-occupancy question.
+
 A NYC-wide counterpart to `/`'s `UnifiedChart`. Same general layout
 (bubble grid, year on X, share of total on Y), but keyed by **sector**
 rather than by NJ crossing.
