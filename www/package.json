@@ -15,7 +15,8 @@
     "typecheck:worker": "pnpm og-data && tsc -p worker/tsconfig.json",
     "og-data": "tsx scripts/og-data.ts",
     "og-maps": "scripts/og-maps.sh",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.19",

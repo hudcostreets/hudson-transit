@@ -309,6 +309,9 @@ main {
   position: absolute;
   top: 0;
   left: 0;
+  // An SVG with no width is 300px wide, past the 150px legend and the page's right edge (a horizontal scrollbar).
+  // The connectors reach left into the chart through `overflow: visible`.
+  width: 100%;
   pointer-events: none;
 }
 

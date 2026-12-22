@@ -2,9 +2,9 @@
 
 ## Status
 
-- [ ] Phase 1: harness, page loads (desktop + phone), Worker-injected meta and OG cards, section spy
-- [ ] Phase 2: URL state, year player, legends and labels, theme, omnibar and URL parameters, flow-map hover, `/files`
-- [ ] Phase 3: CI gate in `deploy-worker.yml`; a post-deploy smoke run against production
+- [x] Phase 1: harness, page loads (desktop + phone), Worker-injected meta and OG cards, section spy. 50 tests, ~16 s locally. They found one bug: `/` scrolled sideways on desktop (the logo legend's connector `<svg>` had no width, so it was 300px, past the 150px legend), fixed.
+- [ ] Phase 2: CI gate in `deploy-worker.yml`; a post-deploy smoke run against production
+- [ ] Phase 3: URL state, year player, legends and labels, theme, omnibar and URL parameters, flow-map hover, `/files`
 
 ## Goal
 
@@ -18,6 +18,7 @@ Today CI runs 38 vitest unit tests, the type checks and the production build; no
 - **Local R2:** `wrangler dev`'s R2 starts empty. `e2e/seed-r2.sh` puts `e2e/fixtures/files/*` (a small JSON, Parquet and PDF) into the local `hbt` bucket before the run.
 - **Projects:** `desktop` (1440×900, Chromium) runs everything; `phone` (`devices['Pixel 7']`) runs the page-load and layout tests.
 - Tests read routes and sections from `src/lib/pages.ts` and `src/lib/sections.ts`, so a new section is covered without editing the tests.
+- `pnpm test` (vitest) excludes `e2e/`; ESLint's `react-hooks/rules-of-hooks` is off there (Playwright fixtures call `use()`).
 - Assertions follow the global testing rules: exact equality on parsed structures (section id lists, meta-tag maps, URL search strings), not substring checks.
 
 ## Coverage
@@ -26,7 +27,7 @@ Today CI runs 38 vitest unit tests, the type checks and the production build; no
 |---|---|
 | `pages.spec.ts` | Each route mounts with no page errors or console errors; its sections appear in `PAGE_SECTIONS` order; each section's chart has traces or its map has a canvas; on phones, nothing overflows the viewport horizontally |
 | `route-meta.spec.ts` | Each route's and each `?p=` section's `<title>`, description and `og:*` tags in the served HTML (no JS); `og:image` returns a 1200×630 PNG |
-| `section-spy.spec.ts` | A `?p=` link lands on its section; scrolling names the section in view; `?p=<id>` becomes `?p=<code>`; `p 1`…`p 6` jump |
+| `section-spy.spec.ts` | A `?p=` link lands on its section (parked under the viewport top; a page's last section, which the page ends too soon to park, at the bottom); scrolling names the section in view; `?p=<id>` becomes `?p=<code>`; `p 1`…`p 6` jump |
 | `url-state.spec.ts` | Toggles write their params without adding history entries; a reload restores them; invalid values fall back to the default; `?y=` is shared across `/nyc`'s single-year charts |
 | `year-player.spec.ts` | ▶ steps `?y=` and loops; `y` pauses; `[` / `]` step; the two `/nyc` sliders stay in sync |
 | `plot-controls.spec.ts` | Legend solo / highlight, value labels, `#` / `%`, plot type |
