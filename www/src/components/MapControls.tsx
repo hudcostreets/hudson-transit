@@ -9,6 +9,7 @@
 import { useMemo } from 'react'
 import { useUrlState } from 'use-prms'
 import { resolveArrowDefaults } from 'geo-sankey'
+import { MAP_PARAMS } from '../lib/param-docs'
 
 // Arrow-head factors for bare `ribbonArrow*` calls, kept in lock-step with
 // the lib's resolved defaults (wing = 0.65, angle = 60°). The same numbers
@@ -44,7 +45,7 @@ export function useMapView(defaultView: () => MapView) {
       },
     }
   }, [defaultView])
-  return useUrlState('ll', param)
+  return useUrlState('ll', param, { describe: MAP_PARAMS.ll })
 }
 
 const sliderLabel: React.CSSProperties = {
@@ -57,7 +58,7 @@ export function useMapWidthScale() {
     encode: (v: number) => v === 1 ? undefined : v.toFixed(1),
     decode: (s: string | undefined): number => s !== undefined ? parseFloat(s) : 1,
   }), [])
-  return useUrlState('ws', param)
+  return useUrlState('ws', param, { describe: MAP_PARAMS.ws })
 }
 
 export function useMapGeoScale() {
@@ -65,7 +66,7 @@ export function useMapGeoScale() {
     encode: (v: number) => v === 1 ? undefined : String(v),
     decode: (s: string | undefined): number => s !== undefined ? parseFloat(s) : 1,
   }), [])
-  return useUrlState('gs', param)
+  return useUrlState('gs', param, { describe: MAP_PARAMS.gs })
 }
 
 export function useMapHitPad() {
@@ -73,7 +74,7 @@ export function useMapHitPad() {
     encode: (v: number) => v === 4 ? undefined : String(v),
     decode: (s: string | undefined): number => s !== undefined ? parseInt(s) : 4,
   }), [])
-  return useUrlState('hp', param)
+  return useUrlState('hp', param, { describe: MAP_PARAMS.hp })
 }
 
 export interface MapControlsProps {

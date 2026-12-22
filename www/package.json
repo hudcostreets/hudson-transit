@@ -29,7 +29,7 @@
     "react-map-gl": "^8.1.0",
     "react-router-dom": "^7.18.4",
     "use-kbd": "^0.13.0",
-    "use-prms": "https://github.com/runsascoded/use-prms#9f401bc19fcd3313062d6c55d0d91c8257295b20",
+    "use-prms": "https://github.com/runsascoded/use-prms#2b758393145d57c690f545e9892cadf201009e75",
     "workers-og": "^0.0.27"
   },
   "devDependencies": {

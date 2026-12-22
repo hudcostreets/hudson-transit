@@ -13,6 +13,7 @@ import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotTo
 import Toggle, { type ToggleOption } from './Toggle'
 import { CBD_DIR_OPTIONS, MODE_OPTION, SECTOR_OPTION } from '../lib/control-options'
 import { Abbr } from './Tooltip'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 
 const BREAKDOWN_OPTIONS: ToggleOption<Breakdown>[] = [
@@ -27,12 +28,12 @@ const MODES: PlotMode[] = ['stack', 'lines']
 export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
   const years = useMemo(() => hourlyYears(data), [data])
   const [year, setYear] = usePageYear(years)
-  const [direction, setDirection] = useUrlState('hd', cbdDirParam)
-  const [breakdown, setBreakdown] = useUrlState('hb', breakdownParam)
-  const [requestedMode, setMode] = useUrlState('hm', modeParam)
-  const [value, setValue] = useUrlState('hv', valueParam)
-  const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam)
-  const [requestedLabels, setLabels] = useUrlState('hn', labelParam)
+  const [direction, setDirection] = useUrlState('hd', cbdDirParam, { describe: NYC_PARAMS.hourly.dir })
+  const [breakdown, setBreakdown] = useUrlState('hb', breakdownParam, { describe: NYC_PARAMS.hourly.breakdown })
+  const [requestedMode, setMode] = useUrlState('hm', modeParam, { describe: NYC_PARAMS.hourly.mode })
+  const [value, setValue] = useUrlState('hv', valueParam, { describe: NYC_PARAMS.hourly.value })
+  const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam, { describe: NYC_PARAMS.hourly.legend })
+  const [requestedLabels, setLabels] = useUrlState('hn', labelParam, { describe: NYC_PARAMS.hourly.labels })
   const mode = resolveMode(requestedMode, MODES)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)

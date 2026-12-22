@@ -36,6 +36,7 @@ import MapControls, {
   useMapWidthScale, useMapGeoScale, useMapView,
 } from './MapControls'
 import { CrossingIcon, SKIP_LABEL_CROSSINGS } from './nyc-crossing-icons'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 const REF_LAT = 40.74
 const STACK_GAP = 3    // px gap between parallel ribbons at same crossing
@@ -122,9 +123,9 @@ function hoverBoxPosition(pt: { x: number; y: number }, el: HTMLElement): CSSPro
 }
 
 export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Props) {
-  const [direction, setDirection] = useUrlState('d', dirParam)
-  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
-  const [subwayGrouping, setSubwayGrouping] = useUrlState('sub', subwayParam)
+  const [direction, setDirection] = useUrlState('d', dirParam, { describe: NYC_PARAMS.d })
+  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam, { describe: NYC_PARAMS.t })
+  const [subwayGrouping, setSubwayGrouping] = useUrlState('sub', subwayParam, { describe: NYC_PARAMS.sub })
   const [widthScale, setWidthScale] = useMapWidthScale()
   const [geoScale, setGeoScale] = useMapGeoScale()
 

@@ -13,6 +13,7 @@ import FilterDropdown, { type FilterItem } from './FilterDropdown'
 import Toggle, { type ToggleOption } from './Toggle'
 import { MODE_OPTION, SECTOR_OPTION } from '../lib/control-options'
 import { BreakIcon, ClipIcon, FitIcon, ZeroIcon } from './control-icons'
+import { HISTORY_PARAMS } from '../lib/param-docs'
 
 type SectorKey = 'nj' | '60th_street' | 'brooklyn' | 'queens' | 'staten_island' | 'roosevelt_island'
 type ModeKey = 'subway' | 'rail' | 'bus' | 'ferry' | 'tram'
@@ -172,12 +173,12 @@ function buildLines(groupBy: GroupBy, sectors: SectorKey[], modes: ModeKey[], hu
 }
 
 export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
-  const [groupBy, setGroupBy] = useUrlState('cg', groupByParam)
-  const [sectors, setSectors] = useUrlState('cs', sectorsParam)
-  const [modes, setModes] = useUrlState('cm', modesParam)
-  const [legendMode, setLegendMode] = useUrlState('cl', legendModeParam)
-  const [scale, setScale] = useUrlState('cb', scaleParam)
-  const [yRange, setYRange] = useUrlState('cy', yRangeParam)
+  const [groupBy, setGroupBy] = useUrlState('cg', groupByParam, { describe: HISTORY_PARAMS.cg })
+  const [sectors, setSectors] = useUrlState('cs', sectorsParam, { describe: HISTORY_PARAMS.cs })
+  const [modes, setModes] = useUrlState('cm', modesParam, { describe: HISTORY_PARAMS.cm })
+  const [legendMode, setLegendMode] = useUrlState('cl', legendModeParam, { describe: HISTORY_PARAMS.cl })
+  const [scale, setScale] = useUrlState('cb', scaleParam, { describe: HISTORY_PARAMS.cb })
+  const [yRange, setYRange] = useUrlState('cy', yRangeParam, { describe: HISTORY_PARAMS.cy })
   const { ref, width } = useContainerWidth()
   const plotRef = useRef<HTMLDivElement>(null)
   const plotWidth = usePlotAreaWidth(plotRef)

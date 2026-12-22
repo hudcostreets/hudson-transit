@@ -6,6 +6,7 @@ import { toggleControlStyle } from '../lib/control-style'
 import { PAGES, type Page } from '../lib/pages'
 import { PAGE_SECTIONS } from '../lib/sections'
 import { THEMES, themeParam } from '../lib/theme'
+import { THEME_PARAM } from '../lib/param-docs'
 
 /** Page links keep the theme (`?T=`) */
 function pageHref(href: string): string {
@@ -29,7 +30,7 @@ export function SiteHeader({ page }: { page: Page }) {
 /** Site-wide keyboard / omnibar actions (page navigation, jumping to `page`'s sections, theme), and the theme's
  *  `<html data-theme>`. */
 export function SiteActions({ page }: { page: Page }) {
-  const [theme, setTheme] = useUrlState('T', themeParam)
+  const [theme, setTheme] = useUrlState('T', themeParam, { describe: THEME_PARAM })
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])

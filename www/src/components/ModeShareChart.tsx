@@ -11,17 +11,18 @@ import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotTo
 import Toggle from './Toggle'
 import { CBD_DIR_OPTIONS } from '../lib/control-options'
 import { Abbr } from './Tooltip'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 
 /** Seven modes over 13 years: too many bars to group. */
 const MODES: PlotMode[] = ['stack', 'lines']
 
 export default function ModeShareChart({ data }: { data: HourlyRecord[] }) {
-  const [direction, setDirection] = useUrlState('md', cbdDirParam)
-  const [requestedMode, setMode] = useUrlState('mm', modeParam)
-  const [value, setValue] = useUrlState('mv', valueParam)
-  const [legendMode, setLegendMode] = useUrlState('ml', legendModeParam)
-  const [requestedLabels, setLabels] = useUrlState('mn', labelParam)
+  const [direction, setDirection] = useUrlState('md', cbdDirParam, { describe: NYC_PARAMS.daily.dir })
+  const [requestedMode, setMode] = useUrlState('mm', modeParam, { describe: NYC_PARAMS.daily.mode })
+  const [value, setValue] = useUrlState('mv', valueParam, { describe: NYC_PARAMS.daily.value })
+  const [legendMode, setLegendMode] = useUrlState('ml', legendModeParam, { describe: NYC_PARAMS.daily.legend })
+  const [requestedLabels, setLabels] = useUrlState('mn', labelParam, { describe: NYC_PARAMS.daily.labels })
   const mode = resolveMode(requestedMode, MODES)
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)

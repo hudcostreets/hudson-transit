@@ -32,6 +32,7 @@ import {
   useNodeDrag, useSceneIO,
   NodeOverlay,
 } from 'geo-sankey/react'
+import { INDEX_PARAMS } from '../lib/param-docs'
 
 const { max } = Math
 
@@ -367,9 +368,9 @@ function GeoSankeyInner({ data, clean = false }: Props) {
     encode: (v: number | undefined) => v !== undefined && v !== latestYear ? String(v) : undefined,
     decode: (s: string | undefined) => s ? parseInt(s) : undefined,
   }), [latestYear])
-  const [direction, setDirection] = useUrlState('d', dirParam)
-  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
-  const [year, setYear] = useUrlState('y', yearParam)
+  const [direction, setDirection] = useUrlState('d', dirParam, { describe: INDEX_PARAMS.d })
+  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam, { describe: INDEX_PARAMS.t })
+  const [year, setYear] = useUrlState('y', yearParam, { describe: INDEX_PARAMS.y })
   const selectedYear = year ?? latestYear
 
   const [geoScale, setGeoScale] = useMapGeoScale()
@@ -390,7 +391,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [inlineLegend, setInlineLegend] = useUrlState('il', {
     encode: (v: boolean) => v ? undefined : '0',
     decode: (s: string | undefined) => s !== '0',
-  })
+  }, { describe: INDEX_PARAMS.il })
 
   const mapRef = useRef<MapRef>(null)
 
@@ -769,8 +770,8 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   // Entering fullscreen pushes a history entry, so "back" exits it. Exiting pops
   // that entry when we pushed it; otherwise (e.g. an embed loaded at `?fs=1`)
   // it replaces, so "back" doesn't re-enter fullscreen.
-  const [fullscreen, pushFullscreen] = useUrlState('fs', fsParam, { push: true })
-  const [, replaceFullscreen] = useUrlState('fs', fsParam)
+  const [fullscreen, pushFullscreen] = useUrlState('fs', fsParam, { push: true, describe: INDEX_PARAMS.fs })
+  const [, replaceFullscreen] = useUrlState('fs', fsParam, { describe: INDEX_PARAMS.fs })
   const fsPushedRef = useRef(false)
   const setFullscreen = useCallback((on: boolean) => {
     if (on) {

@@ -13,6 +13,7 @@ import { marginL, yTitle } from '../lib/plot-layout'
 import Toggle from './Toggle'
 import { dirOptions } from '../lib/control-options'
 import { Abbr } from './Tooltip'
+import { HISTORY_PARAMS } from '../lib/param-docs'
 
 const BASE_YEAR = 2019
 /** Jobs for these years come from NYMTC's forecasts, not counts (Table 3's notes). */
@@ -46,8 +47,8 @@ function series(direction: Direction): { field: Field, label: string, color?: st
 }
 
 export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], hourly: HourlyRecord[] }) {
-  const [direction, setDirection] = useUrlState('jd', dirParam)
-  const [legendMode, setLegendMode] = useUrlState('jl', legendModeParam)
+  const [direction, setDirection] = useUrlState('jd', dirParam, { describe: HISTORY_PARAMS.jd })
+  const [legendMode, setLegendMode] = useUrlState('jl', legendModeParam, { describe: HISTORY_PARAMS.jl })
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()

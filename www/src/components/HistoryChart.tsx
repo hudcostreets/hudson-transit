@@ -13,6 +13,7 @@ import { LegendModeToggle, ValueToggle } from './PlotToggles'
 import Toggle, { type ToggleOption } from './Toggle'
 import { MODE_OPTION, SECTOR_OPTION, VEHICLES_OPTION } from '../lib/control-options'
 import { Abbr } from './Tooltip'
+import { HISTORY_PARAMS } from '../lib/param-docs'
 
 type By = 'mode' | 'sector' | 'vehicles'
 
@@ -56,10 +57,10 @@ const gapParam = floatParam({ default: 0.2, encoding: 'string', decimals: 2 })
 const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 
 export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
-  const [by, setBy] = useUrlState('by', byParam)
-  const [units, setUnits] = useUrlState('u', valueParam)
-  const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam)
-  const [gapShow, setGapShow] = useUrlState('gv', gapParam)
+  const [by, setBy] = useUrlState('by', byParam, { describe: HISTORY_PARAMS.by })
+  const [units, setUnits] = useUrlState('u', valueParam, { describe: HISTORY_PARAMS.u })
+  const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam, { describe: HISTORY_PARAMS.legend })
+  const [gapShow, setGapShow] = useUrlState('gv', gapParam, { describe: HISTORY_PARAMS.gv })
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()

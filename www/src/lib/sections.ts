@@ -48,6 +48,9 @@ export const PAGE_SECTION_IDS: Record<Page, readonly string[]> = {
   files: [],
 }
 
+/** Section titles by id, for the spy's reflection entry (`?p=f` → "NYC-wide CBD flows"). */
+export const SECTION_TITLES: Record<string, string> = Object.fromEntries(SECTIONS.map(s => [s.id, s.title]))
+
 /** A section's `?p=` value. */
 export function sectionCode(id: string): string {
   return BY_ID.get(id)?.code ?? id

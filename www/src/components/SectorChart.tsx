@@ -12,17 +12,18 @@ import { LabelToggle, LegendModeToggle, ModeToggle, ValueToggle } from './PlotTo
 import Toggle from './Toggle'
 import { CBD_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
 import { Abbr } from './Tooltip'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 
 const MODES: PlotMode[] = ['stack', 'group', 'lines']
 
 export default function SectorChart({ data }: { data: CrossingRecord[] }) {
-  const [direction, setDirection] = useUrlState('sd', cbdDirParam)
-  const [timePeriod, setTimePeriod] = useUrlState('st', timeParam)
-  const [requestedMode, setMode] = useUrlState('sm', modeParam)
-  const [value, setValue] = useUrlState('sv', valueParam)
-  const [legendMode, setLegendMode] = useUrlState('sl', legendModeParam)
-  const [requestedLabels, setLabels] = useUrlState('sn', labelParam)
+  const [direction, setDirection] = useUrlState('sd', cbdDirParam, { describe: NYC_PARAMS.sectors.dir })
+  const [timePeriod, setTimePeriod] = useUrlState('st', timeParam, { describe: NYC_PARAMS.sectors.time })
+  const [requestedMode, setMode] = useUrlState('sm', modeParam, { describe: NYC_PARAMS.sectors.mode })
+  const [value, setValue] = useUrlState('sv', valueParam, { describe: NYC_PARAMS.sectors.value })
+  const [legendMode, setLegendMode] = useUrlState('sl', legendModeParam, { describe: NYC_PARAMS.sectors.legend })
+  const [requestedLabels, setLabels] = useUrlState('sn', labelParam, { describe: NYC_PARAMS.sectors.labels })
   const mode = resolveMode(requestedMode, MODES)
   const labelOpts = labelModes(mode, value)
   const labels = resolveLabels(requestedLabels, labelOpts)

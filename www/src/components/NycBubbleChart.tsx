@@ -23,6 +23,7 @@ import { marginL, yTitle } from '../lib/plot-layout'
 import Toggle, { type ToggleOption } from './Toggle'
 import { dirOptions, MODE_OPTION, SECTOR_OPTION, timeToggleOptions } from '../lib/control-options'
 import JitteredPlot, { type JitterOffsets } from './JitteredPlot'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 type Granularity = 'sector' | 'mode'
 
@@ -65,9 +66,9 @@ interface Props {
 }
 
 export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
-  const [direction, setDirection] = useUrlState('d', dirParam)
-  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
-  const [granularity, setGranularity] = useUrlState('g', granParam)
+  const [direction, setDirection] = useUrlState('d', dirParam, { describe: NYC_PARAMS.d })
+  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam, { describe: NYC_PARAMS.t })
+  const [granularity, setGranularity] = useUrlState('g', granParam, { describe: NYC_PARAMS.g })
   const { theme } = useTheme()
 
   const { ref, width } = useContainerWidth()

@@ -8,6 +8,7 @@ import type { PeakRecord } from '../lib/hourly-types'
 import { chartLayout, marginL, PLOT_PX, yTitle } from '../lib/plot-layout'
 import { LegendModeToggle, ValueToggle } from './PlotToggles'
 import { Abbr } from './Tooltip'
+import { NYC_PARAMS } from '../lib/param-docs'
 
 const CATEGORY_CONFIG: Record<string, { label: string, color: string }> = {
   total_persons: { label: 'All persons', color: '#3366cc' },
@@ -21,8 +22,8 @@ const fmtM = (v: number) => `${(v / 1e6).toFixed(2)}M`
 const fmtPct = (f: number) => `${Math.round(f * 100)}%`
 
 export default function PeakChart({ data }: { data: PeakRecord[] }) {
-  const [value, setValue] = useUrlState('pv', valueParam)
-  const [legendMode, setLegendMode] = useUrlState('pl', legendModeParam)
+  const [value, setValue] = useUrlState('pv', valueParam, { describe: NYC_PARAMS.peak.value })
+  const [legendMode, setLegendMode] = useUrlState('pl', legendModeParam, { describe: NYC_PARAMS.peak.legend })
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()

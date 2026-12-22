@@ -24,6 +24,7 @@ import PalettePicker from './PalettePicker'
 import { BubbleIcon, RecoveryIcon, SchemeSwatch } from './icons'
 import { CROSSING_ICON_FNS, MODE_ICON_FNS } from './crossing-icons'
 import LogoLegend, { LogoLegendGrid } from './LogoLegend'
+import { INDEX_PARAMS, THEME_PARAM } from '../lib/param-docs'
 
 // ?y=[n|p|c] — default: bubble (omitted)
 const viewParam = codeParam<ViewMode>('scatter', [
@@ -106,13 +107,13 @@ function isCanonical(direction: Direction, timePeriod: TimePeriod, granularity: 
 }
 
 export default function UnifiedChart({ data, clean = false }: { data: CrossingRecord[]; clean?: boolean }) {
-  const [view, setView] = useUrlState('v', viewParam)
-  const [direction, setDirection] = useUrlState('d', dirParam)
-  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam)
-  const [granularity, setGranularity] = useUrlState('g', granParam)
-  const [showAnnotations, setShowAnnotations] = useUrlState('A', annParam)
-  const [schemeName, setSchemeName] = useUrlState('s', schemeParam)
-  const [theme] = useUrlState('T', themeParam)
+  const [view, setView] = useUrlState('v', viewParam, { describe: INDEX_PARAMS.v })
+  const [direction, setDirection] = useUrlState('d', dirParam, { describe: INDEX_PARAMS.d })
+  const [timePeriod, setTimePeriod] = useUrlState('t', timeParam, { describe: INDEX_PARAMS.t })
+  const [granularity, setGranularity] = useUrlState('g', granParam, { describe: INDEX_PARAMS.g })
+  const [showAnnotations, setShowAnnotations] = useUrlState('A', annParam, { describe: INDEX_PARAMS.A })
+  const [schemeName, setSchemeName] = useUrlState('s', schemeParam, { describe: INDEX_PARAMS.s })
+  const [theme] = useUrlState('T', themeParam, { describe: THEME_PARAM })
   const colors = COLOR_SCHEMES.find(s => s.name === schemeName) ?? COLOR_SCHEMES[0]
   const { ref, width } = useContainerWidth()
 
