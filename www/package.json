@@ -30,7 +30,7 @@
     "react-dom": "^19.2.0",
     "react-map-gl": "^8.1.0",
     "react-router-dom": "^7.18.4",
-    "use-kbd": "^0.13.0",
+    "use-kbd": "https://github.com/runsascoded/use-kbd#33f79f442deb8de2a2e1e525fe7a687c6d7b757e",
     "use-prms": "https://github.com/runsascoded/use-prms#2b758393145d57c690f545e9892cadf201009e75",
     "workers-og": "^0.0.27"
   },
