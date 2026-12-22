@@ -1,0 +1,109 @@
+import { test, expect, type Page } from './fixtures'
+
+/**
+ * Each control writes its state to one URL param (`useUrlState`), replacing the history entry rather than adding
+ * one, and a reload restores it. `?p=` (the section spy) is left out of the comparisons.
+ */
+
+/** The URL's params, minus `?p=`. */
+const params = (page: Page) => Object.fromEntries([...new URL(page.url()).searchParams].filter(([k]) => k !== 'p'))
+
+/** [section, button, param, value]: clicking `button` in `section#<id>` sets `?<param>=<value>`. */
+const TOGGLES: Record<string, [string, string, string, string][]> = {
+  '/': [
+    ['map', 'NY→NJ', 'd', 'nynj'],
+    ['map', '3hr', 't', '3h'],
+    ['map', 'day', 't', '1d'],
+    ['chart', '#', 'v', 'n'],
+    ['chart', '%', 'v', 'p'],
+    ['chart', 'vs. \'19', 'v', 'c'],
+    ['chart', 'mode', 'g', 'm'],
+  ],
+  '/nyc': [
+    ['nyc-bubble', 'By sector', 'g', 's'],
+    ['nyc-bubble', 'Leaving', 'd', 'nynj'],
+    ['nyc-bubble', '3hr', 't', '3h'],
+    ['nyc-flow-map', 'day', 't', '1d'],
+    ['nyc-flow-map', 'split', 'sub', 's'],
+    ['hourly', 'Lines', 'hm', 'l'],
+    ['hourly', 'Highlight', 'hl', 'h'],
+    ['hourly', '%', 'hv', 'p'],
+    ['hourly', 'No labels', 'hn', '0'],
+    ['hourly', 'Above', 'hn', 'o'],
+    ['hourly', 'By sector', 'hb', 's'],
+    ['hourly', 'Leaving', 'hd', 'l'],
+    ['mode-share', 'Lines', 'mm', 'l'],
+    ['mode-share', 'Highlight', 'ml', 'h'],
+    ['mode-share', '%', 'mv', 'p'],
+    ['mode-share', 'Above', 'mn', 'o'],
+    ['mode-share', 'Leaving', 'md', 'l'],
+    ['sectors', 'Grouped', 'sm', 'g'],
+    ['sectors', 'Lines', 'sm', 'l'],
+    ['sectors', 'Highlight', 'sl', 'h'],
+    ['sectors', '%', 'sv', 'p'],
+    ['sectors', 'No labels', 'sn', '0'],
+    ['sectors', 'Leaving', 'sd', 'l'],
+    ['sectors', 'day', 'st', '1d'],
+    ['peak', 'Highlight', 'pl', 'h'],
+    ['peak', '% of peak', 'pv', 'p'],
+  ],
+  '/history': [
+    ['history', 'Highlight', 'hl', 'h'],
+    ['history', 'By sector', 'by', 's'],
+    ['history', 'Vehicles', 'by', 'v'],
+    ['history', '%', 'u', 'p'],
+    ['jobs', 'Highlight', 'jl', 'h'],
+    ['jobs', 'Leaving', 'jd', 'l'],
+    ['reverse', 'By sector', 'ob', 's'],
+    ['reverse', 'Grouped', 'om', 'g'],
+    ['reverse', 'Lines', 'om', 'l'],
+    ['reverse', 'Highlight', 'ol', 'h'],
+    ['reverse', '%', 'ov', 'p'],
+    ['reverse', 'No labels', 'on', '0'],
+    ['crowding', 'Highlight', 'cl', 'h'],
+    ['crowding', 'By mode', 'cg', 'm'],
+    ['crowding', 'From 0', 'cy', '0'],
+    ['crowding', 'Clip 2020', 'cb', 'c'],
+  ],
+}
+
+const button = (page: Page, section: string, name: string) =>
+  page.locator(`section#${section}`).getByRole('button', { name, exact: true })
+
+test.describe('URL state', () => {
+  for (const [path, toggles] of Object.entries(TOGGLES)) {
+    for (const [section, name, key, value] of toggles) {
+      test(`${path} #${section} “${name}” sets ?${key}=${value}, and a reload keeps it`, async ({ page }) => {
+        await page.goto(path)
+        const btn = button(page, section, name)
+        await expect(btn).toHaveAttribute('aria-pressed', 'false')
+        const entries = await page.evaluate(() => history.length)
+        await btn.click()
+        await expect.poll(() => params(page)).toEqual({ [key]: value })
+        await expect(btn).toHaveAttribute('aria-pressed', 'true')
+        expect(await page.evaluate(() => history.length)).toBe(entries)
+        await page.reload()
+        await expect(button(page, section, name)).toHaveAttribute('aria-pressed', 'true')
+        expect(params(page)).toEqual({ [key]: value })
+      })
+    }
+  }
+
+  test('an unknown value shows the default', async ({ page }) => {
+    await page.goto('/nyc?hd=zzz&hb=s')
+    await expect(button(page, 'hourly', 'Entering')).toHaveAttribute('aria-pressed', 'true')
+    await expect(button(page, 'hourly', 'By sector')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('/nyc\'s year sliders share `?y=`', async ({ page }) => {
+    await page.goto('/nyc')
+    const sliders = page.getByRole('slider', { name: 'Year' })
+    await expect(sliders).toHaveCount(2)
+    await sliders.nth(1).fill('2019')
+    await expect.poll(() => params(page)).toEqual({ y: '2019' })
+    expect(await sliders.evaluateAll(ss => ss.map(s => (s as HTMLInputElement).value))).toEqual(['2019', '2019'])
+    await page.reload()
+    await expect(sliders).toHaveCount(2)
+    expect(await sliders.evaluateAll(ss => ss.map(s => (s as HTMLInputElement).value))).toEqual(['2019', '2019'])
+  })
+})

@@ -3,6 +3,9 @@ import { test as base, expect, type Page } from '@playwright/test'
 /** The configured target is the Vite dev server, which has no Worker (meta tags, `/og/*`, `/api/*`). */
 export const viteDev = /:3847\/?$/.test(process.env.BASE_URL ?? '')
 
+/** The target is the local `wrangler dev`, whose R2 bucket `e2e/seed-r2.sh` fills from `e2e/fixtures/files/`. */
+export const seededR2 = /^http:\/\/localhost:3848\/?$/.test(process.env.BASE_URL ?? 'http://localhost:3848')
+
 /** Page errors and `console.error`s, collected for the test to assert empty. */
 export const test = base.extend<{ errors: string[] }>({
   errors: async ({ page }, use) => {
@@ -13,7 +16,7 @@ export const test = base.extend<{ errors: string[] }>({
   },
 })
 
-export { expect }
+export { expect, type Page }
 
 /** `page.url()`'s path and query, decoded. */
 export function pathAndQuery(page: Page): string {

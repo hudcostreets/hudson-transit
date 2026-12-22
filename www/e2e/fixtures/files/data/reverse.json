@@ -1,0 +1,1622 @@
+[
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 146889
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 964
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 36161
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3340
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 15382
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 222537
+  },
+  {
+    "year": 2004,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 138
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 208616
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 90478
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "nj",
+    "persons": 60749
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "queens",
+    "persons": 63851
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 138
+  },
+  {
+    "year": 2004,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1577
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 136733
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 925
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 35995
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3134
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 14831
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 229243
+  },
+  {
+    "year": 2005,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 208
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 196711
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 86563
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "nj",
+    "persons": 75744
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "queens",
+    "persons": 60267
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 208
+  },
+  {
+    "year": 2005,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1576
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 136817
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1039
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 35130
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3945
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 15712
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 236922
+  },
+  {
+    "year": 2006,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 241
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 203671
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 86400
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "nj",
+    "persons": 79796
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "queens",
+    "persons": 57249
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 241
+  },
+  {
+    "year": 2006,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2448
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 135632
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1063
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 30322
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3858
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 16532
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 229973
+  },
+  {
+    "year": 2007,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 196
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 205101
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 87699
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "nj",
+    "persons": 61905
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "queens",
+    "persons": 60726
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 196
+  },
+  {
+    "year": 2007,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1949
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 133307
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1276
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 27150
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3327
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17285
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 239985
+  },
+  {
+    "year": 2008,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 222
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 209439
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 89927
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "nj",
+    "persons": 59373
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "queens",
+    "persons": 61356
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 222
+  },
+  {
+    "year": 2008,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2042
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 131944
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1850
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 38496
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3196
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 16648
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 241007
+  },
+  {
+    "year": 2009,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 202
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 209889
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 90983
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "nj",
+    "persons": 68418
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "queens",
+    "persons": 62020
+  },
+  {
+    "year": 2009,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2033
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 137728
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1977
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 39114
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3533
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17504
+  },
+  {
+    "year": 2010,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 250374
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 214799
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 94717
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "nj",
+    "persons": 74299
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "queens",
+    "persons": 64368
+  },
+  {
+    "year": 2010,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2047
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 134452
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 2159
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 32734
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3247
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 16893
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 253959
+  },
+  {
+    "year": 2011,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 272
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 216599
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 94256
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "nj",
+    "persons": 64855
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "queens",
+    "persons": 65530
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 272
+  },
+  {
+    "year": 2011,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2204
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 133524
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 1654
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 33470
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3148
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 16791
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 261945
+  },
+  {
+    "year": 2012,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 257
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 217782
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 99263
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "nj",
+    "persons": 63333
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "queens",
+    "persons": 68144
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 257
+  },
+  {
+    "year": 2012,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2010
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 130362
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 2787
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 31996
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3119
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17396
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 271455
+  },
+  {
+    "year": 2013,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 229
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 218353
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 103442
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "nj",
+    "persons": 63346
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "queens",
+    "persons": 70074
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 229
+  },
+  {
+    "year": 2013,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1900
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 124490
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 2594
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 32317
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 2943
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17011
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 272112
+  },
+  {
+    "year": 2014,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 154
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 211423
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 107214
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "nj",
+    "persons": 61999
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "queens",
+    "persons": 68897
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 154
+  },
+  {
+    "year": 2014,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1934
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 122351
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 2683
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 41029
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3281
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17803
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 277764
+  },
+  {
+    "year": 2015,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 205
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 209223
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 111246
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "nj",
+    "persons": 73836
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "queens",
+    "persons": 68449
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 205
+  },
+  {
+    "year": 2015,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2157
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 117077
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3083
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 36633
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3690
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17418
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 273265
+  },
+  {
+    "year": 2016,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 256
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 203088
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 109910
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "nj",
+    "persons": 68908
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "queens",
+    "persons": 66830
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 256
+  },
+  {
+    "year": 2016,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2430
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 117441
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3207
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 35812
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3764
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17250
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 273944
+  },
+  {
+    "year": 2017,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 200
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 207161
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 109364
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "nj",
+    "persons": 68479
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "queens",
+    "persons": 64037
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 200
+  },
+  {
+    "year": 2017,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2377
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 119827
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3569
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 35624
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3817
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 17382
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 266087
+  },
+  {
+    "year": 2018,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 266
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 203943
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 109886
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "nj",
+    "persons": 67894
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "queens",
+    "persons": 62192
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 266
+  },
+  {
+    "year": 2018,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2391
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 114474
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 2967
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 32974
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 3890
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 19049
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 269136
+  },
+  {
+    "year": 2019,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 259
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 212589
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 101066
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "nj",
+    "persons": 65551
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "queens",
+    "persons": 60853
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 259
+  },
+  {
+    "year": 2019,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 2431
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 107893
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3496
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 11776
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 1953
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 6100
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 103862
+  },
+  {
+    "year": 2020,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 151
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 113588
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 63093
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "nj",
+    "persons": 26211
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "queens",
+    "persons": 31038
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 151
+  },
+  {
+    "year": 2020,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1150
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 114779
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3067
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 17141
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 2632
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 9966
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 167260
+  },
+  {
+    "year": 2021,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 180
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 148411
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 85730
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "nj",
+    "persons": 35149
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "queens",
+    "persons": 44492
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 180
+  },
+  {
+    "year": 2021,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1063
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 105305
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3407
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 23855
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 5303
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 15457
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 180882
+  },
+  {
+    "year": 2022,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 207
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 153641
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 84217
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "nj",
+    "persons": 45350
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "queens",
+    "persons": 49722
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 207
+  },
+  {
+    "year": 2022,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1279
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 105889
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 3798
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 30657
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 6064
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 16913
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 179446
+  },
+  {
+    "year": 2023,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 457
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 161172
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 81955
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "nj",
+    "persons": 50698
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "queens",
+    "persons": 47593
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 457
+  },
+  {
+    "year": 2023,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1349
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Auto",
+    "persons": 104056
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Bike",
+    "persons": 4374
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Bus",
+    "persons": 22639
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Ferry",
+    "persons": 6198
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Rail",
+    "persons": 18383
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Subway",
+    "persons": 216057
+  },
+  {
+    "year": 2024,
+    "group": "mode",
+    "key": "Tram",
+    "persons": 211
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "60th_street",
+    "persons": 176570
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "brooklyn",
+    "persons": 92913
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "nj",
+    "persons": 45972
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "queens",
+    "persons": 54769
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "roosevelt_island",
+    "persons": 211
+  },
+  {
+    "year": 2024,
+    "group": "sector",
+    "key": "staten_island",
+    "persons": 1483
+  }
+]
