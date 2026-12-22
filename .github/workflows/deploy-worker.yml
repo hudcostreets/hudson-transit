@@ -20,7 +20,8 @@ defaults:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # `ubuntu-latest` is 26.04, where Playwright 1.58 has no Chromium.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4  # version from `www/package.json` `packageManager`
