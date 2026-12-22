@@ -41,4 +41,19 @@ test.describe('Assets', () => {
     await expect.poll(() => drawnSections(page), { timeout: 20_000 }).toEqual({ history: chart, jobs: chart, reverse: chart, crowding: chart })
     expect([failed, loads]).toEqual(['/assets/App-<hash>.js', ['/history', '/history']])
   })
+
+  test('the page keeps reloading, further apart each time, while its chunks are missing (machines still on the old build)', async ({ page }) => {
+    // The second and third reloads wait 2s and 4s
+    test.slow()
+    // `App`'s chunks 404 for the first 3 loads, as when each lands on a machine the deploy hasn't reached yet.
+    let navs = 0
+    page.on('framenavigated', f => { if (f === page.mainFrame()) navs++ })
+    await page.route(/\/assets\/App-[^/]+\.js$/, route => navs <= 3 ? route.fulfill({ status: 404, body: 'not found' }) : route.continue())
+    const loads: string[] = []
+    page.on('load', () => loads.push(pathAndQuery(page)))
+    await page.goto('/history')
+    const chart = { charts: 1, maps: 0 }
+    await expect.poll(() => drawnSections(page), { timeout: 40_000 }).toEqual({ history: chart, jobs: chart, reverse: chart, crowding: chart })
+    expect(loads).toEqual(['/history', '/history', '/history', '/history'])
+  })
 })

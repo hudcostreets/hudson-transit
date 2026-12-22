@@ -9,14 +9,20 @@ import { canonicalSearch } from './lib/canonical-search'
   if (search !== location.search) history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`)
 }
 
-// A lazy chunk that won't load means a deploy replaced this build (a tab left open across it, or a load inside the
-// seconds the deploy takes to reach the edges): reload into the new one, at most once a minute so a broken deploy
-// can't loop.
+// A lazy chunk that won't load means a deploy replaced this build: a tab left open across it, or a load in the minute
+// or so a deploy takes to reach every machine at the edge, when a request can still land on one serving the old build.
+// Reload into the new one, and while chunks keep failing, again after 2, 4, 8, 16 and 32s; then stop, so a broken
+// deploy can't loop. Five quiet minutes start the count over.
+const RELOADS = 'preload-reloads'
+let reloading = false
 window.addEventListener('vite:preloadError', () => {
-  const last = Number(sessionStorage.getItem('preload-reload') ?? 0)
-  if (Date.now() - last < 60_000) return
-  sessionStorage.setItem('preload-reload', String(Date.now()))
-  location.reload()
+  if (reloading) return
+  const { n, t } = JSON.parse(sessionStorage.getItem(RELOADS) ?? '{"n":0,"t":0}') as { n: number, t: number }
+  const tries = Date.now() - t > 300_000 ? 0 : n
+  if (tries > 5) return
+  reloading = true
+  sessionStorage.setItem(RELOADS, JSON.stringify({ n: tries + 1, t: Date.now() }))
+  setTimeout(() => location.reload(), tries && 1000 * 2 ** tries)
 })
 
 // `/files/*` is its own chunk: `App` statically imports the full dataset

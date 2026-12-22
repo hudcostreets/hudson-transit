@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Wait until `$BASE_URL` serves this build: its `/` names `dist/index.html`'s entry script, and every file in
-# `dist/assets/` comes back as itself (200, not the `index.html` fallback). A deploy takes a few seconds to reach
-# Cloudflare's edges, and a smoke run inside that window loads new HTML whose chunks aren't there yet.
+# `dist/assets/` comes back as itself (200, not the `index.html` fallback). A deploy takes a minute or so to reach every
+# machine at Cloudflare's edges, and until it has, requests can land on one still serving the old build: a check
+# can pass while the next request 404s. So this build must be served cleanly for `AWAIT_DEPLOY_STABLE` seconds
+# straight (default 30), checking every 5s.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 base=${BASE_URL:?set BASE_URL}
-timeout=${AWAIT_DEPLOY_TIMEOUT:-180}
+timeout=${AWAIT_DEPLOY_TIMEOUT:-240}
+stable=${AWAIT_DEPLOY_STABLE:-30}
 entry=$(grep -o '/assets/index-[^"]*\.js' dist/index.html | head -1)
 
 served() {
@@ -17,11 +20,18 @@ served() {
   done
 }
 
-until served; do
+since=-1
+while :; do
+  if served; then
+    if (( since < 0 )); then since=$SECONDS; fi
+    if (( SECONDS - since >= stable )); then break; fi
+  else
+    since=-1
+  fi
   if (( SECONDS >= timeout )); then
-    echo "$base isn't serving this build ($entry) after ${timeout}s" >&2
+    echo "$base isn't serving this build ($entry) steadily after ${timeout}s" >&2
     exit 1
   fi
   sleep 5
 done
-echo "$base serves this build ($entry, $(ls dist/assets | wc -l | tr -d ' ') assets) after ${SECONDS}s" >&2
+echo "$base serves this build ($entry, $(ls dist/assets | wc -l | tr -d ' ') assets): first at ${since}s, steadily for ${stable}s after" >&2

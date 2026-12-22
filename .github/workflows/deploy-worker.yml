@@ -42,8 +42,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-      # The deploy takes a few seconds to reach the edges; smoke-testing inside that window loads new HTML whose
-      # chunks aren't there yet.
+      # The deploy takes a minute or so to reach every machine at the edges, and until then a request can land on one
+      # still serving the old build: smoke-testing inside that window loads new HTML whose chunks 404.
       - name: Wait for production to serve this build
         run: e2e/await-deploy.sh
         env:
