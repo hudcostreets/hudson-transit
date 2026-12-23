@@ -37,6 +37,8 @@ test.describe('Assets', () => {
     const loads: string[] = []
     page.on('load', () => loads.push(pathAndQuery(page)))
     await page.goto('/history')
+    // Reloaded before polling what it drew: a poll landing mid-reload throws ("Execution context was destroyed")
+    await expect.poll(() => loads.length, { timeout: 20_000 }).toBe(2)
     const chart = { charts: 1, maps: 0 }
     await expect.poll(() => drawnSections(page), { timeout: 20_000 }).toEqual({ history: chart, jobs: chart, reverse: chart, crowding: chart })
     expect([failed, loads]).toEqual(['/assets/App-<hash>.js', ['/history', '/history']])
@@ -52,8 +54,10 @@ test.describe('Assets', () => {
     const loads: string[] = []
     page.on('load', () => loads.push(pathAndQuery(page)))
     await page.goto('/history')
+    // All 3 reloads first, as above
+    await expect.poll(() => loads.length, { timeout: 40_000 }).toBe(4)
     const chart = { charts: 1, maps: 0 }
-    await expect.poll(() => drawnSections(page), { timeout: 40_000 }).toEqual({ history: chart, jobs: chart, reverse: chart, crowding: chart })
+    await expect.poll(() => drawnSections(page), { timeout: 20_000 }).toEqual({ history: chart, jobs: chart, reverse: chart, crowding: chart })
     expect(loads).toEqual(['/history', '/history', '/history', '/history'])
   })
 })
