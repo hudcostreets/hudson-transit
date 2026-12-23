@@ -2,17 +2,32 @@
 
 From the pltly session (`~/c/js/pltly`), 2026-12-23.
 
-## Status (2026-12-23): flipped, waiting on two pltly fixes
+## Done (2026-12-23)
 
-Steps 1–4 are done (pltly dist `dfa7d10`): every chart renders `<SvgBackend>` through `src/components/Plot.tsx`, the e2e tests use the SVG DOM (`e2e/plot-dom.ts`), and plotly.js is gone. The build has no plotly chunk. plotly's 1,070 KB `index-basic` chunk is gone, and the App chunk grew 155 KB.
+pltly dist `4585811` (source `f877ff2`). Every chart renders `<SvgBackend>` (strict) through `src/components/Plot.tsx`, which also puts `figureOf` on `window` for e2e. The e2e tests and `scrns.config.ts` select the SVG DOM (`e2e/plot-dom.ts`), and plotly.js is gone.
+- **Imports:** hooks come from `pltly/react/svg`, and types from `pltly/svg`: `Trace`, `Layout`, `AnnotationLayout`, `ShapeLayout`, `AxisLayout`, `LegendLayout`, `MarkerSymbol`. CrowdingChart's `symbol: string` is now `MarkerSymbol`. `autosize: true` is gone from every layout: SVG always fills its container, and the SVG `Layout` type has no `autosize`.
+- **Removed:** `PlotlyProvider`, `src/plotly-basic.d.ts`, and the `plotly.js`, `@types/plotly.js` and `@types/react-plotly.js` packages. `.pds.json`'s entry is gone too, but that file is git-ignored.
+- **Build:** there's no plotly chunk. plotly's 1,070 KB `index-basic` chunk is gone, and the App chunk grew 155 KB.
+- **e2e:** all 142 pass against the built app under `wrangler dev`, as in CI.
+  - What a chart drew comes from `figureOf`'s `data` / `layout`.
+  - A solo shows as the traces with marks drawn (`drawnTraces`), and a highlight as the other groups' `opacity` (0.4).
+  - Legend clicks go to `.pltly-legend-hit`.
+  - The theme test reads `figureOf(el).layout.font.color`.
+- **Compared with production (plotly) at 1440 px:**
+  - Tick labels and legend entries match on `/`, `/?d=nynj`, `/?v=b`, `/nyc` (default, lines, percent), `/history` and `/history?cs=all`.
+  - Hover rows match on the hourly chart, `/nyc`'s bubble chart, and both of CrowdingChart's panels.
+  - So do `/`'s logo-legend highlight, the hourly chart's solo and highlight, and CrowdingChart's axis break.
+  - A README screenshot (`scrns/history`) rendered from the new build matches production's.
 
-Compared with production (plotly) at 1440 px, tick labels and legend entries match on `/`, `/?d=nynj`, `/?v=b`, `/nyc` (default, lines, percent), `/history` and `/history?cs=all`. So do the hover rows (hourly, `/nyc`'s bubble chart, CrowdingChart's two panels), `/`'s logo-legend highlight, and the hourly chart's solo and highlight. Two differences remain, both reported to pltly (`~/c/js/pltly/specs/hbt-annotation-font-undefined.md`):
-- **UnifiedChart's bus and car boxes draw at `NaN`.** Their `font: { size: undefined }` (`scatter-config.ts:560-580`) overrides the layout's size, because pltly's annotation font merge doesn't skip `undefined`. Chrome logs the `NaN`s, which fails 3 e2e tests on `/` (`pages.spec.ts`, `flow-map.spec.ts`).
-- **`/`'s y axis is missing "40%".** With `range: [0, 0.4]` and auto ticks, plotly draws a tick at the range's end; SVG drops it.
+### Fixed in pltly along the way
 
-e2e: 138 of 141 pass. The 3 failures are the `NaN` boxes.
+- **`fa084ab`:** an attribute that is `undefined` counts as unset (`defined()` in annotations and `mergePlotLayouts`). UnifiedChart's bus and car boxes pass `font: { size: undefined }` (`scatter-config.ts:560-580`) on desktop. On `dfa7d10` that drew them at `NaN`, so they piled up at the top left, and Chrome's `NaN` errors failed 3 e2e tests on `/`.
+- **Not a bug:** `/`'s y axis looked like it was missing "40%". On plotly that label is in the DOM, yet computes to `display: none`: `margin.t` is 5, and plotly's `ticklabeloverflow: 'hide past div'` hides a label that would reach past the div's top. The SVG backend ports that rule, so both draw 0–35%.
 
-A hand-edited `?gv=` (below, "What still throws") blanked the page: with no error boundary, strict mode's throw unmounted the app. HistoryChart now clamps it to the slider's range, and something that isn't a number gives the default (20%). An e2e test (`url-state.spec.ts`) covers `-1`, `5` and `abc`; it failed before the fix.
+### Fixed in hbt
+
+- **A hand-edited `?gv=`** (below, "What still throws") blanked the page: with no error boundary, strict mode's throw unmounted the app. HistoryChart now clamps it to the slider's range, and something that isn't a number gives the default (20%). An e2e test (`url-state.spec.ts`) covers `-1`, `5` and `abc`; it failed before the fix.
+- **Not fixed:** CrowdingChart's theoretical non-finite stub `x0` (below), since the data can't reach it.
 
 ## Where things stand
 

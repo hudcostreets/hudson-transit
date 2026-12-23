@@ -25,7 +25,7 @@
     "hyparquet": "^1.35.3",
     "maplibre-gl": "^5.20.0",
     "pdfjs-dist": "^6.5.438",
-    "pltly": "https://github.com/runsascoded/pltly#dfa7d1013647b72db3ee83a09c26e5effeace1bc",
+    "pltly": "https://github.com/runsascoded/pltly#4585811e9b3babfa2d936854871522465d50a40e",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-map-gl": "^8.1.0",
