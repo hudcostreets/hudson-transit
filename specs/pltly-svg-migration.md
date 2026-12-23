@@ -12,6 +12,8 @@ Compared with production (plotly) at 1440 px, tick labels and legend entries mat
 
 e2e: 138 of 141 pass. The 3 failures are the `NaN` boxes.
 
+A hand-edited `?gv=` (below, "What still throws") blanked the page: with no error boundary, strict mode's throw unmounted the app. HistoryChart now clamps it to the slider's range, and something that isn't a number gives the default (20%). An e2e test (`url-state.spec.ts`) covers `-1`, `5` and `abc`; it failed before the fix.
+
 ## Where things stand
 
 Every hbt chart validates against pltly's SVG schema in strict mode, in every state its UI reaches, as of pltly dist `dfa7d10` (source `f65f147`). The one exception is a hand-edited `?gv=` (below). On 12-23 pltly ran hbt `55da3ec`'s traces and layouts through the validator, using pltly's current helper output: 869 cases. They cover `seriesTraces` charts for every mode × value × `pctOf` × labels × width × theme × narrow, on year and hour axes, plus every UnifiedChart view, CrowdingChart's axis break, and the rest below.

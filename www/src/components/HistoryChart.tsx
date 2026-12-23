@@ -53,7 +53,8 @@ const SECTOR_SERIES: Series[] = [
 ]
 
 /** How much of the stacked areas shows between survey years: 1 = no fade, 0 = hidden. */
-const gapParam = floatParam({ default: 0.2, encoding: 'string', decimals: 2 })
+const GAP_DEFAULT = 0.2
+const gapParam = floatParam({ default: GAP_DEFAULT, encoding: 'string', decimals: 2 })
 
 const fmtM = (n: number) => `${(n / 1e6).toFixed(2)}M`
 
@@ -61,7 +62,9 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const [by, setBy] = useUrlState('by', byParam, { describe: HISTORY_PARAMS.by })
   const [units, setUnits] = useUrlState('u', valueParam, { describe: HISTORY_PARAMS.u })
   const [legendMode, setLegendMode] = useUrlState('hl', legendModeParam, { describe: HISTORY_PARAMS.legend })
-  const [gapShow, setGapShow] = useUrlState('gv', gapParam, { describe: HISTORY_PARAMS.gv })
+  const [gv, setGapShow] = useUrlState('gv', gapParam, { describe: HISTORY_PARAMS.gv })
+  // A hand-edited `?gv=`: past the slider's range is its end, and not a number is the default
+  const gapShow = Number.isFinite(gv) ? Math.min(1, Math.max(0, gv)) : GAP_DEFAULT
   const { ref, width } = useContainerWidth()
   const { narrow } = useBreakpoints(width)
   const { theme } = useTheme()

@@ -1,4 +1,4 @@
-import { test, expect, type Page } from './fixtures'
+import { test, expect, drawnSections, type Page } from './fixtures'
 
 /**
  * Each control writes its state to one URL param (`useUrlState`), replacing the history entry rather than adding
@@ -93,6 +93,16 @@ test.describe('URL state', () => {
     await page.goto('/nyc?hd=zzz&hb=s')
     await expect(button(page, 'hourly', 'Entering')).toHaveAttribute('aria-pressed', 'true')
     await expect(button(page, 'hourly', 'By sector')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('/history: a hand-edited `?gv=` past the gap slider\'s range is clamped to it, and one that isn\'t a number is the default', async ({ page, errors }) => {
+    const shown: Record<string, string | null> = {}
+    for (const gv of ['-1', '5', 'abc']) {
+      await page.goto(`/history?gv=${gv}`)
+      await expect.poll(() => drawnSections(page).then(s => s.history), { timeout: 20_000 }).toEqual({ charts: 1, maps: 0 })
+      shown[gv] = await page.locator('section#history .slider-value').textContent()
+    }
+    expect([shown, errors]).toEqual([{ '-1': '0%', '5': '100%', 'abc': '20%' }, []])
   })
 
   test('/history #crowding: the sector filter writes `?cs=`, omitted at its default (the 4 big sectors)', async ({ page }) => {
