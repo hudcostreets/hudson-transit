@@ -1,5 +1,5 @@
 import { ICON_COLORS, ICON_H, ICON_W, type IconColors, type LabelMode, type LabelOff, type LabelOption, type LegendMode, type PlotMode, type ValueMode } from 'pltly/core'
-import { SeriesIcon } from 'pltly/react'
+import { SeriesIcon } from 'pltly/react/svg'
 import { useControlStyle } from '../lib/control-style'
 import Toggle, { ToggleButton, type ToggleOption } from './Toggle'
 

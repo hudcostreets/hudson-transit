@@ -5,7 +5,7 @@ Interactive visualizations of NYMTC Hub Bound Travel data (2014–2024).
 ## Stack
 
 - [Vite] + [React] + [TypeScript]
-- [Plotly.js] via [pltly] (legend hover/solo, theme, mobile fixes)
+- [pltly]'s SVG charts (Plotly's figure format, drawn as SVG by React; legend hover/solo, theme, mobile fixes)
 - [use-prms] for URL-synced toggle state
 - [use-kbd] for keyboard shortcuts, omnibar, speed dial
 - [SASS] for styling
@@ -42,7 +42,6 @@ src/
 [Vite]: https://vite.dev
 [React]: https://react.dev
 [TypeScript]: https://www.typescriptlang.org
-[Plotly.js]: https://plotly.com/javascript/
 [pltly]: https://github.com/runsascoded/pltly
 [use-prms]: https://github.com/runsascoded/use-prms
 [use-kbd]: https://github.com/runsascoded/use-kbd

@@ -57,7 +57,7 @@ The first 2024 release's Table 1A put persons in the 2024 motor-vehicle column; 
 
 ## Visualizations
 
-The [web app][live] has 6 interactive views on the main pages, plus 3 on [`/history`][history-live] — the Plotly charts use [Plotly.js] / [pltly]; the flow map uses [MapLibre GL] + [geo-sankey]:
+The [web app][live] has 6 interactive views on the main pages, plus 3 on [`/history`][history-live] — the charts are [pltly]'s SVG charts (Plotly's figure format, drawn as SVG by React, without plotly.js); the flow map uses [MapLibre GL] + [geo-sankey]:
 
 | Chart | Description | Controls |
 |-------|-------------|----------|
@@ -76,7 +76,7 @@ On [`/history`][history-live]:
 | **Jobs vs. people entering / leaving** | Jobs and crossings (24hr, AM or PM peak period and hour) indexed to 2019; jobs since 2021 are NYMTC forecasts; 1999's peak counts were lost on 9/11 | Entering (Table 3, 1991–) / leaving (Table 21A, 2012–) |
 | **Room per rider** | 8–9 AM sq ft per transit rider; 2020 sits above an axis break (at the same scale when it fits in 30% of the plot's height, else smaller), or off the top | By sector / by mode, sector and mode filters, y-axis fit / from 0, axis break / clip 2020 |
 
-The Plotly charts share their controls and axes: a stacked / grouped / lines toggle (icons from [path]'s, same shapes), # / %, hover labels with both, compact y ticks ("30k", "1.5M"), and hour and year ticks thinned to fit the plot's width, unrotated (all from [pltly]'s plot kit). Bars carry value labels ("17k", "40%") inside each segment where they fit (turned 90° when bars are too narrow to cross), or above each bar (stacked: each total; grouped: rotated 90° when narrow). On bars too narrow even for that, as on a phone, labels above go to the tallest bars first, wherever they clear their neighbors, so the peaks get theirs; a label option that can't show anything at the current width is disabled. Labels too small to read are dropped. Clicking a legend item either solos it (the others hide) or highlights it (the others fade to 40%), per a SOLO / HIGHLIGHT toggle on each chart. The 1hr / 3hr / day buttons say which hours they cover ("Peak hour: 8-9am", "Peak period: 7-10am"). The flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top. Both maps zoom on scroll only once clicked (until then, scrolling moves the page and the map says so), and let go on a click elsewhere or once the page scrolls on. Toggle buttons are icons with tooltips; Shift+I, or the speed dial's "Aa", switches every button on the site to text (kept per browser).
+The charts share their controls and axes: a stacked / grouped / lines toggle (icons from [path]'s, same shapes), # / %, hover labels with both, compact y ticks ("30k", "1.5M"), and hour and year ticks thinned to fit the plot's width, unrotated (all from [pltly]'s plot kit). Bars carry value labels ("17k", "40%") inside each segment where they fit (turned 90° when bars are too narrow to cross), or above each bar (stacked: each total; grouped: rotated 90° when narrow). On bars too narrow even for that, as on a phone, labels above go to the tallest bars first, wherever they clear their neighbors, so the peaks get theirs; a label option that can't show anything at the current width is disabled. Labels too small to read are dropped. Clicking a legend item either solos it (the others hide) or highlights it (the others fade to 40%), per a SOLO / HIGHLIGHT toggle on each chart. The 1hr / 3hr / day buttons say which hours they cover ("Peak hour: 8-9am", "Peak period: 7-10am"). The flow map highlights on hover and pins on click, with the most recently engaged flow drawn on top. Both maps zoom on scroll only once clicked (until then, scrolling moves the page and the map says so), and let go on a click elsewhere or once the page scrolls on. Toggle buttons are icons with tooltips; Shift+I, or the speed dial's "Aa", switches every button on the site to text (kept per browser).
 
 Charts without a time axis share one year per page (`?y=`, default the latest), so moving the hourly profile's year slider moves the flow map's too. Each chart is a section: scrolling updates `?p=` (`/nyc?p=h` is the hourly profile; `p 1`…`p 6` jump between them), opening a `?p=` link lands on that chart, and links to the hourly profile, mode share and sector charts preview as a card of that chart in the linked state (`/og/nyc/{h,d,s}.png`, rendered by the Worker).
 
@@ -138,7 +138,6 @@ Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT]
 [live]: https://hbt.hccs.dev
 [history-live]: https://hbt.hccs.dev/history
 [path]: https://github.com/hudcostreets/path
-[Plotly.js]: https://plotly.com/javascript/
 [pltly]: https://github.com/runsascoded/pltly
 [use-kbd]: https://github.com/runsascoded/use-kbd
 [MapLibre GL]: https://maplibre.org/

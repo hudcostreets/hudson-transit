@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
-import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
-import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import type { AnnotationLayout, Layout, MarkerSymbol, ShapeLayout, Trace } from 'pltly/svg'
+import { useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react/svg'
+import { Plot } from './Plot'
 import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, legendModeParam } from 'pltly/core'
 import { useActions } from 'use-kbd'
@@ -23,7 +24,7 @@ const SECTORS: SectorKey[] = ['nj', '60th_street', 'brooklyn', 'queens', 'staten
 const MAIN_SECTORS: SectorKey[] = ['nj', '60th_street', 'brooklyn', 'queens']
 const MODES: ModeKey[] = ['subway', 'rail', 'bus', 'ferry', 'tram']
 
-const SECTOR_INFO: Record<SectorKey, { label: string, short: string, color: string, symbol: string }> = {
+const SECTOR_INFO: Record<SectorKey, { label: string, short: string, color: string, symbol: MarkerSymbol }> = {
   nj: { label: 'New Jersey', short: 'NJ', color: SECTOR_COLORS.nj, symbol: 'circle' },
   '60th_street': { label: 'North of 60th St', short: '60th St', color: SECTOR_COLORS['60th_street'], symbol: 'square' },
   brooklyn: { label: 'Brooklyn', short: 'Brooklyn', color: SECTOR_COLORS.brooklyn, symbol: 'diamond' },
@@ -119,7 +120,7 @@ interface Line {
   label: string
   color: string
   dash: Leaf['dash']
-  symbol: string
+  symbol: MarkerSymbol
   sector: SectorKey | 'all'
   mode: CrowdingRecord['mode']
 }
@@ -251,8 +252,8 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   const dtick = niceStep((top - bottom) / 7)
   const bandDtick = band ? sameScale ? dtick : niceStep((band[1] - band[0]) / 5) : dtick
 
-  const traces: Partial<PlotData>[] = series.flatMap(({ line, rs }) => {
-    const trace: Partial<PlotData> = {
+  const traces: Trace[] = series.flatMap(({ line, rs }) => {
+    const trace: Trace = {
       type: 'scatter',
       name: line.label,
       legendgroup: line.label,
@@ -270,7 +271,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   // The tear: a zigzag across the plot, midway through the gap
   const margin = { t: 15, r: 10, l: narrow ? 36 : 60 }
   const zigs = Math.round(plotWidth / 8)
-  const tear: Partial<Shape>[] = band
+  const tear: ShapeLayout[] = band
     ? [{
       type: 'path', xref: 'paper', yref: 'paper', ysizemode: 'pixel', yanchor: tearY,
       path: 'M 0,0 ' + Array.from({ length: zigs }, (_, i) => `L ${(i + 1) / zigs},${i % 2 ? 2.5 : -2.5}`).join(' '),
@@ -279,7 +280,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     }]
     : []
   // Each line that crosses the break runs on, dotted, from both cuts to the tear, at its own slope
-  const stubs: Partial<Shape>[] = band
+  const stubs: ShapeLayout[] = band
     ? series.flatMap(({ line, rs }) => rs.slice(1).flatMap((b, i) => {
       const a = rs[i]
       if (Math.min(a.sq_ft, b.sq_ft) > top || Math.max(a.sq_ft, b.sq_ft) < band[0]) return []
@@ -291,13 +292,13 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       return [
         { type: 'line', xref: 'x', yref: 'paper', x0: exit, y0: mainTop, x1: exit + halfGap / pxPerUnit / perYear, y1: tearY, line: style },
         { type: 'line', xref: 'x', yref: 'paper', x0: enter, y0: bandBottom, x1: enter - halfGap / bandPxPerUnit / perYear, y1: tearY, line: style },
-      ] as Partial<Shape>[]
+      ] as ShapeLayout[]
     }))
     : []
 
   // Clipped: say where 2020 went
   const clipped = !band && outliers.length > 0
-  const annotations: Partial<Annotations>[] = clipped
+  const annotations: AnnotationLayout[] = clipped
     ? OUTLIER_YEARS.map(year => ({
       x: year, y: top, xanchor: 'left', yanchor: 'top', xshift: 8, showarrow: false,
       text: outliers.length > 1
@@ -311,7 +312,7 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
   const { legend, marginB } = legendBelow({ names: series.map(({ line }) => line.label), plotWidth, plotHeight: plotPx })
 
   const baseLayout = themedLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...baseLayout,
     title: { text: '' },
     xaxis: {
@@ -343,7 +344,6 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
     annotations,
     legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     margin: { ...margin, b: marginB },
-    autosize: true,
     showlegend: true,
     hovermode: 'x unified' as const,
     // Hovering the band lists the main panel's points too

@@ -42,7 +42,7 @@ test.describe('Section spy', () => {
 
   test('scrolling names the section in view, and clears it back at the top', async ({ page }) => {
     await page.goto('/history')
-    await expect(page.locator('#crowding .js-plotly-plot')).toBeVisible()
+    await expect(page.locator('#crowding .pltly-svg-plot')).toBeVisible()
     for (const { id, code } of PAGE_SECTIONS.history.slice(1)) {
       await page.evaluate(id => document.getElementById(id)!.scrollIntoView(), id)
       await expect.poll(() => pathAndQuery(page)).toBe(`/history?p=${code}`)
@@ -53,7 +53,7 @@ test.describe('Section spy', () => {
 
   test('`p 1`…`p 6` jump to /nyc\'s sections', async ({ page }) => {
     await page.goto('/nyc')
-    await expect(page.locator('#peak .js-plotly-plot')).toBeVisible()
+    await expect(page.locator('#peak .pltly-svg-plot')).toBeVisible()
     for (const [i, { id, code }] of [...PAGE_SECTIONS.nyc.entries()].reverse()) {
       await page.keyboard.press('p')
       await page.keyboard.press(String(i + 1))

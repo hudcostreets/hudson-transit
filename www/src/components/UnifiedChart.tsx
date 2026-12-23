@@ -1,11 +1,11 @@
 import { useMemo, useCallback, useRef } from 'react'
-import { Plot } from 'pltly/react'
-import type { Layout, PlotData } from 'plotly.js'
+import { Plot } from './Plot'
+import type { AnnotationLayout, AxisLayout, Layout, LegendLayout, Trace } from 'pltly/svg'
 import { useUrlState, codeParam } from 'use-prms'
 import type { Param } from 'use-prms'
 import { useActions } from 'use-kbd'
-import { useContainerWidth, useBreakpoints, useTraceHighlight, useCustomHover } from 'pltly/react'
-import type { UseTraceHighlightReturn, UseCustomHoverReturn } from 'pltly/react'
+import { useContainerWidth, useBreakpoints, useTraceHighlight, useCustomHover } from 'pltly/react/svg'
+import type { UseTraceHighlightReturn, UseCustomHoverReturn } from 'pltly/react/svg'
 import { lerp } from 'pltly/plotly'
 import { mobileSafeConfig, mobileSafeLayout } from 'pltly/mobile'
 import type { PlotTheme } from 'pltly/plotly'
@@ -70,7 +70,7 @@ const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
 ]
 
 /** Bottom legend: horizontal, 2 rows via tracegroupgap */
-const LEGEND_BOTTOM: Partial<Layout['legend']> = {
+const LEGEND_BOTTOM: LegendLayout = {
   orientation: 'h',
   yanchor: 'top',
   y: -0.08,
@@ -80,7 +80,7 @@ const LEGEND_BOTTOM: Partial<Layout['legend']> = {
 }
 
 /** Right-side legend: vertical, stacked */
-const LEGEND_RIGHT: Partial<Layout['legend']> = {
+const LEGEND_RIGHT: LegendLayout = {
   yanchor: 'top',
   y: 1,
   xanchor: 'left',
@@ -206,7 +206,7 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
 
   // useCustomHover wires plotly_hover/unhover/click events via Plot's customHover prop.
   // We only use hover.x (to derive hoverYear), not groups, so groupKey is trivial.
-  const emptyData = useMemo(() => [] as import('plotly.js').Data[], [])
+  const emptyData = useMemo(() => [] as Trace[], [])
   const stableGroupKey = useCallback(() => '', [])
   const stableNormalizeX = useCallback((x: string | number) => Math.round(Number(x)), [])
   const hover = useCustomHover({ data: emptyData, groupKey: stableGroupKey, normalizeX: stableNormalizeX })
@@ -511,7 +511,7 @@ const mobileLayout = mobileSafeLayout()
 const mobileConfig = mobileSafeConfig()
 
 
-function themedLayout(pt: PlotTheme): Partial<Layout> {
+function themedLayout(pt: PlotTheme): Layout {
   return {
     ...mobileLayout,
     paper_bgcolor: pt.bg,
@@ -523,7 +523,7 @@ function themedLayout(pt: PlotTheme): Partial<Layout> {
 }
 
 /** 'yy tick labels; angled on narrow screens */
-function yearTicks(years: number[], narrow: boolean): Partial<Layout['xaxis']> {
+function yearTicks(years: number[], narrow: boolean): AxisLayout {
   return {
     tickvals: years,
     ticktext: years.map(y => `'${String(y).slice(2)}`),
@@ -539,7 +539,7 @@ function renderScatter(
   colorMap: Record<string, string>,
   jitter: JitterOffsets | undefined,
   showAnnotations: boolean,
-  legendLayout: Partial<Layout['legend']>,
+  legendLayout: LegendLayout,
   rightMargin: number,
   pt: PlotTheme,
   iconFns: Record<string, (color: string) => string>,
@@ -591,8 +591,8 @@ function renderScatter(
       textposition: 'middle center',
       textfont: { size: textSizes as unknown as number, color: '#fff' },
       hoverinfo: 'none',
-    } as Partial<PlotData>
-  }) as Partial<PlotData>[]
+    } as Trace
+  }) as Trace[]
 
   const maxYear = Math.max(...years)
 
@@ -718,8 +718,7 @@ function renderScatter(
         hovermode: 'x',
         clickmode: 'event',
         margin,
-        autosize: true,
-        annotations: annotations.length ? (annotations as Layout['annotations']).map(a => ({ ...a, captureevents: false })) : undefined,
+        annotations: annotations.length ? (annotations as AnnotationLayout[]).map(a => ({ ...a, captureevents: false })) : undefined,
         shapes: canonicalShapes.length ? canonicalShapes as Layout['shapes'] : undefined,
         images: images as Layout['images'],
         showlegend: !hideLegend,
@@ -737,7 +736,7 @@ function renderBar(
   series: Record<string, number[]>,
   labels: string[],
   colorMap: Record<string, string>,
-  legendLayout: Partial<Layout['legend']>,
+  legendLayout: LegendLayout,
   rightMargin: number,
   pt: PlotTheme,
   customHover: UseCustomHoverReturn,
@@ -765,7 +764,6 @@ function renderBar(
         hovermode: 'x',
         clickmode: 'event',
         margin: { t: 40, l: narrow ? 40 : 60, r: rightMargin, b: narrow ? 50 : 40 },
-        autosize: true,
         showlegend: !hideLegend,
         legend: legendLayout,
       }}
@@ -781,7 +779,7 @@ function renderPctBar(
   series: Record<string, number[]>,
   labels: string[],
   colorMap: Record<string, string>,
-  legendLayout: Partial<Layout['legend']>,
+  legendLayout: LegendLayout,
   rightMargin: number,
   pt: PlotTheme,
   customHover: UseCustomHoverReturn,
@@ -824,7 +822,6 @@ function renderPctBar(
         hovermode: 'x',
         clickmode: 'event',
         margin: { t: 40, l: narrow ? 35 : 60, r: rightMargin, b: narrow ? 50 : 40 },
-        autosize: true,
         showlegend: !hideLegend,
         legend: legendLayout,
       }}
@@ -840,7 +837,7 @@ function renderRecovery(
   series: Record<string, number[]>,
   labels: string[],
   colorMap: Record<string, string>,
-  legendLayout: Partial<Layout['legend']>,
+  legendLayout: LegendLayout,
   rightMargin: number,
   pt: PlotTheme,
   customHover: UseCustomHoverReturn,
@@ -895,7 +892,6 @@ function renderRecovery(
           type: 'line', x0: ry[0], x1: ry[ry.length - 1], y0: 1, y1: 1, line: { color: '#888', width: 1, dash: 'dash' },
         }] as Layout['shapes'],
         margin: { t: 10, l: narrow ? 40 : 70, r: rightMargin, b: narrow ? 50 : 40 },
-        autosize: true,
         showlegend: !hideLegend,
         legend: legendLayout,
       }}

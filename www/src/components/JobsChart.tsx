@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
-import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
-import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import type { AnnotationLayout, Layout, ShapeLayout, Trace } from 'pltly/svg'
+import { useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react/svg'
+import { Plot } from './Plot'
 import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, legendModeParam } from 'pltly/core'
 import { useActions } from 'use-kbd'
@@ -82,7 +83,7 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
       const trace = (
         rs: Row[],
         { dash = 'solid', showlegend = false, hover = true, name = label }: { dash?: 'solid' | 'dot', showlegend?: boolean, hover?: boolean, name?: string } = {},
-      ): Partial<PlotData> => ({
+      ): Trace => ({
         type: 'scatter',
         name,
         legendgroup: field,
@@ -110,7 +111,7 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
     })
   }, [records, base, SERIES, theme.font])
 
-  const annotations = useMemo((): Partial<Annotations>[] => {
+  const annotations = useMemo((): AnnotationLayout[] => {
     if (!base) return []
     // Labels at the right end, spread at least `GAP` points apart, top-down
     const GAP = 5
@@ -119,8 +120,8 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
       .sort((a, b) => b.v - a.v)
     const ys = ends.map(e => e.v)
     for (let i = 1; i < ys.length; i++) ys[i] = Math.min(ys[i], ys[i - 1] - GAP)
-    const anns: Partial<Annotations>[] = [
-      ...ends.map(({ text, v }, i): Partial<Annotations> => ({
+    const anns: AnnotationLayout[] = [
+      ...ends.map(({ text, v }, i): AnnotationLayout => ({
         x: latest.year, y: ys[i], xanchor: 'left', showarrow: false, xshift: 6,
         text: `${text}: ${v.toFixed(0)}%`, font: { size: 11, color: theme.font },
       })),
@@ -142,7 +143,7 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
     return anns
   }, [base, latest, records, direction, theme.font, theme.annBg])
 
-  const shapes: Partial<Shape>[] = [
+  const shapes: ShapeLayout[] = [
     { type: 'line', x0: METHOD_CHANGE, x1: METHOD_CHANGE, y0: 0, y1: 1, yref: 'paper', line: { color: theme.grid, width: 1, dash: 'dot' } },
     { type: 'line', x0: records[0]?.year, x1: latest.year, y0: 100, y1: 100, line: { color: theme.grid, width: 1 } },
   ]
@@ -153,7 +154,7 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
   const { legend, marginB } = legendBelow({ names: traces.filter(t => t.showlegend !== false).map(t => String(t.name)), plotWidth, plotHeight })
   const margin = { t: 25, r: 10, l: marginL(narrow), b: marginB }
   const baseLayout = themedLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...baseLayout,
     title: { text: '' },
     xaxis: {
@@ -173,7 +174,6 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
     annotations,
     shapes,
     margin,
-    autosize: true,
     showlegend: true,
     hovermode: 'x unified' as const,
     hoverlabel: {

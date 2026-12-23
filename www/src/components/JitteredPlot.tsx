@@ -1,13 +1,12 @@
-import { Plot } from 'pltly/react'
-import type { PlotProps } from 'pltly/react'
-import type { PlotData, Layout } from 'plotly.js'
+import { Plot, type PlotProps } from './Plot'
+import type { Layout, Trace } from 'pltly/svg'
 
 /** Per-{x, trace} jitter offsets. Outer key = x value, inner key = trace name, value = x offset */
 export type JitterOffsets = Record<number, Record<string, number>>
 
 export interface JitteredPlotProps extends Omit<PlotProps, 'data' | 'layout'> {
-  data: Partial<PlotData>[]
-  layout: Partial<Layout>
+  data: Trace[]
+  layout: Layout
   jitter?: JitterOffsets
 }
 
@@ -25,7 +24,7 @@ export default function JitteredPlot({ data, layout, jitter, ...rest }: Jittered
     return <Plot data={data} layout={layout} {...rest} />
   }
 
-  const jitteredData: Partial<PlotData>[] = data.map(trace => {
+  const jitteredData: Trace[] = data.map(trace => {
     const t = trace as { name?: string; x?: number[] }
     const name = t.name ?? ''
     const xs = t.x as number[] | undefined

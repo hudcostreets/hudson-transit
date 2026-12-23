@@ -7,10 +7,10 @@
 
 import { useCallback, useMemo, useRef } from 'react'
 import { useUrlState, codeParam } from 'use-prms'
-import { useBreakpoints, useContainerWidth, useCustomHover, usePlotAreaWidth, useTheme, useTraceHighlight } from 'pltly/react'
-import type { UseCustomHoverReturn } from 'pltly/react'
+import { useBreakpoints, useContainerWidth, useCustomHover, usePlotAreaWidth, useTheme, useTraceHighlight } from 'pltly/react/svg'
+import type { UseCustomHoverReturn } from 'pltly/react/svg'
 import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
-import type { Layout, PlotData } from 'plotly.js'
+import type { Layout, Trace } from 'pltly/svg'
 import type { CrossingRecord, Direction } from '../lib/types'
 import {
   type AppendixIIIRecord, type NycMode, type Sector,
@@ -160,7 +160,7 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
   // `/`'s UnifiedChart so the tooltip is a React-rendered, dark-themed
   // breakdown table instead of Plotly's white default tooltip.
   const chartRef = useRef<HTMLDivElement>(null)
-  const emptyData = useMemo(() => [] as import('plotly.js').Data[], [])
+  const emptyData = useMemo(() => [] as Trace[], [])
   const stableGroupKey = useCallback(() => '', [])
   const stableNormalizeX = useCallback((x: string | number) => Math.round(Number(x)), [])
   const hover = useCustomHover({ data: emptyData, groupKey: stableGroupKey, normalizeX: stableNormalizeX })
@@ -194,7 +194,7 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
   const highlight = useTraceHighlight(labels, { debounceMs: 150 })
 
   // Build Plotly traces from aggregated data.
-  const traces: Partial<PlotData>[] = useMemo(() => labels.map(label => {
+  const traces: Trace[] = useMemo(() => labels.map(label => {
     const s = series[label]
     const sizes = s.map(p => maxPersons > 0 ? Math.sqrt(p / maxPersons) * maxSize : 0)
     const insideText = s.map(p => p < 1000 ? '' : `${Math.round(p / 1000)}k`)
@@ -209,11 +209,11 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
       textposition: 'middle center',
       textfont: { size: (narrow ? 9 : 11) as unknown as number, color: '#fff' },
       hoverinfo: 'none',  // we render the React tooltip ourselves
-    } satisfies Partial<PlotData>
+    } satisfies Trace
   }), [labels, series, pct, years, colorMap, maxSize, narrow, maxPersons])
 
   const baseLayout = themedLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...baseLayout,
     xaxis: {
       ...baseLayout.xaxis,
@@ -233,7 +233,6 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
     },
     legend: { ...legend, font: { ...legend?.font, color: theme.font } },
     margin: { ...margin, b: marginB },
-    autosize: true,
     showlegend: true,
     hovermode: 'x',
     clickmode: 'event',

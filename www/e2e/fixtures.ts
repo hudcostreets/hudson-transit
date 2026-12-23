@@ -24,11 +24,12 @@ export function pathAndQuery(page: Page): string {
   return decodeURIComponent(url.pathname + url.search + url.hash)
 }
 
-/** Each `<section id>`, in page order, with what it drew: Plotly charts holding traces, and MapLibre canvases. */
+/** Each `<section id>`, in page order, with what it drew: charts holding traces (`figureOf`, which `Plot.tsx` puts on
+ *  `window`), and MapLibre canvases. */
 export async function drawnSections(page: Page): Promise<Record<string, { charts: number, maps: number }>> {
   return page.$$eval('section[id]', sections => Object.fromEntries(sections.map(s => [s.id, {
-    charts: [...s.querySelectorAll('.js-plotly-plot')]
-      .filter(p => ((p as HTMLElement & { data?: unknown[] }).data?.length ?? 0) > 0).length,
+    charts: [...s.querySelectorAll('.pltly-svg-plot')]
+      .filter(p => ((window as unknown as { figureOf(el: Element): { data: unknown[] } | undefined }).figureOf(p)?.data.length ?? 0) > 0).length,
     maps: s.querySelectorAll('canvas.maplibregl-canvas').length,
   }])))
 }

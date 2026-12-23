@@ -1,7 +1,6 @@
 import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
 import { type ControlStyle, toggleControlStyle, useControlStyle } from './lib/control-style'
 import { SectorIcon } from './components/control-icons'
-import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
 import crossingsData from './data/crossings.json'
 import vehiclesData from './data/vehicles.json'
@@ -101,7 +100,6 @@ function App() {
     { key: 'controls', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, onClick: toggleControlStyle },
   ]
   return (
-    <PlotlyProvider loader={() => import('plotly.js/lib/index-basic.js').then(m => m.default ?? m)} deferAutoMargin>
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
       <SiteActions page={page} />
       <SectionSpy page={page} />
@@ -183,7 +181,6 @@ function App() {
       <LookupModal />
       {!clean && <SpeedDial actions={sdActions} chevronMode="badge" TooltipRenderer={SDTooltipRenderer} />}
     </HotkeysProvider>
-    </PlotlyProvider>
   )
 }
 

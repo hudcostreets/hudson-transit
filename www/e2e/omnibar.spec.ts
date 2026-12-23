@@ -24,7 +24,7 @@ async function paramRows(page: Page): Promise<Record<string, [string | null, str
 test.describe('Omnibar', () => {
   test('a section\'s title jumps to it', async ({ page }) => {
     await page.goto('/nyc')
-    await expect(page.locator('#peak .js-plotly-plot')).toBeVisible()
+    await expect(page.locator('#peak .pltly-svg-plot')).toBeVisible()
     await search(page, 'Motor vehicles entering')
     await page.keyboard.press('Enter')
     await expect.poll(() => pathAndQuery(page)).toBe('/nyc?p=s')

@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
-import type { Layout } from 'plotly.js'
-import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import type { Layout } from 'pltly/svg'
+import { useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react/svg'
+import { Plot } from './Plot'
 import { legendBelow, type PlotSeries, seriesTraces, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, labelModes, labelParam, legendModeParam, modeParam, type PlotMode, resolveLabels, resolveMode, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
@@ -90,7 +91,7 @@ export default function ReverseChart({ data, employment }: { data: ReverseRecord
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
   const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
   const base = chartLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...base,
     barmode,
     ...uniformtext && { uniformtext },

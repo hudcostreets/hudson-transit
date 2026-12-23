@@ -37,7 +37,7 @@ function sectionShot(path: string, id: string): ScreenshotConfig {
     // Taller than any page, so the speed dial (fixed to the viewport's bottom right) sits below the last section, out
     // of every crop
     height: 5000,
-    selector: `section#${id} ${map ? 'canvas.maplibregl-canvas' : '.js-plotly-plot .main-svg'}`,
+    selector: `section#${id} ${map ? 'canvas.maplibregl-canvas' : 'svg.pltly-svg'}`,
     crop: { selector: `section#${id}`, padding: 16 },
     // Map tiles and ribbons, or Plotly's first transition
     preScreenshotSleep: map ? 5000 : 2000,

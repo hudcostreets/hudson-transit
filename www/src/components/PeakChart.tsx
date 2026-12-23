@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
-import type { Annotations, Layout } from 'plotly.js'
-import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import type { AnnotationLayout, Layout } from 'pltly/svg'
+import { useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react/svg'
+import { Plot } from './Plot'
 import { legendBelow, seriesFractions, seriesTraces, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, legendModeParam, valueParam } from 'pltly/core'
 import { useUrlState } from 'use-prms'
@@ -43,7 +44,7 @@ export default function PeakChart({ data }: { data: PeakRecord[] }) {
   const { traces, yaxis } = seriesTraces(years, series, { mode: 'lines', value, pctOf: 'peak' })
 
   // All persons' peak year, its 2020 low, and the latest year (as a share of the peak)
-  const annotations = useMemo((): Partial<Annotations>[] => {
+  const annotations = useMemo((): AnnotationLayout[] => {
     const values = series[0].values.map(v => v ?? 0)
     const fracs = seriesFractions(series, 'peak')[0].map(f => f ?? 0)
     const y = (i: number) => pct ? fracs[i] : values[i]
@@ -66,7 +67,7 @@ export default function PeakChart({ data }: { data: PeakRecord[] }) {
   const { legend, marginB } = legendBelow({ names: series.map(s => s.name), plotWidth, plotHeight })
   const margin = { t: 10, r: 10, l: marginL(narrow), b: marginB }
   const base = chartLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...base,
     xaxis: {
       ...base.xaxis,

@@ -1,4 +1,4 @@
-import type { Layout } from 'plotly.js'
+import type { Layout } from 'pltly/svg'
 import { themedLayout, type PlotTheme } from 'pltly/plotly'
 
 /** Plot-area heights (px) for the site's standard charts. */
@@ -8,11 +8,10 @@ export const PLOT_PX = { narrow: 300, wide: 400 }
 export const marginL = (narrow: boolean) => narrow ? 38 : 62
 
 /** The layout every chart starts from: theme colors, a unified hover label, no title. */
-export function chartLayout(theme: PlotTheme): Partial<Layout> {
+export function chartLayout(theme: PlotTheme): Layout {
   return {
     ...themedLayout(theme),
     title: { text: '' },
-    autosize: true,
     showlegend: true,
     hovermode: 'x unified',
     hoverlabel: {

@@ -2,6 +2,16 @@
 
 From the pltly session (`~/c/js/pltly`), 2026-12-23.
 
+## Status (2026-12-23): flipped, waiting on two pltly fixes
+
+Steps 1–4 are done (pltly dist `dfa7d10`): every chart renders `<SvgBackend>` through `src/components/Plot.tsx`, the e2e tests use the SVG DOM (`e2e/plot-dom.ts`), and plotly.js is gone. The build has no plotly chunk. plotly's 1,070 KB `index-basic` chunk is gone, and the App chunk grew 155 KB.
+
+Compared with production (plotly) at 1440 px, tick labels and legend entries match on `/`, `/?d=nynj`, `/?v=b`, `/nyc` (default, lines, percent), `/history` and `/history?cs=all`. So do the hover rows (hourly, `/nyc`'s bubble chart, CrowdingChart's two panels), `/`'s logo-legend highlight, and the hourly chart's solo and highlight. Two differences remain, both reported to pltly (`~/c/js/pltly/specs/hbt-annotation-font-undefined.md`):
+- **UnifiedChart's bus and car boxes draw at `NaN`.** Their `font: { size: undefined }` (`scatter-config.ts:560-580`) overrides the layout's size, because pltly's annotation font merge doesn't skip `undefined`. Chrome logs the `NaN`s, which fails 3 e2e tests on `/` (`pages.spec.ts`, `flow-map.spec.ts`).
+- **`/`'s y axis is missing "40%".** With `range: [0, 0.4]` and auto ticks, plotly draws a tick at the range's end; SVG drops it.
+
+e2e: 138 of 141 pass. The 3 failures are the `NaN` boxes.
+
 ## Where things stand
 
 Every hbt chart validates against pltly's SVG schema in strict mode, in every state its UI reaches, as of pltly dist `dfa7d10` (source `f65f147`). The one exception is a hand-edited `?gv=` (below). On 12-23 pltly ran hbt `55da3ec`'s traces and layouts through the validator, using pltly's current helper output: 869 cases. They cover `seriesTraces` charts for every mode × value × `pctOf` × labels × width × theme × narrow, on year and hour axes, plus every UnifiedChart view, CrowdingChart's axis break, and the rest below.

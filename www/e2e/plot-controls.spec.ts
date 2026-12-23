@@ -1,24 +1,30 @@
 import { test, expect, type Page } from './fixtures'
+import { drawnTraces, figure as figureIn, PLOT } from './plot-dom'
 
 /**
- * pltly's shared plot controls, through `/nyc`'s hourly chart: what each one does to the Plotly figure.
+ * pltly's shared plot controls, through `/nyc`'s hourly chart: what each one does to the figure.
  */
 
-type Trace = { name: string, type: string, mode?: string, textposition?: string, visible?: boolean | 'legendonly', opacity?: number, y: number[] }
+type Trace = { name: string, type: string, mode?: string, textposition?: string, y: number[] }
 type Figure = { traces: Trace[], barmode?: string, yTitle?: string, annotations: number }
 
+const plot = (page: Page) => page.locator(`#hourly ${PLOT}`)
+
 /** The hourly chart's figure; no traces until it has drawn. */
-const figure = (page: Page): Promise<Figure> => page.evaluate(() => {
-  const el = document.querySelector('#hourly .js-plotly-plot') as HTMLElement & { data?: Trace[], layout: { barmode?: string, yaxis?: { title?: { text?: string } }, annotations?: unknown[] } } | null
-  if (!el?.data) return { traces: [], annotations: 0 }
-  const { data, layout } = el
+async function figure(page: Page): Promise<Figure> {
+  const f = await figureIn(plot(page))
+  if (!f) return { traces: [], annotations: 0 }
+  const { data, layout } = f
   return {
-    traces: data.map(({ name, type, mode, textposition, visible, opacity, y }) => ({ name, type, mode, textposition, visible, opacity, y: [...y] })),
+    traces: data.map(t => {
+      const { name, type, textposition, y } = t as Trace
+      return { name, type, mode: t.type === 'scatter' ? t.mode : undefined, textposition, y: [...y] }
+    }),
     barmode: layout.barmode,
-    yTitle: layout.yaxis?.title?.text,
+    yTitle: typeof layout.yaxis?.title === 'string' ? layout.yaxis.title : layout.yaxis?.title?.text,
     annotations: layout.annotations?.length ?? 0,
   }
-})
+}
 
 /** Each trace's `name: kind`, e.g. `Subway: bar inside`, `Subway: scatter lines+markers`. */
 const kinds = (f: Figure) => f.traces.map(t => `${t.name}: ${t.type} ${t.type === 'bar' ? t.textposition : t.mode}`)
@@ -58,12 +64,10 @@ test.describe('Plot controls (hourly)', () => {
 
   test('a legend click solos the series; `hl=h` highlights it instead', async ({ page }) => {
     await load(page, '')
-    await page.locator('#hourly .legendtoggle').nth(1).click()
-    await expect.poll(async () => (await figure(page)).traces.map(t => `${t.name}: ${t.visible ?? true}`))
-      .toEqual(MODES.map(m => `${m}: ${m === 'Auto' ? true : 'legendonly'}`))
+    await plot(page).locator('.pltly-legend-hit').nth(1).click()
+    await expect.poll(() => drawnTraces(plot(page))).toEqual(['Auto: 1'])
     await load(page, '&hl=h')
-    await page.locator('#hourly .legendtoggle').nth(1).click()
-    await expect.poll(async () => (await figure(page)).traces.map(t => `${t.name}: ${t.visible ?? true} ${t.opacity ?? 1}`))
-      .toEqual(MODES.map(m => `${m}: true ${m === 'Auto' ? 1 : 0.4}`))
+    await plot(page).locator('.pltly-legend-hit').nth(1).click()
+    await expect.poll(() => drawnTraces(plot(page))).toEqual(MODES.map(m => `${m}: ${m === 'Auto' ? 1 : 0.4}`))
   })
 })

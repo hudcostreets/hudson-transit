@@ -1,7 +1,7 @@
 /** Right-side legend that replaces Plotly's built-in legend with agency logos + mode icons.
  *  Items are y-aligned to their last data point. */
 
-import type { UseTraceHighlightReturn } from 'pltly/react'
+import type { UseTraceHighlightReturn } from 'pltly/react/svg'
 import Tooltip from './Tooltip'
 
 // Descriptive tooltips for legend items

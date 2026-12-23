@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
-import type { Annotations, Layout, PlotData, Shape } from 'plotly.js'
-import { Plot, useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react'
+import type { AnnotationLayout, Layout, ShapeLayout, Trace } from 'pltly/svg'
+import { useBreakpoints, useContainerWidth, usePlotAreaWidth, useTheme } from 'pltly/react/svg'
+import { Plot } from './Plot'
 import { legendBelow, themedLayout, yearTicks } from 'pltly/plotly'
 import { FADE_OPACITY, legendModeParam, valueParam } from 'pltly/core'
 import { useActions } from 'use-kbd'
@@ -88,7 +89,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     for (const r of records) value.set(`${r.year}|${r.key}`, r.thousands * 1000)
     const totals = years.map(y => records.filter(r => r.year === y).reduce((s, r) => s + r.thousands * 1000, 0))
     const pct = units === 'pct'
-    const traces: Partial<PlotData>[] = seriesDefs
+    const traces: Trace[] = seriesDefs
       .map(s => {
         const ys = years.map(y => {
           const vs = s.keys.map(k => value.get(`${y}|${k}`)).filter((v): v is number => v !== undefined)
@@ -115,13 +116,13 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   // Survey years are irregular before 1992: mark them along the bottom, and fade the spans between
   // them, where the areas are straight lines between counts. Each survey year keeps a full-strength
   // strip a year wide.
-  const gapShapes: Partial<Shape>[] = gapShow >= 1 ? [] : years.slice(1).flatMap((y, i) => y - years[i] > 1
+  const gapShapes: ShapeLayout[] = gapShow >= 1 ? [] : years.slice(1).flatMap((y, i) => y - years[i] > 1
     ? [{
       type: 'rect', xref: 'x', yref: 'paper', x0: years[i] + 0.5, x1: y - 0.5, y0: 0, y1: 1,
       fillcolor: theme.bg, opacity: 1 - gapShow, line: { width: 0 }, layer: 'above',
     }]
     : [])
-  const surveyTicks: Partial<PlotData> = {
+  const surveyTicks: Trace = {
     type: 'scatter',
     x: years,
     y: years.map(() => 0),
@@ -132,7 +133,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     cliponaxis: false,
   }
 
-  const annotations = useMemo((): Partial<Annotations>[] => {
+  const annotations = useMemo((): AnnotationLayout[] => {
     if (units === 'pct') return []
     const at = (year: number) => totals[years.indexOf(year)]
     const peak = years.reduce((best, y, i) => totals[i] > at(best) ? y : best, years[0])
@@ -166,7 +167,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
   const { legend, marginB } = legendBelow({ names: traces.map(t => String(t.name)), plotWidth, plotHeight })
   const margin = { t: 30, r: 15, l: marginL(narrow), b: marginB }
   const baseLayout = themedLayout(theme)
-  const layout: Partial<Layout> = {
+  const layout: Layout = {
     ...baseLayout,
     title: { text: '' },
     xaxis: {
@@ -187,7 +188,6 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
     annotations,
     shapes: gapShapes,
     margin,
-    autosize: true,
     showlegend: true,
     hovermode: 'x unified' as const,
     hoverlabel: {

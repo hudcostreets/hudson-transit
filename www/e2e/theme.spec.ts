@@ -14,13 +14,14 @@ const LIGHT_INK = '#212529'
 const state = (page: Page) => page.evaluate(() => ({
   T: new URL(location.href).searchParams.get('T'),
   theme: document.documentElement.getAttribute('data-theme'),
-  plotInk: (document.querySelector('#hourly .js-plotly-plot') as HTMLElement & { layout: { font?: { color?: string } } }).layout.font?.color,
+  plotInk: (window as unknown as { figureOf(el: Element | null): { layout: { font?: { color?: string } } } | undefined })
+    .figureOf(document.querySelector('#hourly .pltly-svg-plot'))?.layout.font?.color,
 }))
 
 test.describe('Theme', () => {
   test('Shift+T cycles dark → light → system → dark, and the plots follow', async ({ page }) => {
     await page.goto('/nyc')
-    await expect(page.locator('#hourly .js-plotly-plot')).toBeVisible()
+    await expect(page.locator('#hourly .pltly-svg-plot')).toBeVisible()
     const seen = [await state(page)]
     for (let i = 0; i < 3; i++) {
       await page.keyboard.press('Shift+T')
@@ -38,7 +39,7 @@ test.describe('Theme', () => {
 
   test('SpeedDial\'s "Cycle theme" sets `?T=l`', async ({ page }) => {
     await page.goto('/nyc')
-    await expect(page.locator('#hourly .js-plotly-plot')).toBeVisible()
+    await expect(page.locator('#hourly .pltly-svg-plot')).toBeVisible()
     await page.locator('.kbd-speed-dial-chevron').hover()
     await page.getByRole('button', { name: 'Cycle theme (Shift+T)' }).click()
     await expect.poll(() => state(page)).toEqual({ T: 'l', theme: 'light', plotInk: LIGHT_INK })
