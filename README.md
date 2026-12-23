@@ -8,25 +8,29 @@ Reports are also mirrored in [Hudson County Complete Streets]' [Google Drive][gd
 
 ## Charts
 
-| NJ→NY (entering) | NY→NJ (leaving) |
+Screenshots of [hbt.hccs.dev][live], re-rendered after each deploy ([how](#readme-screenshots)); each opens its live view.
+
+### [NJ crossings][live]
+
+| NJ→NY (entering, 8-9am) | NY→NJ (leaving, 5-6pm) |
 |:-:|:-:|
-| [![NJ→NY][nj-ny-gif]][nj-ny-live] | [![NY→NJ][ny-nj-gif]][ny-nj-live] |
-
-Each GIF cycles through peak 1hr, peak period (3hr), and 24hr views. Click to open the interactive chart.
-
-## Flow Map
-
-| NJ→NY (entering) | NY→NJ (leaving) |
-|:-:|:-:|
-| [![NJ→NY map][map-nj-ny]][map-nj-ny-live] | [![NY→NJ map][map-ny-nj]][map-ny-nj-live] |
+| [![NJ→NY flow map][scrn-map-nj-ny]][map-nj-ny-live] | [![NY→NJ flow map][scrn-map-ny-nj]][map-ny-nj-live] |
 
 Geographic Sankey of CBD crossings and ferry routes. Ribbon widths are proportional to passenger counts; flows merge/split at the ferry interchanges. Hovering or pinning a flow brings it to the top of the z-stack persistently.
 
-| | NJ→NY | NY→NJ |
-|---|:-:|:-:|
-| Peak 1hr | [![][nj-ny-1h]][nj-ny-1h-live] | [![][ny-nj-1h]][ny-nj-1h-live] |
-| Peak period | [![][nj-ny-3h]][nj-ny-3h-live] | [![][ny-nj-3h]][ny-nj-3h-live] |
-| 24hr | [![][nj-ny-1d]][nj-ny-1d-live] | [![][ny-nj-1d]][ny-nj-1d-live] |
+[![NJ→NY passengers by mode/crossing][scrn-bubble]][bubble-live]
+
+### [All sectors][nyc-live]
+
+| NYC-wide CBD flows | Persons entering the CBD by hour |
+|:-:|:-:|
+| [![NYC-wide CBD flows][scrn-nyc-map]][nyc-map-live] | [![Persons entering the CBD by hour][scrn-nyc-hourly]][nyc-hourly-live] |
+
+### [History][history-live]
+
+| People entering the Hub, 1932–2024 | Leaving the Hub in the morning peak |
+|:-:|:-:|
+| [![People entering the Hub, 1932–2024][scrn-history]][history-live] | [![People leaving the Hub in the morning peak][scrn-history-reverse]][history-reverse-live] |
 
 ## Data
 
@@ -97,6 +101,16 @@ pnpm install
 pnpm dev                # Dev server on port 3847
 ```
 
+### README screenshots
+
+The images [above](#charts) are `hbt.hccs.dev/scrns/<name>.png`, served by the Worker from R2 (`hbt/scrns/`). After each deploy, [`scrns.yml`] renders them from production with [scrns] (the `scrns/*` entries in [`www/scrns.config.ts`]: one page section each) and overwrites them; the Worker serves them `no-cache`, so GitHub's image proxy picks up new ones. To render them locally (into `www/tmp/readme-scrns/`), or render and upload them with an R2 token that can write the bucket:
+
+```bash
+cd www
+scripts/readme-scrns.sh -n   # render only
+scripts/readme-scrns.sh      # render, upload (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_ACCOUNT_ID), check production serves them
+```
+
 ## New-report watcher
 
 A daily [cron trigger] on the `hbt-www` Worker ([`worker/nymtc.ts`], 12:00 UTC) checks the [NYMTC page][NYMTC HBT] for the 2025 report and posts to #hbt-data-bot as the "HBT Data" Slack app ([`slack-manifest.yml`], icon at `www/public/slack/icon.png`). Quiet days stay quiet: one "Watching NYMTC…" thread holds a running log reply, and each check appends a line to it and bumps the thread's "Polled Nx, last …" (edits, which notify no one). Anything worth noticing is a new top-level post: ⚠️ when the page can't be fetched or no longer lists the 2024 report, and 🚀 when the 2025 report appears, after which the watcher goes quiet. Posts don't unfurl links. It used to be a GitHub Actions workflow, which GitHub disabled after 60 quiet days (Jul–Dec 2026).
@@ -130,23 +144,20 @@ Data sourced from publicly available [NYMTC Hub Bound Travel reports][NYMTC HBT]
 [MapLibre GL]: https://maplibre.org/
 [geo-sankey]: https://github.com/runsascoded/geo-sankey
 [`specs/extraction.md`]: specs/done/extraction.md
-[nj-ny-gif]: www/public/screenshots/nj-ny.gif
-[ny-nj-gif]: www/public/screenshots/ny-nj.gif
-[nj-ny-live]: https://hbt.hccs.dev
-[ny-nj-live]: https://hbt.hccs.dev?d=nynj
-[nj-ny-1h]: www/public/screenshots/bubble-nj-ny-1h.png
-[nj-ny-3h]: www/public/screenshots/bubble-nj-ny-3h.png
-[nj-ny-1d]: www/public/screenshots/bubble-nj-ny-1d.png
-[ny-nj-1h]: www/public/screenshots/bubble-ny-nj-1h.png
-[ny-nj-3h]: www/public/screenshots/bubble-ny-nj-3h.png
-[ny-nj-1d]: www/public/screenshots/bubble-ny-nj-1d.png
-[nj-ny-1h-live]: https://hbt.hccs.dev
-[nj-ny-3h-live]: https://hbt.hccs.dev?t=3h
-[nj-ny-1d-live]: https://hbt.hccs.dev?t=1d
-[ny-nj-1h-live]: https://hbt.hccs.dev?d=nynj
-[ny-nj-3h-live]: https://hbt.hccs.dev?d=nynj&t=3h
-[ny-nj-1d-live]: https://hbt.hccs.dev?d=nynj&t=1d
-[map-nj-ny]: www/public/screenshots/map-nj-ny.png
-[map-ny-nj]: www/public/screenshots/map-ny-nj.png
-[map-nj-ny-live]: https://hbt.hccs.dev/#map
-[map-ny-nj-live]: https://hbt.hccs.dev/?d=nynj#map
+[nyc-live]: https://hbt.hccs.dev/nyc
+[map-nj-ny-live]: https://hbt.hccs.dev/
+[map-ny-nj-live]: https://hbt.hccs.dev/?d=nynj
+[bubble-live]: https://hbt.hccs.dev/?p=c
+[nyc-map-live]: https://hbt.hccs.dev/nyc?p=f
+[nyc-hourly-live]: https://hbt.hccs.dev/nyc?p=h
+[history-reverse-live]: https://hbt.hccs.dev/history?p=o
+[scrn-map-nj-ny]: https://hbt.hccs.dev/scrns/map-nj-ny.png
+[scrn-map-ny-nj]: https://hbt.hccs.dev/scrns/map-ny-nj.png
+[scrn-bubble]: https://hbt.hccs.dev/scrns/bubble.png
+[scrn-nyc-map]: https://hbt.hccs.dev/scrns/nyc-map.png
+[scrn-nyc-hourly]: https://hbt.hccs.dev/scrns/nyc-hourly.png
+[scrn-history]: https://hbt.hccs.dev/scrns/history.png
+[scrn-history-reverse]: https://hbt.hccs.dev/scrns/history-reverse.png
+[`scrns.yml`]: .github/workflows/scrns.yml
+[`www/scrns.config.ts`]: www/scrns.config.ts
+[scrns]: https://github.com/runsascoded/scrns

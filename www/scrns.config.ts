@@ -1,7 +1,6 @@
-import type { ScreenshotsMap, ScreenshotConfig } from 'scrns'
+import type { ScreenshotConfig, Screens } from 'scrns'
 
 const W = 1200
-const H = 800
 
 // URL param encoding:
 //   y: view mode   — b(ubble, default), n(bar), p(ct), c(recovery)
@@ -9,16 +8,6 @@ const H = 800
 //   t: time period — 1h(default), 3h, 1d
 //   g: granularity — c(rossing, default), m(ode)
 //   T: theme       — d(ark, default), l(ight)
-
-function shot(params: string, h = H): ScreenshotConfig {
-  return {
-    query: params ? `?${params}` : '',
-    width: W,
-    height: h,
-    selector: '.js-plotly-plot',
-    preScreenshotSleep: 1500,
-  }
-}
 
 const dirs = [
   { key: 'nj-ny', params: '' },
@@ -33,40 +22,45 @@ const times = [
 
 function join(...parts: string[]) { return parts.filter(Boolean).join('&') }
 
-const screenshots: ScreenshotsMap = {}
+const screenshots: Screens = {}
 
-// 6 bubble views: 2 directions x 3 time periods (dark theme only)
-for (const dir of dirs) {
-  for (const time of times) {
-    screenshots[`bubble-${dir.key}-${time.key}`] = shot(join(dir.params, time.params))
-  }
-}
-
-// Flow map — geographic Sankey of crossings + ferries. The map needs more
-// settling time than Plotly: maplibre-gl loads vector tiles asynchronously,
-// then we render the ribbon polygons on top. The flow map sits below the
-// bubble chart, so scroll to it before capturing. Inline-legend is on by
-// default so the labels appear at the arrow tips. `headless: false` is
-// required because maplibre-gl uses WebGL, which needs a real GPU context —
-// in headless Chromium the canvas renders blank.
-function mapShot(params: string): ScreenshotConfig {
+// README images (`scrns/<name>.png`): one section each, cropped from a 1200px-wide page. After each deploy, CI renders
+// them from production and overwrites them in R2, and the Worker serves them at `/scrns/<name>.png`, which the README
+// links (`.github/workflows/scrns.yml`). Headless, with WebGL from SwiftShader for the maps (as in `playwright.config.ts`).
+const SWIFTSHADER = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+const MAP_SECTIONS = new Set(['map', 'nyc-flow-map'])
+function sectionShot(path: string, id: string): ScreenshotConfig {
+  const map = MAP_SECTIONS.has(id)
   return {
-    query: params ? `?${params}` : '',
+    query: path,
     width: W,
-    height: 900,
-    selector: '.geo-sankey',
-    scrollTo: '.geo-sankey',
-    preScreenshotSleep: 3000,
-    headless: false,
+    // Taller than any page, so the speed dial (fixed to the viewport's bottom right) sits below the last section, out
+    // of every crop
+    height: 5000,
+    selector: `section#${id} ${map ? 'canvas.maplibregl-canvas' : '.js-plotly-plot .main-svg'}`,
+    crop: { selector: `section#${id}`, padding: 16 },
+    // Map tiles and ribbons, or Plotly's first transition
+    preScreenshotSleep: map ? 5000 : 2000,
+    browserArgs: SWIFTSHADER,
   }
 }
-for (const dir of dirs) {
-  screenshots[`map-${dir.key}`] = mapShot(dir.params)
+/** Name → page and `<section id>` */
+const README_SHOTS: Record<string, [string, string]> = {
+  'map-nj-ny': ['', 'map'],
+  'map-ny-nj': ['?d=nynj', 'map'],
+  'bubble': ['', 'chart'],
+  'nyc-map': ['nyc', 'nyc-flow-map'],
+  'nyc-hourly': ['nyc', 'hourly'],
+  'history': ['history', 'history'],
+  'history-reverse': ['history', 'reverse'],
+}
+for (const [name, [path, id]] of Object.entries(README_SHOTS)) {
+  screenshots[`scrns/${name}`] = sectionShot(path, id)
 }
 
 // OG-card map captures (`og-maps/<width>/<dir>-<time>.jpg`, composed into
 // `/og/index.png` cards by the Worker): fullscreen + clean = map only.
-// Headful for WebGL, as above.
+// Headful for WebGL, which headless Chromium leaves blank without the SwiftShader args above.
 // Two widths: 1200 (full-bleed card) and 780 (map beside a text/chart column).
 for (const width of [1200, 780]) {
   for (const dir of dirs) {
@@ -93,7 +87,7 @@ screenshots['og'] = {
 }
 
 // Usage:
-//   scrns -h 3847 -o public/scrns                    # all bubble views
-//   scrns -h 3847 -o public -i '^og$'                 # og:image → public/og.png
-//   pnpm og-maps                                     # OG-card map captures → public/og-maps/*/*.jpg
+//   scrns -h hbt.hccs.dev --https -o tmp -i '^scrns/'  # README images → tmp/scrns/*.png (CI uploads them to R2)
+//   scrns -h 3847 -o public -i '^og$'                  # og:image → public/og.png
+//   pnpm og-maps                                       # OG-card map captures → public/og-maps/*/*.jpg
 export default screenshots

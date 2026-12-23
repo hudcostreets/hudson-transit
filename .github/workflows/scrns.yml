@@ -1,0 +1,52 @@
+name: README screenshots
+
+# After each deploy, render the README's screenshots from production (`www/scrns.config.ts`' `scrns/*`) and overwrite
+# them in R2, where the Worker serves them at `hbt.hccs.dev/scrns/<name>.png` (`www/scripts/readme-scrns.sh`).
+on:
+  workflow_run:
+    workflows: [Deploy Worker (hbt-www)]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-scrns
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: www
+
+jobs:
+  scrns:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # `ubuntu-latest` is 26.04, where Playwright 1.58 has no Chromium.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The deployed commit's `scrns.config.ts`
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4  # version from `www/package.json` `packageManager`
+        with:
+          package_json_file: www/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: www/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: scripts/readme-scrns.sh
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readme-scrns
+          path: www/tmp/readme-scrns
+          retention-days: 14

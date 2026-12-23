@@ -51,7 +51,7 @@
     "globals": "^16.5.0",
     "pnpm-dep-source": "https://github.com/runsascoded/pnpm-dep-source#e73beb3b5b5d29b22bf001b674bc22e266a49c96",
     "sass": "^1.97.3",
-    "scrns": "https://github.com/runsascoded/scrns#68cef44643cd1aab1701dc98dd285b630a271b32",
+    "scrns": "https://github.com/runsascoded/scrns#2ff6b3280a2a1f33e39c1c05b4013425cfc367f9",
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",

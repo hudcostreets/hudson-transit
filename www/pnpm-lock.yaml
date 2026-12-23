@@ -100,8 +100,8 @@ importers:
         specifier: ^1.97.3
         version: 1.97.3
       scrns:
-        specifier: https://github.com/runsascoded/scrns#68cef44643cd1aab1701dc98dd285b630a271b32
-        version: https://codeload.github.com/runsascoded/scrns/tar.gz/68cef44643cd1aab1701dc98dd285b630a271b32(puppeteer@23.11.1(typescript@5.9.3))
+        specifier: https://github.com/runsascoded/scrns#2ff6b3280a2a1f33e39c1c05b4013425cfc367f9
+        version: https://codeload.github.com/runsascoded/scrns/tar.gz/2ff6b3280a2a1f33e39c1c05b4013425cfc367f9(puppeteer@23.11.1(typescript@5.9.3))
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -3500,9 +3500,9 @@ packages:
     resolution: {integrity: sha512-Mie3IiCVO4NbK0eAV6Vf3aORR2AlcZgcSDXeKK5gTOho6HlBxXzOMl98awZxI2cU3NlnkAtA7Sky67jp2pNMEw==}
     hasBin: true
 
-  scrns@https://codeload.github.com/runsascoded/scrns/tar.gz/68cef44643cd1aab1701dc98dd285b630a271b32:
-    resolution: {tarball: https://codeload.github.com/runsascoded/scrns/tar.gz/68cef44643cd1aab1701dc98dd285b630a271b32}
-    version: 0.3.0-dist.ed7262f
+  scrns@https://codeload.github.com/runsascoded/scrns/tar.gz/2ff6b3280a2a1f33e39c1c05b4013425cfc367f9:
+    resolution: {tarball: https://codeload.github.com/runsascoded/scrns/tar.gz/2ff6b3280a2a1f33e39c1c05b4013425cfc367f9}
+    version: 0.4.0-dist.19fa1ea
     hasBin: true
     peerDependencies:
       puppeteer: '>=20'
@@ -7593,7 +7593,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  scrns@https://codeload.github.com/runsascoded/scrns/tar.gz/68cef44643cd1aab1701dc98dd285b630a271b32(puppeteer@23.11.1(typescript@5.9.3)):
+  scrns@https://codeload.github.com/runsascoded/scrns/tar.gz/2ff6b3280a2a1f33e39c1c05b4013425cfc367f9(puppeteer@23.11.1(typescript@5.9.3)):
     dependencies:
       commander: 12.1.0
       gifenc: 1.0.3

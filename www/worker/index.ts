@@ -7,10 +7,12 @@
  * - `/og/review`: every layout for a few views, side by side.
  * - `/api/files/*`: `@rdub/file-tree` list/get over the R2 bucket `hbt`,
  *   backing the `/files/*` browser.
+ * - `/scrns/<name>.png`: the README's screenshots, from R2 (`scrns/`), which CI
+ *   overwrites after each deploy.
  *
  * `run_worker_first` (see `wrangler.jsonc`) sends only SPA navigation routes,
- * `/og/*` and `/api/*` here; hashed `/assets/*` and other static files go
- * straight to the asset server. Anything that reaches the Worker and isn't
+ * `/og/*`, `/api/*`, `/scrns/*` and hashed `/assets/*` here; other static files
+ * go straight to the asset server. Anything that reaches the Worker and isn't
  * HTML passes through.
  */
 import { createHandlers } from '@rdub/file-tree/server'
@@ -301,6 +303,10 @@ async function handleFiles(request: Request, env: Env): Promise<Response> {
   return await handlers.handle(request) ?? new Response('not found', { status: 404 })
 }
 
+function notFound(): Response {
+  return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } })
+}
+
 /** A hashed build file, or a 404 nothing caches. The asset server answers a missing file with `index.html` (the SPA
  *  fallback), and production marks every `/assets/*` response `immutable` for a year: a browser asking for a new chunk
  *  before a deploy reached its edge would keep HTML as that chunk. */
@@ -309,7 +315,26 @@ async function serveAsset(request: Request, env: Env): Promise<Response> {
   if (!(response.headers.get('content-type') ?? '').includes('text/html')) {
     return response
   }
-  return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } })
+  return notFound()
+}
+
+/** A README screenshot (`scrns/<name>.png` in R2; `scrns.config.ts`), which CI renders from production and overwrites
+ *  after each deploy (`.github/workflows/scrns.yml`). `no-cache`: caches, GitHub's image proxy among them, revalidate
+ *  each time, and get a 304 while the image is unchanged. */
+async function serveScrn(request: Request, env: Env, key: string): Promise<Response> {
+  const object = await env.HBT_BUCKET.get(key, { onlyIf: request.headers })
+  if (!object) {
+    return notFound()
+  }
+  const headers = new Headers()
+  object.writeHttpMetadata(headers)
+  headers.set('etag', object.httpEtag)
+  headers.set('cache-control', 'public, no-cache')
+  // No body: an `If-None-Match` matched
+  if (!('body' in object)) {
+    return new Response(null, { status: 304, headers })
+  }
+  return new Response(object.body, { headers })
 }
 
 export default {
@@ -320,6 +345,13 @@ export default {
     }
     if (url.pathname.startsWith(`${FILES_API}/`)) {
       return handleFiles(request, env)
+    }
+    const scrn = url.pathname.match(/^\/scrns\/([\w-]+\.png)$/)
+    if (scrn) {
+      return serveScrn(request, env, `scrns/${scrn[1]}`)
+    }
+    if (url.pathname.startsWith('/scrns/')) {
+      return notFound()
     }
     // `wrangler dev` has no version id.
     const version = env.CF_VERSION_METADATA.id.slice(0, 8) || 'dev'
