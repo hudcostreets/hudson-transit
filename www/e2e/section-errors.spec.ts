@@ -25,3 +25,28 @@ test.describe('A section that fails to draw', () => {
     expect(errors).toEqual(['console: Error: sectionFault: hourly'])
   })
 })
+
+test.describe('A plot that fails to draw', () => {
+  test('/history: says so in its box; its section, with its controls, and the other sections stay', async ({ page, errors }) => {
+    await page.addInitScript(() => { Object.assign(window, { plotFault: true }) })
+    await page.goto('/history')
+    await expect(page.locator('[data-pltly-error]')).toHaveCount(4, { timeout: 20_000 })
+    expect(await page.$$eval('section[id]', sections => sections.map(s => ({
+      id: s.id,
+      plotError: s.querySelector('[data-pltly-error]')?.getAttribute('data-pltly-error'),
+      sectionError: !!s.querySelector('.section-error'),
+    })))).toEqual(['history', 'jobs', 'reverse', 'crowding'].map(id => ({
+      id,
+      plotError: 'UnsupportedFeatureError: layout.plotFault',
+      sectionError: false,
+    })))
+    expect((await page.locator('section#history [data-pltly-error]').innerText()).split('\n')).toEqual([
+      "This chart couldn't be drawn",
+      'UnsupportedFeatureError: layout.plotFault',
+    ])
+    expect(await page.locator('section#history .slider-value').textContent()).toBe('20%')
+    // React logs each failure it catches. pltly retries a failed plot when its `data` / `layout` change, and the charts
+    // pass new ones as they settle after mounting, so how many times each fails depends on how many renders that takes
+    expect([...new Set(errors)]).toEqual(['console: UnsupportedFeatureError: layout.plotFault'])
+  })
+})
