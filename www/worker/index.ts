@@ -26,6 +26,7 @@ import { canonicalSearch } from '../src/lib/canonical-search'
 import { pageOf } from '../src/lib/pages'
 import { pageSection, SECTION_KEY, type Section } from '../src/lib/sections'
 import { timeParam } from '../src/lib/time-period'
+import { brokerAdmin, publicSiteTelemetry } from '@open-athena/auth/public-site'
 import { SlackClient } from '@open-athena/thrds'
 import { fetchNymtcPage, NEW_WATCH, poll, WATCH_STATE_KEY, watchSlack, type WatchState } from './nymtc'
 
@@ -35,7 +36,41 @@ interface Env {
   CF_VERSION_METADATA: WorkerVersionMetadata
   SLACK_BOT_TOKEN: string
   SLACK_CHANNEL_ID: string
+  /** Visits and client errors (`telemetry`) */
+  DB: D1Database
+  /** Keys the daily visitor hash. Unset: nothing is logged. */
+  TELEMETRY_SECRET?: string
+  /** Where visits are posted. Unset: kept in D1, not posted. */
+  TELEMETRY_CHANNEL?: string
+  /** Who may open `/admin/telemetry`: emails, comma-separated */
+  TELEMETRY_ADMINS?: string
+  /** The broker client's (`hccs-hbt`), for the admin pages' sign-in */
+  OA_LOGIN_CLIENT_SECRET?: string
+  /** Signs the admin session cookie */
+  ADMIN_SESSION_SECRET?: string
 }
+
+/** The NYMTC watcher's cron (`worker/nymtc.ts`); the others are `telemetry`'s */
+const NYMTC_CRON = '0 12 * * *'
+
+/** Visits and client errors (`@open-athena/auth/public-site`): kept in D1, posted to Slack one thread per visit, and
+ *  readable at `/admin/telemetry` by `TELEMETRY_ADMINS`, signed in through login.hccs.dev. A missing secret turns off
+ *  what it affects, and never takes the site down. */
+const telemetry = (env: Env) => publicSiteTelemetry({
+  db: env.DB,
+  origin: 'https://hbt.hccs.dev',
+  secret: env.TELEMETRY_SECRET,
+  slack: { token: env.SLACK_BOT_TOKEN, channel: env.TELEMETRY_CHANNEL },
+  // Until its secrets are set, admin sign-in is off (the admin pages answer 503)
+  admin: brokerAdmin({
+    issuer: 'https://login.hccs.dev',
+    clientId: 'hccs-hbt',
+    clientSecret: env.OA_LOGIN_CLIENT_SECRET,
+    secret: env.ADMIN_SESSION_SECRET,
+    emails: (env.TELEMETRY_ADMINS ?? '').split(',').map(e => e.trim()).filter(Boolean),
+    home: '/admin/telemetry',
+  }),
+})
 
 interface OgMeta {
   title: string
@@ -340,6 +375,10 @@ async function serveScrn(request: Request, env: Env, key: string): Promise<Respo
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
+    const telemetryResponse = await telemetry(env).fetch(request, ctx)
+    if (telemetryResponse) {
+      return telemetryResponse
+    }
     const url = new URL(request.url)
     if (url.pathname.startsWith('/assets/')) {
       return serveAsset(request, env)
@@ -381,7 +420,11 @@ export default {
       .on('meta[property="og:image:alt"]', setContent(meta.imageAlt))
       .transform(response)
   },
-  async scheduled(controller, env): Promise<void> {
+  async scheduled(controller, env, ctx): Promise<void> {
+    if (controller.cron !== NYMTC_CRON) {
+      ctx.waitUntil(telemetry(env).scheduled())
+      return
+    }
     const saved = await env.HBT_BUCKET.get(WATCH_STATE_KEY)
     const { result, state } = await poll({
       slack: watchSlack(new SlackClient({ token: env.SLACK_BOT_TOKEN, channel: env.SLACK_CHANNEL_ID })),

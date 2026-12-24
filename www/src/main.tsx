@@ -1,8 +1,22 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
+import { bootSessionLog, rootErrorHandlers } from '@open-athena/auth/session-log/client'
 import './index.css'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { canonicalSearch } from './lib/canonical-search'
+
+declare global {
+  interface Window {
+    /** e2e: log this automated session (`e2e/telemetry.spec.ts`); others aren't */
+    sessionLogInTests?: boolean
+  }
+}
+
+// Visits and client errors, to the Worker's `/api/session-log` (`@open-athena/auth/public-site`): production builds only
+// (Vite's dev server proxies `/api` to production), and not automated browsers (CI's smoke tests and screenshots)
+if (import.meta.env.PROD && (!navigator.webdriver || window.sessionLogInTests)) {
+  void bootSessionLog({ build: import.meta.env.VITE_BUILD })
+}
 
 // Older links' params (`?p=hourly`, `?yr=`, `/`'s view as `?y=`) as current ones, before anything reads the URL
 {
@@ -33,7 +47,7 @@ const Page = location.pathname.startsWith('/files')
   : lazy(() => import('./App.tsx'))
 
 // Each section has its own boundary (`components/Section.tsx`); this one catches the rest (header, footer, controls)
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!, rootErrorHandlers()).render(
   <StrictMode>
     <ErrorBoundary fallback={error => (
       <div className="page-error" role="alert">

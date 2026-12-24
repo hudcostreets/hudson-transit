@@ -1,0 +1,9 @@
+name: hbt-infra
+description: Cloudflare resources for hbt (R2 bucket, telemetry D1); the Worker itself is wrangler-deployed
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+backend:
+  url: file://./state

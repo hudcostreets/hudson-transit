@@ -18,19 +18,28 @@
     "not_found_handling": "single-page-application",
     // SPA navigation routes hit the Worker for `<title>` / OG rewriting, and hashed `/assets/*` so a missing one is a
     // 404 rather than the `index.html` fallback (which production marks `immutable`; see `serveAsset`). `/scrns/*` are
-    // the README's screenshots, in R2. Other static files go to the asset server directly.
-    "run_worker_first": ["/", "/nyc", "/nyc/*", "/history", "/files", "/files/*", "/og/*", "/api/*", "/assets/*", "/scrns/*"],
+    // the README's screenshots, in R2. `/api/session-log`, `/api/activity`, `/admin/*` and `/auth/*` are telemetry's.
+    // Other static files go to the asset server directly.
+    "run_worker_first": ["/", "/nyc", "/nyc/*", "/history", "/files", "/files/*", "/og/*", "/api/*", "/assets/*", "/scrns/*", "/admin/*", "/auth/*"],
   },
   "r2_buckets": [
     { "binding": "HBT_BUCKET", "bucket_name": "hbt" },
+  ],
+  // Visits and client errors (`telemetry` in `worker/index.ts`, `@open-athena/auth/public-site`). The database is
+  // made by `infra/` (Pulumi), and `database_id` is its `telemetry_database_id` output. `pnpm db:remote` applies the
+  // migrations (`deploy:worker` runs it first); locally, `pnpm db:local` (Playwright's web server runs it too). Secrets: `TELEMETRY_SECRET`,
+  // `ADMIN_SESSION_SECRET`, `OA_LOGIN_CLIENT_SECRET` (the broker's `hccs-hbt` client) and `TELEMETRY_ADMINS`
+  // (emails, kept out of this public repo); `TELEMETRY_CHANNEL` (private #hbt-activity) is a var. Each one missing turns off only what it affects.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "hbt-telemetry", "database_id": "b21e0d5c-ec0c-496a-8236-cec7ef72e317", "migrations_dir": "node_modules/@open-athena/auth/migrations/public-site" },
   ],
   // `env.CF_VERSION_METADATA.id` versions OG-image URLs, so each deploy busts caches.
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "observability": { "enabled": true },
   // Vite is on 3847.
   "dev": { "port": 3848 },
-  // Daily check for NYMTC's 2025 report (`worker/nymtc.ts`), posting to #hbt-data-bot.
-  // `SLACK_BOT_TOKEN` is a secret: `wrangler secret put SLACK_BOT_TOKEN`.
-  "triggers": { "crons": ["0 12 * * *"] },
-  "vars": { "SLACK_CHANNEL_ID": "C0B4C1DUJGK" },
+  // Daily check for NYMTC's 2025 report (`worker/nymtc.ts`, `NYMTC_CRON`), posting to #hbt-data-bot; and every 5
+  // minutes, telemetry's posts to Slack and purge. `SLACK_BOT_TOKEN` is a secret: `wrangler secret put SLACK_BOT_TOKEN`.
+  "triggers": { "crons": ["0 12 * * *", "*/5 * * * *"] },
+  "vars": { "SLACK_CHANNEL_ID": "C0B4C1DUJGK", "TELEMETRY_CHANNEL": "C0CV00ZKZBR" },
 }

@@ -21,7 +21,7 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'], launchOptions }, grep: /@phone/ },
   ],
   webServer: process.env.BASE_URL ? undefined : {
-    command: 'pnpm og-data && pnpm build && e2e/seed-r2.sh && pnpm exec wrangler dev --port 3848',
+    command: 'pnpm og-data && pnpm build && e2e/seed-r2.sh && pnpm db:local && pnpm exec wrangler dev --port 3848 --var TELEMETRY_SECRET:e2e-only-visitor-hash-key --var TELEMETRY_CHANNEL:',
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
