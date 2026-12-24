@@ -282,6 +282,19 @@ main {
       font-size: 0.95rem;
     }
 
+    // In place of a section whose content threw (`components/Section.tsx`)
+    .section-error {
+      padding: 1.5rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      text-align: center;
+      color: var(--text-muted);
+
+      p { margin: 0 0 0.5rem; }
+      code { font-size: 0.85rem; overflow-wrap: anywhere; }
+      button { margin-left: 0.25rem; }
+    }
+
     .toggle-bar {
       display: flex;
       justify-content: center;

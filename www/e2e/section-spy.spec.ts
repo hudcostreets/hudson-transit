@@ -17,7 +17,7 @@ const placement = (page: Page, id: string) => page.evaluate(id => {
 }, id)
 
 /** Each page's last section sits at the bottom (the page ends before it can park); the rest park. */
-const LAST = new Set(Object.values(PAGE_SECTIONS).map(ss => ss.at(-1)?.id))
+const LAST = new Set<string | undefined>(Object.values(PAGE_SECTIONS).map(ss => ss.at(-1)?.id))
 
 async function expectLanded(page: Page, id: string) {
   await expect.poll(() => placement(page, id), { timeout: 20_000 }).toBe(LAST.has(id) ? 'bottom' : 'parked')

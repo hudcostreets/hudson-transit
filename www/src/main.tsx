@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { canonicalSearch } from './lib/canonical-search'
 
 // Older links' params (`?p=hourly`, `?yr=`, `/`'s view as `?y=`) as current ones, before anything reads the URL
@@ -31,10 +32,18 @@ const Page = location.pathname.startsWith('/files')
   ? lazy(() => import('./FilesPage.tsx'))
   : lazy(() => import('./App.tsx'))
 
+// Each section has its own boundary (`components/Section.tsx`); this one catches the rest (header, footer, controls)
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Suspense>
-      <Page />
-    </Suspense>
+    <ErrorBoundary fallback={error => (
+      <div className="page-error" role="alert">
+        <p>This page couldn&rsquo;t be drawn. <a href={location.href}>Reload</a></p>
+        <code>{error.message}</code>
+      </div>
+    )}>
+      <Suspense>
+        <Page />
+      </Suspense>
+    </ErrorBoundary>
   </StrictMode>,
 )

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
 import { type ControlStyle, toggleControlStyle, useControlStyle } from './lib/control-style'
 import { SectorIcon } from './components/control-icons'
@@ -30,9 +31,11 @@ import HistoryChart from './components/HistoryChart'
 import JobsChart from './components/JobsChart'
 import CrowdingChart from './components/CrowdingChart'
 import ReverseChart from './components/ReverseChart'
+import { Section } from './components/Section'
 import { SectionSpy } from './components/SectionSpy'
 import { SiteActions, SiteHeader } from './components/SiteNav'
 import { PAGES, pageOf } from './lib/pages'
+import { PAGE_SECTIONS, type SectionId } from './lib/sections'
 import { SDTooltipRenderer } from './components/Tooltip'
 import './App.scss'
 
@@ -92,6 +95,25 @@ const baseActions: SpeedDialAction[] = [
 const page = pageOf(location.pathname)
 const clean = new URLSearchParams(location.search).has('clean')
 
+/** What each section draws, in the order `PAGE_SECTIONS` (`lib/sections.ts`) lists them. `/` shows the NJ-only
+ *  headline charts, `/nyc` the all-sector views, and `/history` the long-run series (Appendix I). The bubble and flow
+ *  map are NJ-only by data construction (`crossings.json` is the NJ sector); the NYC views draw from
+ *  `hourly` / `vehicles` / `peak`, which span all sectors. */
+const SECTION_CONTENT: Record<SectionId, () => ReactNode> = {
+  map: () => <GeoSankey data={crossings} clean={clean} />,
+  chart: () => <UnifiedChart data={crossings} clean={clean} />,
+  'nyc-bubble': () => <NycBubbleChart appendixIii={appendixIii} vehicles={vehicles} />,
+  'nyc-flow-map': () => <NycFlowMap vehicles={vehicles} buses={buses} detail={appendixIiiDetail} appendixIii={appendixIii} />,
+  hourly: () => <HourlyChart data={hourly} />,
+  'mode-share': () => <ModeShareChart data={hourly} />,
+  sectors: () => <SectorChart data={vehicles} />,
+  peak: () => <PeakChart data={peak} />,
+  history: () => <HistoryChart data={history} />,
+  jobs: () => <JobsChart data={employment} hourly={hourly} />,
+  reverse: () => <ReverseChart data={reverse} employment={employment} />,
+  crowding: () => <CrowdingChart data={crowding} />,
+}
+
 function App() {
   const style = useControlStyle()
   const to: ControlStyle = style === 'icons' ? 'text' : 'icons'
@@ -106,58 +128,9 @@ function App() {
       <div className="app">
         {!clean && <SiteHeader page={page} />}
         <main>
-          {/* `/` shows the NJ-only headline charts; `/nyc` shows the
-              all-sector views; `/history` the long-run series (Appendix I).
-              The bubble + flow map are NJ-only by data construction
-              (`crossings.json` is NJ sector); the NYC views draw from
-              `hourly`/`vehicles`/`peak` which span all sectors. */}
-          {page === 'index' && <>
-            <section id="map">
-              <GeoSankey data={crossings} clean={clean} />
-            </section>
-            <section id="chart">
-              <UnifiedChart data={crossings} clean={clean} />
-            </section>
-          </>}
-          {page === 'nyc' && <>
-            <section id="nyc-bubble">
-              <NycBubbleChart appendixIii={appendixIii} vehicles={vehicles} />
-            </section>
-            <section id="nyc-flow-map">
-              <NycFlowMap
-                vehicles={vehicles}
-                buses={buses}
-                detail={appendixIiiDetail}
-                appendixIii={appendixIii}
-              />
-            </section>
-            <section id="hourly">
-              <HourlyChart data={hourly} />
-            </section>
-            <section id="mode-share">
-              <ModeShareChart data={hourly} />
-            </section>
-            <section id="sectors">
-              <SectorChart data={vehicles} />
-            </section>
-            <section id="peak">
-              <PeakChart data={peak} />
-            </section>
-          </>}
-          {page === 'history' && <>
-            <section id="history">
-              <HistoryChart data={history} />
-            </section>
-            <section id="jobs">
-              <JobsChart data={employment} hourly={hourly} />
-            </section>
-            <section id="reverse">
-              <ReverseChart data={reverse} employment={employment} />
-            </section>
-            <section id="crowding">
-              <CrowdingChart data={crowding} />
-            </section>
-          </>}
+          {PAGE_SECTIONS[page].map(section => (
+            <Section key={section.id} section={section}>{SECTION_CONTENT[section.id]()}</Section>
+          ))}
         </main>
         <footer>
           <nav className="pages">

@@ -8,14 +8,14 @@ import type { Page } from './pages'
 
 export const SECTION_KEY = 'p'
 
-export interface Section {
-  id: string
+export interface Section<Id extends string = string> {
+  id: Id
   /** In `?p=`; unique across pages, so one table decodes any page's. */
   code: string
   title: string
 }
 
-export const PAGE_SECTIONS: Record<Page, readonly Section[]> = {
+const SECTIONS_OF = {
   index: [
     { id: 'map', code: 'm', title: 'NJ→NY crossings, mapped' },
     { id: 'chart', code: 'c', title: 'NJ→NY crossings by mode and year' },
@@ -35,10 +35,15 @@ export const PAGE_SECTIONS: Record<Page, readonly Section[]> = {
     { id: 'crowding', code: 'r', title: 'Room per rider' },
   ],
   files: [],
-}
+} as const satisfies Record<Page, readonly Section[]>
+
+/** Every page's section ids: `App`'s table of what each section draws is keyed by them, so it can't miss one. */
+export type SectionId = (typeof SECTIONS_OF)[Page][number]['id']
+
+export const PAGE_SECTIONS: Record<Page, readonly Section<SectionId>[]> = SECTIONS_OF
 
 const SECTIONS = Object.values(PAGE_SECTIONS).flat()
-const BY_ID = new Map(SECTIONS.map(s => [s.id, s]))
+const BY_ID = new Map<string, Section>(SECTIONS.map(s => [s.id, s]))
 const BY_CODE = new Map(SECTIONS.map(s => [s.code, s]))
 
 /** A page's section ids, for the spy (one array per page, so it binds once). */

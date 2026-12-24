@@ -15,3 +15,16 @@ body {
 [data-section-target]:focus {
   outline: none;
 }
+
+/* In place of the page, when something outside a section throws (`main.tsx`); `App.scss` may not have loaded */
+.page-error {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+.page-error code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
