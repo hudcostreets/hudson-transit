@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
+    "@open-athena/thrds": "github:Open-Athena/thrds#245b7804df65a733f16f7f24b1a24c05c9c3c3dc",
     "@rdub/file-tree": "https://github.com/runsascoded/file-tree#e3bd406b374cb0ccc0c145c99c0e7f075aedfcab",
     "geo-sankey": "https://github.com/runsascoded/geo-sankey#3af38f772fd03a5455a24f222d90a66e52f93f52",
     "hyparquet": "^1.35.3",

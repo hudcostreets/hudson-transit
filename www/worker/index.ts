@@ -26,7 +26,8 @@ import { canonicalSearch } from '../src/lib/canonical-search'
 import { pageOf } from '../src/lib/pages'
 import { pageSection, SECTION_KEY, type Section } from '../src/lib/sections'
 import { timeParam } from '../src/lib/time-period'
-import { fetchNymtcPage, poll, slackCall } from './nymtc'
+import { SlackClient } from '@open-athena/thrds'
+import { fetchNymtcPage, NEW_WATCH, poll, WATCH_STATE_KEY, watchSlack, type WatchState } from './nymtc'
 
 interface Env {
   ASSETS: Fetcher
@@ -381,12 +382,14 @@ export default {
       .transform(response)
   },
   async scheduled(controller, env): Promise<void> {
-    const result = await poll({
-      slack: slackCall(env.SLACK_BOT_TOKEN),
-      channel: env.SLACK_CHANNEL_ID,
+    const saved = await env.HBT_BUCKET.get(WATCH_STATE_KEY)
+    const { result, state } = await poll({
+      slack: watchSlack(new SlackClient({ token: env.SLACK_BOT_TOKEN, channel: env.SLACK_CHANNEL_ID })),
+      state: saved ? await saved.json<WatchState>() : NEW_WATCH,
       fetchPage: () => fetchNymtcPage(),
       now: new Date(controller.scheduledTime),
     })
+    await env.HBT_BUCKET.put(WATCH_STATE_KEY, JSON.stringify(state), { httpMetadata: { contentType: 'application/json' } })
     console.log('nymtc poll', JSON.stringify(result))
   },
 } satisfies ExportedHandler<Env>
