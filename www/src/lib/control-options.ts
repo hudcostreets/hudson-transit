@@ -7,12 +7,12 @@ import type { Direction, TimePeriod } from './types'
 
 /** Entering / leaving; `labels` for e.g. "NJ→NY". */
 export function dirOptions(
-  tooltips: Record<Direction, string>,
+  tips: Record<Direction, string>,
   labels: Record<Direction, string> = { entering: 'Entering', leaving: 'Leaving' },
 ): ToggleOption<Direction>[] {
   return [
-    { value: 'entering', label: labels.entering, icon: h(EnterIcon), tooltip: tooltips.entering },
-    { value: 'leaving', label: labels.leaving, icon: h(LeaveIcon), tooltip: tooltips.leaving },
+    { value: 'entering', label: labels.entering, icon: h(EnterIcon), tip: tips.entering },
+    { value: 'leaving', label: labels.leaving, icon: h(LeaveIcon), tip: tips.leaving },
   ]
 }
 

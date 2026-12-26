@@ -20,8 +20,8 @@ import { HISTORY_PARAMS } from '../lib/param-docs'
 const MODES: PlotMode[] = ['stack', 'group', 'lines']
 
 const BREAKDOWN_OPTIONS: ToggleOption<Breakdown>[] = [
-  { value: 'mode', ...MODE_OPTION, tooltip: 'By how they traveled' },
-  { value: 'sector', ...SECTOR_OPTION, tooltip: 'By the sector they left through' },
+  { value: 'mode', ...MODE_OPTION, tip: 'By how they traveled' },
+  { value: 'sector', ...SECTOR_OPTION, tip: 'By the sector they left through' },
 ]
 
 interface Series {

@@ -21,9 +21,9 @@ type By = 'mode' | 'sector' | 'vehicles'
 const byParam = codeParam<By>('mode', [['mode', 'm'], ['sector', 's'], ['vehicles', 'v']])
 
 const BY_OPTIONS: ToggleOption<By>[] = [
-  { value: 'mode', ...MODE_OPTION, tooltip: 'People entering, by how they traveled' },
-  { value: 'sector', ...SECTOR_OPTION, tooltip: 'People entering, by where they came from' },
-  { value: 'vehicles', ...VEHICLES_OPTION, tooltip: 'Autos, taxis, vans and trucks entering, by sector' },
+  { value: 'mode', ...MODE_OPTION, tip: 'People entering, by how they traveled' },
+  { value: 'sector', ...SECTOR_OPTION, tip: 'People entering, by where they came from' },
+  { value: 'vehicles', ...VEHICLES_OPTION, tip: 'Autos, taxis, vans and trucks entering, by sector' },
 ]
 
 interface Series {

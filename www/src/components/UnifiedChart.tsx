@@ -48,7 +48,7 @@ const schemeParam = codeParam<SchemeName>('Semantic', [
   ['Semantic', 's'], ['Tyler', 't'], ['Plotly', 'p'],
 ])
 const SCHEME_OPTIONS: ToggleOption<SchemeName>[] =
-  COLOR_SCHEMES.map(s => ({ value: s.name as SchemeName, label: s.name, icon: <SchemeSwatch scheme={s} />, tooltip: `${s.name} colors` }))
+  COLOR_SCHEMES.map(s => ({ value: s.name as SchemeName, label: s.name, icon: <SchemeSwatch scheme={s} />, tip: `${s.name} colors` }))
 // ?A (valueless) hides annotations; default: on (omitted)
 const annParam: Param<boolean> = {
   encode: (v) => v ? undefined : '',
@@ -56,17 +56,17 @@ const annParam: Param<boolean> = {
 }
 
 const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
-  { value: 'scatter', label: 'Bubbles', icon: <BubbleIcon />, tooltip: 'Bubble chart' },
-  { value: 'bar', label: '#', tooltip: 'Grouped bars' },
-  { value: 'pct', label: '%', tooltip: 'Stacked %' },
-  { value: 'recovery', label: "vs.\u2009'19", icon: <RecoveryIcon />, tooltip: 'Recovery vs. 2019' },
+  { value: 'scatter', label: 'Bubbles', icon: <BubbleIcon />, tip: 'Bubble chart' },
+  { value: 'bar', label: '#', tip: 'Grouped bars' },
+  { value: 'pct', label: '%', tip: 'Stacked %' },
+  { value: 'recovery', label: "vs.\u2009'19", icon: <RecoveryIcon />, tip: 'Recovery vs. 2019' },
 ]
 
 
 
 const GRAN_OPTIONS: ToggleOption<Granularity>[] = [
-  { value: 'crossing', label: 'crossing', icon: <CrossingIcon />, tooltip: 'By crossing' },
-  { value: 'mode', label: 'mode', icon: <ModeIcon />, tooltip: 'By mode' },
+  { value: 'crossing', label: 'crossing', icon: <CrossingIcon />, tip: 'By crossing' },
+  { value: 'mode', label: 'mode', icon: <ModeIcon />, tip: 'By mode' },
 ]
 
 /** Bottom legend: horizontal, 2 rows via tracegroupgap */
@@ -412,7 +412,7 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
             <ToggleButton
               active={showAnnotations}
               onClick={() => setShowAnnotations(!showAnnotations)}
-              tooltip={showAnnotations ? 'Hide annotations' : 'Show annotations'}
+              tip={showAnnotations ? 'Hide annotations' : 'Show annotations'}
             >
               {'\u{1F4DD}'}
             </ToggleButton>

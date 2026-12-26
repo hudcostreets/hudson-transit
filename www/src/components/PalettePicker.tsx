@@ -44,7 +44,7 @@ export default function PalettePicker<V extends string>({ options, value, onChan
                 onClick={() => { onChange(opt.value); setOpen(false) }}
               >
                 {opt.label}
-                <span className="palette-option-name">{opt.tooltip ?? opt.value}</span>
+                <span className="palette-option-name">{opt.tip ?? opt.value}</span>
               </button>
             ))}
           </div>

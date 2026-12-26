@@ -94,8 +94,8 @@ const subwayParam = codeParam<SubwayGrouping>('merged', [
   ['merged', 'm'], ['split', 's'],
 ])
 const SUBWAY_OPTIONS: ToggleOption<SubwayGrouping>[] = [
-  { value: 'merged', label: 'merged', icon: <MergedIcon />, tooltip: 'Merge 60th-St express+local pairs into one ribbon per trunk' },
-  { value: 'split', label: 'split', icon: <SplitIcon />, tooltip: 'Show each express/local pair as a separate ribbon' },
+  { value: 'merged', label: 'merged', icon: <MergedIcon />, tip: 'Merge 60th-St express+local pairs into one ribbon per trunk' },
+  { value: 'split', label: 'split', icon: <SplitIcon />, tip: 'Show each express/local pair as a separate ribbon' },
 ]
 
 type Props = {

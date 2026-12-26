@@ -43,3 +43,10 @@ The text tables (`MODE_TEXT`, `MODE_TIPS`, `LABEL_TEXT`, `LABEL_TIPS`, `LABEL_OF
 - Every plot's toggles look and behave as before: the same icons, text in text mode, tips, and disabled label options with their reasons.
 - `PlotToggles.tsx` has no text tables or icon drawings of its own, except for the legend switch's use of pltly's.
 - `pnpm build` and hbt's e2e tests pass.
+
+## What landed
+
+- `pltly` pinned to dist `ed6fa51`; `PlotToggles.tsx` builds every toggle's options with `modeToggleOptions`, `valueToggleOptions`, `labelToggleOptions` and `legendModeToggleOptions`. Its text tables and `LabelIcon` are gone; the legend switch uses pltly's `LEGEND_TEXT` / `LEGEND_TIPS`.
+- `ToggleOption.tooltip` is `tip`, in `Toggle.tsx` and every option that set it (`NycFlowMap`, `ReverseChart`, `UnifiedChart`, `CrowdingChart`, `HistoryChart`, `PalettePicker`'s list, `timeOptions`, and `dirOptions`, whose `tooltips` argument is `tips`). `ToggleButton`'s `tooltip` prop is `tip` too, so one name means one thing.
+- pltly's `LabelIcon` has no `series-icon` class (nor does its `SeriesIcon`), so `Toggle.scss` drops `.series-icon` from its `display: block` rule; the icon is a flex item in its button either way.
+- Checked in Chrome on `/history` (the reverse-commute chart) and `/`: the same icons, and in text mode the same words; in Lines mode Inside and Above are disabled, their tip saying "lines have no value labels"; `ToggleButton`'s tip ("Hide annotations") and the palette list ("Semantic colors", …) show. `pnpm build`, 36 unit tests and 146 e2e tests pass.

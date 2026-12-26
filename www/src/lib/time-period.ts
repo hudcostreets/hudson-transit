@@ -11,11 +11,11 @@ export function timeWindow(t: TimePeriod, direction: Direction): string {
   return direction === 'entering' ? '7-10am' : '4-7pm'
 }
 
-/** The 1hr / 3hr / day toggle; each button's tooltip gives its window. */
-export function timeOptions(direction: Direction): { value: TimePeriod, label: string, tooltip: string }[] {
+/** The 1hr / 3hr / day toggle; each button's tip gives its window. */
+export function timeOptions(direction: Direction): { value: TimePeriod, label: string, tip: string }[] {
   return [
-    { value: 'peak_1hr', label: '1hr', tooltip: `Peak hour: ${timeWindow('peak_1hr', direction)}` },
-    { value: 'peak_period', label: '3hr', tooltip: `Peak period: ${timeWindow('peak_period', direction)}` },
-    { value: '24hr', label: 'day', tooltip: 'All 24 hours' },
+    { value: 'peak_1hr', label: '1hr', tip: `Peak hour: ${timeWindow('peak_1hr', direction)}` },
+    { value: 'peak_period', label: '3hr', tip: `Peak period: ${timeWindow('peak_period', direction)}` },
+    { value: '24hr', label: 'day', tip: 'All 24 hours' },
   ]
 }

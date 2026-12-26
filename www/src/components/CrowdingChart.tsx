@@ -79,8 +79,8 @@ const modesParam = codesParam<ModeKey>(MODES, { subway: 's', rail: 'r', bus: 'b'
 const groupByParam = codeParam<GroupBy>('sector', [['sector', 's'], ['mode', 'm']])
 
 const GROUP_OPTIONS: ToggleOption<GroupBy>[] = [
-  { value: 'sector', ...SECTOR_OPTION, tooltip: 'Color by sector. A sector\'s modes merge into its overall average when all of them are shown.' },
-  { value: 'mode', ...MODE_OPTION, tooltip: 'Color by mode, one line per sector and mode' },
+  { value: 'sector', ...SECTOR_OPTION, tip: 'Color by sector. A sector\'s modes merge into its overall average when all of them are shown.' },
+  { value: 'mode', ...MODE_OPTION, tip: 'Color by mode, one line per sector and mode' },
 ]
 const SECTOR_ITEMS: FilterItem<SectorKey>[] = SECTORS.map(s => ({ value: s, label: SECTOR_INFO[s].label, color: SECTOR_INFO[s].color }))
 const MODE_ITEMS: FilterItem<ModeKey>[] = MODES.map(m => ({ value: m, label: MODE_INFO[m].label, color: MODE_INFO[m].color }))
@@ -90,15 +90,15 @@ const OUTLIER_YEARS = [2020]
 
 type Scale = 'break' | 'clip'
 const SCALE_OPTIONS: ToggleOption<Scale>[] = [
-  { value: 'break', label: 'Axis break', icon: <BreakIcon />, tooltip: '2020 in a panel above a break in the y-axis, at the same scale as the other years' },
-  { value: 'clip', label: 'Clip 2020', icon: <ClipIcon />, tooltip: 'Fit the y-axis to the other years; 2020 runs off the top' },
+  { value: 'break', label: 'Axis break', icon: <BreakIcon />, tip: '2020 in a panel above a break in the y-axis, at the same scale as the other years' },
+  { value: 'clip', label: 'Clip 2020', icon: <ClipIcon />, tip: 'Fit the y-axis to the other years; 2020 runs off the top' },
 ]
 const scaleParam = codeParam<Scale>('break', [['break', 'b'], ['clip', 'c']])
 
 type YRange = 'fit' | 'zero'
 const Y_RANGE_OPTIONS: ToggleOption<YRange>[] = [
-  { value: 'fit', label: 'Fit', icon: <FitIcon />, tooltip: 'Fit the y-axis to the data' },
-  { value: 'zero', label: 'From 0', icon: <ZeroIcon />, tooltip: 'Start the y-axis at 0, so heights compare as ratios' },
+  { value: 'fit', label: 'Fit', icon: <FitIcon />, tip: 'Fit the y-axis to the data' },
+  { value: 'zero', label: 'From 0', icon: <ZeroIcon />, tip: 'Start the y-axis at 0, so heights compare as ratios' },
 ]
 const yRangeParam = codeParam<YRange>('fit', [['fit', 'f'], ['zero', '0']])
 

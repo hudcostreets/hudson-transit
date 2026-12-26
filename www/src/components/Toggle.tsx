@@ -7,10 +7,11 @@ export interface ToggleOption<V extends string = string> {
   value: V
   /** Shown when buttons are set to text, or when there's no `icon`. */
   label: ReactNode
-  /** Shown when buttons are set to icons (the default); the tooltip, or else the label, names it. */
+  /** Shown when buttons are set to icons (the default); the tip, or else the label, names it. */
   icon?: ReactNode
-  tooltip?: string
-  /** Shown, but can't be picked (its tooltip says why). */
+  /** Shown on hover. Default: the label, while the icon shows. */
+  tip?: string
+  /** Shown, but can't be picked (its tip says why). */
   disabled?: boolean
 }
 
@@ -38,7 +39,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   const { getReferenceProps, getFloatingProps } = useInteractions([hover])
   const icon = useControlStyle() === 'icons' ? opt.icon : undefined
   const text = typeof opt.label === 'string' ? opt.label : undefined
-  const tooltip = opt.tooltip ?? (icon ? text : undefined)
+  const tip = opt.tip ?? (icon ? text : undefined)
 
   return (
     <>
@@ -46,14 +47,14 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
         ref={setReference}
         className={[active && 'active', opt.disabled && 'disabled', (icon || text === undefined) && 'icon'].filter(Boolean).join(' ')}
         onClick={opt.disabled ? undefined : onClick}
-        aria-label={icon || text === undefined ? text ?? opt.tooltip : undefined}
+        aria-label={icon || text === undefined ? text ?? opt.tip : undefined}
         aria-pressed={active}
         aria-disabled={opt.disabled || undefined}
         {...getReferenceProps()}
       >
         {icon ?? opt.label}
       </button>
-      {tooltip && open && (
+      {tip && open && (
         <FloatingPortal>
           <div
             ref={setFloating}
@@ -61,7 +62,7 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
             style={floatingStyles}
             {...getFloatingProps()}
           >
-            {tooltip}
+            {tip}
           </div>
         </FloatingPortal>
       )}
@@ -69,11 +70,11 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   )
 }
 
-/** Standalone toggle button with active/inactive state + tooltip */
-export function ToggleButton({ active, onClick, tooltip, children }: {
+/** Standalone toggle button with active/inactive state + tip */
+export function ToggleButton({ active, onClick, tip, children }: {
   active: boolean
   onClick: () => void
-  tooltip?: string
+  tip?: string
   children: ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -96,7 +97,7 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
       >
         {children}
       </button>
-      {tooltip && open && (
+      {tip && open && (
         <FloatingPortal>
           <div
             ref={setFloating}
@@ -104,7 +105,7 @@ export function ToggleButton({ active, onClick, tooltip, children }: {
             style={floatingStyles}
             {...getFloatingProps()}
           >
-            {tooltip}
+            {tip}
           </div>
         </FloatingPortal>
       )}
