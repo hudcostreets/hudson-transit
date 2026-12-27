@@ -1315,11 +1315,13 @@ function GeoSankeyInner({ data, clean = false }: Props) {
       </div>
       {!clean && <div className="controls" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: '0.5rem' }}>
         <Toggle
+          aria-label="Direction"
           options={NJ_DIR_OPTIONS}
           value={direction}
           onChange={v => setDirection(v as Direction)}
         />
         <Toggle
+          aria-label="Time of day"
           options={timeToggleOptions(direction)}
           value={timePeriod}
           onChange={v => setTimePeriod(v as TimePeriod)}

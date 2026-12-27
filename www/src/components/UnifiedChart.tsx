@@ -404,18 +404,18 @@ export default function UnifiedChart({ data, clean = false }: { data: CrossingRe
       )}
       {!clean && (
         <div className="toggle-bar">
-          <Toggle options={VIEW_OPTIONS} value={view} onChange={setView} />
-          <Toggle options={NJ_DIR_OPTIONS} value={direction} onChange={setDirection} />
-          <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
-          <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
+          <Toggle aria-label="View" options={VIEW_OPTIONS} value={view} onChange={setView} />
+          <Toggle aria-label="Direction" options={NJ_DIR_OPTIONS} value={direction} onChange={setDirection} />
+          <Toggle aria-label="Time of day" options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+          <Toggle aria-label="Group by" options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
           {view === 'scatter' && canonical && (
             <ToggleButton
-              active={showAnnotations}
-              onClick={() => setShowAnnotations(!showAnnotations)}
+              label="Annotations"
+              icon={'\u{1F4DD}'}
               tip={showAnnotations ? 'Hide annotations' : 'Show annotations'}
-            >
-              {'\u{1F4DD}'}
-            </ToggleButton>
+              pressed={showAnnotations}
+              onChange={setShowAnnotations}
+            />
           )}
           <PalettePicker options={SCHEME_OPTIONS} value={schemeName} onChange={setSchemeName} />
         </div>

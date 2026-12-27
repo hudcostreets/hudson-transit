@@ -217,7 +217,7 @@ export default function HistoryChart({ data }: { data: HistoryRecord[] }) {
       </div>
       <div className="chart-controls">
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'stack'} />
-        <Toggle options={BY_OPTIONS} value={by} onChange={setBy} />
+        <Toggle aria-label="Group by" options={BY_OPTIONS} value={by} onChange={setBy} />
         <ValueToggle value={units} onChange={setUnits} pctOf="each year's total" />
         <label className="slider-control">
           <span>Gap years</span>

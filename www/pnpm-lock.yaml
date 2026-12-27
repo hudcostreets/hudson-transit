@@ -50,6 +50,9 @@ importers:
       tk-multi-select:
         specifier: github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-multi-select
         version: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      tk-toggle:
+        specifier: github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-toggle
+        version: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-toggle(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       tk-tooltip:
         specifier: github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-tooltip
         version: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-tooltip(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -2924,6 +2927,13 @@ packages:
 
   tk-multi-select@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select:
     resolution: {path: /js/packages/tk-multi-select, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0}
+    version: 0.0.0
+    peerDependencies:
+      react: ^18.2.0 || ^19.0.0
+      react-dom: ^18.2.0 || ^19.0.0
+
+  tk-toggle@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-toggle:
+    resolution: {path: /js/packages/tk-toggle, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0}
     version: 0.0.0
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
@@ -5969,6 +5979,11 @@ snapshots:
   tk-multi-select@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+
+  tk-toggle@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-toggle(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+    dependencies:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 

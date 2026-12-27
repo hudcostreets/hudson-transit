@@ -29,17 +29,17 @@ test.describe('Flow maps', () => {
   test('/: the map\'s own toggles change its subtitle @phone', async ({ page }) => {
     await page.goto('/')
     const map = page.locator('section#map')
-    await map.getByRole('button', { name: 'NY→NJ', exact: true }).click()
+    await map.getByRole('radio', { name: 'NY→NJ', exact: true }).click()
     await expect(subtitle(page, 'map')).toHaveText('NY→NJ, 5-6pm, 2024')
-    await map.getByRole('button', { name: 'day', exact: true }).click()
+    await map.getByRole('radio', { name: 'day', exact: true }).click()
     await expect(subtitle(page, 'map')).toHaveText('NY→NJ, 24hr, 2024')
   })
 
   test('/nyc: the flow map\'s toggles change its subtitle @phone', async ({ page }) => {
     await page.goto('/nyc')
     const map = page.locator('section#nyc-flow-map')
-    await map.getByRole('button', { name: 'Leaving', exact: true }).click()
-    await map.getByRole('button', { name: '3hr', exact: true }).click()
+    await map.getByRole('radio', { name: 'Leaving', exact: true }).click()
+    await map.getByRole('radio', { name: '3hr', exact: true }).click()
     await expect(subtitle(page, 'nyc-flow-map')).toHaveText('Leaving CBD, 4-7pm, 1.00M total · 2024')
   })
 })

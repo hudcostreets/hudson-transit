@@ -39,6 +39,16 @@
   --tk-ms-filtered: var(--toggle-active-bg);
   --tk-ms-font-size: 0.85rem;
   --tk-ms-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --tk-tg-bg: var(--toggle-bg);
+  --tk-tg-fg: var(--toggle-text);
+  --tk-tg-hover-bg: var(--toggle-hover);
+  --tk-tg-on-bg: var(--toggle-active-bg);
+  --tk-tg-on-fg: var(--toggle-active-text);
+  --tk-tg-border: var(--toggle-border);
+  --tk-tg-font-size: 0.85rem;
+  --tk-tg-padding: 0.3rem 0.5rem;
+  --tk-tg-icon-padding: 0.3rem 0.45rem;
+  --tk-tg-disabled-opacity: 0.35;
   // use-kbd (SpeedDial, Omnibar, etc.) dark theme
   --kbd-bg: #1a1a2e;
   --kbd-bg-secondary: #16213e;
@@ -227,6 +237,10 @@ body {
   margin-top: 8px;
 }
 
+// `tk-toggle`'s rows: their bottom margin, and each option at least as wide as tall
+.tk-tg { margin-bottom: 0.5rem; }
+.tk-tg-option { min-width: 2rem; transition: background 0.15s, color 0.15s; }
+
 // `tk-multi-select`'s button: brighter text while the selection differs from the default
 .tk-ms-button {
   margin-bottom: 0.5rem;
@@ -238,13 +252,6 @@ body {
   align-self: center;
   align-items: center;
   gap: 6px;
-}
-
-.play-button {
-  display: flex;
-  align-items: center;
-  padding: 0.3rem 0.4rem;
-  .ctl-icon { display: block; }
 }
 
 .slider-control {

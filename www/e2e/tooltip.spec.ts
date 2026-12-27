@@ -4,12 +4,14 @@ import { test, expect, type Page } from './fixtures'
  *  theme's colors. Mostly on `/history`, which has no maps to draw in software WebGL. */
 
 const reverse = (page: Page) => page.locator('section#reverse')
-const bySector = (page: Page) => reverse(page).getByRole('button', { name: 'By sector', exact: true })
+const bySector = (page: Page) => reverse(page).getByRole('radio', { name: 'By sector', exact: true })
+/** A toggle option's `<label>`, which the radio lies invisibly over, and which takes its tip */
+const label = (page: Page) => bySector(page).locator('..')
 const tip = (page: Page) => page.getByRole('tooltip')
 
 /** The tip's background, text and border colors, opened by hovering the "By sector" icon. */
 async function tipColors(page: Page) {
-  await bySector(page).hover()
+  await label(page).hover()
   await expect(tip(page)).toHaveText('By the sector they left through')
   const colors = await tip(page).evaluate(t => { const s = getComputedStyle(t); return [s.backgroundColor, s.color, s.borderTopColor] })
   await page.mouse.move(0, 0)
@@ -20,10 +22,10 @@ async function tipColors(page: Page) {
 test.describe('Tips', () => {
   test('an icon\'s tip names it on hover, describes it, and goes when the pointer leaves', async ({ page, errors }) => {
     await page.goto('/history')
-    await bySector(page).hover()
+    await label(page).hover()
     await expect(tip(page)).toHaveText('By the sector they left through')
     const id = await tip(page).getAttribute('id')
-    await expect(bySector(page)).toHaveAttribute('aria-describedby', id!)
+    await expect(label(page)).toHaveAttribute('aria-describedby', id!)
     await page.mouse.move(0, 0)
     await expect(tip(page)).toHaveCount(0)
     expect(errors).toEqual([])

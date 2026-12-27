@@ -277,9 +277,9 @@ export default function NycBubbleChart({ appendixIii, vehicles }: Props) {
         />
       )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 8 }}>
-        <Toggle options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
-        <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle aria-label="Group by" options={GRAN_OPTIONS} value={granularity} onChange={setGranularity} />
+        <Toggle aria-label="Direction" options={DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle aria-label="Time of day" options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
       </div>
     </div>
   )

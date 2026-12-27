@@ -1,21 +1,19 @@
 import { PauseIcon, PlayIcon } from './control-icons'
-import { Tooltip } from './Tooltip'
+import { ToggleButton } from './Toggle'
 import type { YearPlayer } from '../lib/year-player'
 
-/** ▶ / ⏸ for a year control (`useYearPlayer`). */
+/** ▶ / ⏸ for a year control (`useYearPlayer`). An icon whatever the site's icons/text setting: ▶ and ⏸ need no words,
+ *  and its width stays put as it plays and pauses. */
 export function PlayButton({ player: { playing, toggle } }: { player: YearPlayer }) {
   const label = playing ? 'Pause' : 'Play through the years'
   return (
-    <Tooltip content={`${label} (y)`}>
-      <button
-        type="button"
-        className={`toggle-standalone play-button${playing ? ' active' : ''}`}
-        aria-label={label}
-        aria-pressed={playing}
-        onClick={toggle}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-      </button>
-    </Tooltip>
+    <ToggleButton
+      label={label}
+      icon={playing ? <PauseIcon /> : <PlayIcon />}
+      show="icons"
+      tip={`${label} (y)`}
+      pressed={playing}
+      onChange={toggle}
+    />
   )
 }

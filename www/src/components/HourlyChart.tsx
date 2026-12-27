@@ -87,8 +87,8 @@ export default function HourlyChart({ data }: { data: HourlyRecord[] }) {
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each hour's total" />
         <LabelToggle options={labelOptions} value={shownLabels} onChange={setLabels} />
-        <Toggle options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
-        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle aria-label="Group by" options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
+        <Toggle aria-label="Direction" options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <YearSlider years={years} value={year} onChange={setYear} />
       </div>
     </div>

@@ -118,7 +118,7 @@ export default function ReverseChart({ data, employment }: { data: ReverseRecord
         <Plot soloMode={legendMode === 'solo' ? 'hide' : 'fade'} fadeOpacity={FADE_OPACITY} data={traces} layout={layout} style={{ height: margin.t + plotHeight + marginB }} />
       </div>
       <div className="chart-controls">
-        <Toggle options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
+        <Toggle aria-label="Group by" options={BREAKDOWN_OPTIONS} value={breakdown} onChange={setBreakdown} />
         <ModeToggle modes={MODES} value={mode} onChange={setMode} />
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />

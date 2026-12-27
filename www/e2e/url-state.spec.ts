@@ -67,23 +67,23 @@ const TOGGLES: Record<string, [string, string, string, string][]> = {
   ],
 }
 
-const button = (page: Page, section: string, name: string) =>
-  page.locator(`section#${section}`).getByRole('button', { name, exact: true })
+const radio = (page: Page, section: string, name: string) =>
+  page.locator(`section#${section}`).getByRole('radio', { name, exact: true })
 
 test.describe('URL state', () => {
   for (const [path, toggles] of Object.entries(TOGGLES)) {
     for (const [section, name, key, value] of toggles) {
       test(`${path} #${section} “${name}” sets ?${key}=${value}, and a reload keeps it`, async ({ page }) => {
         await page.goto(path)
-        const btn = button(page, section, name)
-        await expect(btn).toHaveAttribute('aria-pressed', 'false')
+        const btn = radio(page, section, name)
+        await expect(btn).not.toBeChecked()
         const entries = await page.evaluate(() => history.length)
         await btn.click()
         await expect.poll(() => params(page)).toEqual({ [key]: value })
-        await expect(btn).toHaveAttribute('aria-pressed', 'true')
+        await expect(btn).toBeChecked()
         expect(await page.evaluate(() => history.length)).toBe(entries)
         await page.reload()
-        await expect(button(page, section, name)).toHaveAttribute('aria-pressed', 'true')
+        await expect(radio(page, section, name)).toBeChecked()
         expect(params(page)).toEqual({ [key]: value })
       })
     }
@@ -91,8 +91,8 @@ test.describe('URL state', () => {
 
   test('an unknown value shows the default', async ({ page }) => {
     await page.goto('/nyc?hd=zzz&hb=s')
-    await expect(button(page, 'hourly', 'Entering')).toHaveAttribute('aria-pressed', 'true')
-    await expect(button(page, 'hourly', 'By sector')).toHaveAttribute('aria-pressed', 'true')
+    await expect(radio(page, 'hourly', 'Entering')).toBeChecked()
+    await expect(radio(page, 'hourly', 'By sector')).toBeChecked()
   })
 
   test('/history: a hand-edited `?gv=` past the gap slider\'s range is clamped to it, and one that isn\'t a number is the default', async ({ page, errors }) => {

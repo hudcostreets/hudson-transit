@@ -199,7 +199,7 @@ export default function JobsChart({ data, hourly }: { data: EmploymentRecord[], 
       </div>
       <div className="chart-controls">
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
-        <Toggle options={DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle aria-label="Direction" options={DIR_OPTIONS} value={direction} onChange={setDirection} />
       </div>
     </div>
   )

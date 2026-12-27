@@ -35,6 +35,7 @@
     "react-map-gl": "^8.1.0",
     "react-router-dom": "^7.18.4",
     "tk-multi-select": "github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-multi-select",
+    "tk-toggle": "github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-toggle",
     "tk-tooltip": "github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-tooltip",
     "use-kbd": "https://github.com/runsascoded/use-kbd#33f79f442deb8de2a2e1e525fe7a687c6d7b757e",
     "use-prms": "https://github.com/runsascoded/use-prms#5410079bc871d406382ecfdfbcdc6a3ec433e8b8",

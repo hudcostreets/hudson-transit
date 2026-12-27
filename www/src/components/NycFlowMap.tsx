@@ -463,9 +463,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
         })()}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', alignItems: 'center', marginTop: 8 }}>
-        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
-        <Toggle options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
-        <Toggle options={SUBWAY_OPTIONS} value={subwayGrouping} onChange={setSubwayGrouping} />
+        <Toggle aria-label="Direction" options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle aria-label="Time of day" options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />
+        <Toggle aria-label="Subway lines" options={SUBWAY_OPTIONS} value={subwayGrouping} onChange={setSubwayGrouping} />
         <YearSlider years={years} value={year} onChange={setYear} keys />
         <MapControls
           widthScale={widthScale} setWidthScale={setWidthScale}

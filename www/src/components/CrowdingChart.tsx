@@ -371,11 +371,11 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       </div>
       <div className="chart-controls">
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
-        <Toggle options={GROUP_OPTIONS} value={groupBy} onChange={setGroupBy} />
+        <Toggle aria-label="Group by" options={GROUP_OPTIONS} value={groupBy} onChange={setGroupBy} />
         <MultiSelect label="Sectors" items={SECTOR_ITEMS} selected={sectors} onChange={setSectors} defaults={MAIN_SECTORS} />
         <MultiSelect label="Modes" items={MODE_ITEMS} selected={modes} onChange={setModes} />
-        <Toggle options={Y_RANGE_OPTIONS} value={yRange} onChange={setYRange} />
-        <Toggle options={SCALE_OPTIONS} value={scale} onChange={setScale} />
+        <Toggle aria-label="Y axis" options={Y_RANGE_OPTIONS} value={yRange} onChange={setYRange} />
+        <Toggle aria-label="2020" options={SCALE_OPTIONS} value={scale} onChange={setScale} />
       </div>
     </div>
   )

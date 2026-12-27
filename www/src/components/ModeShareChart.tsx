@@ -71,7 +71,7 @@ export default function ModeShareChart({ data }: { data: HourlyRecord[] }) {
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={mode} />
         <ValueToggle value={value} onChange={setValue} pctOf="each year's total" />
         <LabelToggle options={labelOptions} value={shownLabels} onChange={setLabels} />
-        <Toggle options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
+        <Toggle aria-label="Direction" options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
       </div>
     </div>
   )

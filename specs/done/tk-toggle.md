@@ -220,6 +220,44 @@ Not checked: screen readers, disabled options' tips, a second tab following the 
 - **A single on/off button**, a `<button aria-pressed>` with a tip. hbt's `ToggleButton` (annotations) and ▶ would use it, as would path's Notes button (path's `tk-toggle.md` step 8) and the `'switch'` variant of the legend-mode toggle. Until then each site keeps its own.
 - **Disabled options and the keyboard.** `initial.md` planned `aria-disabled` and an ignored change, so a disabled option stays focusable and its tip ("why it's off") is reachable by keyboard. The package uses native `disabled`, so Tab skips the option and keyboard users never hear why. hbt's `LabelToggle` disables options with such tips. Nothing regresses here: today's options are focusable, but their tips don't open on focus.
 
+## What landed
+
+- **Pin**: tk dist `8f94c4e`, the same as the other two packages.
+- **Steps 1–3** as written. `lib/control-style.ts` is tk's `showSetting('hbt:control-style')`, and `CONTROL_STYLES` and `setControlStyle` go.
+- **`ToggleButton`**: tk added one (the question below). `Toggle.tsx` wraps it as it wraps `Toggle`, with `Tip={ToggleTip}` (tips open on a tap too) and `show={useControlStyle()}`. Three buttons use it:
+  - **The annotations button**: `label="Annotations"`, 📝 as its icon, and its tip "Show annotations" / "Hide annotations". In text mode it reads "Annotations"; before, it showed 📝 either way.
+  - **▶ / ⏸** (`PlayButton`), with `show="icons"` whatever the setting. ▶ and ⏸ need no words, and the text, "Play through the years", would be wide and change width at "Pause". Its name and tip are as before.
+  - **`LegendModeToggle`'s `'switch'` variant**, still unused, without its wrapping `<span>`.
+
+  With hbt's own `ToggleButton` gone, nothing used `.toggle-standalone`. So `Toggle.scss` is deleted entirely, as are `App.scss`'s `.play-button` rule and `PlotToggles.tsx`'s `className="mode-toggle"`s.
+- **Step 4**: all 27 rows get an `aria-label`, a name for screen readers rather than a visible `legend`:
+  - the plot toggles: "Plot mode", "Values", "Value labels" and "Legend clicks";
+  - the rest, with the suggested names: "Direction", "Time of day", "Group by", "View", "Subway lines", "Y axis" and "2020".
+- **Step 5** as written, less `box-sizing`, which tk sets now: `.tk-tg { margin-bottom: 0.5rem }` and `.tk-tg-option { min-width: 2rem; transition: … }`.
+- **Step 6**:
+  - `url-state.spec.ts` uses `radio()`, and `flow-map.spec.ts` finds radios.
+  - `tooltip.spec.ts` hovers an option's `<label>`, which takes its tip.
+  - New `e2e/toggle.spec.ts`, 5 tests. The theme-color test is in `tooltip.spec.ts`.
+    - Shift+I switches the rows, and a reload keeps the setting.
+    - A second tab follows the setting.
+    - Arrow keys move along a row and pick, and the picked icon's tip names it.
+    - Arrow keys reach a disabled option, whose tip says why it's off. It can't be picked, by key or by click.
+    - The annotations button switches and follows text mode, while ▶ stays an icon.
+- **Checks**:
+  - `tsc -b`, `eslint` on the changed files (no errors; 2 warnings in `UnifiedChart` that were there before) and `vitest` (36) passed.
+  - e2e: 156 passed before the second-tab test was added; `toggle.spec.ts` then passed 5 of 5.
+- **In Chrome**, desktop width:
+  - `/` in the dark theme with icons: joined rows with dividers, and the annotations button pressed.
+  - `/` in the light theme in text mode: every row as text, and "Annotations" as a text button.
+  - `/history` with lines: the label options fade, and their tip wraps.
+  - The rows are 28px tall, against 27px in production. In `.toggle-bar`, the annotations button and `PalettePicker` stretch to 36px beside the rows. Production has the same, at 35px beside 27px.
+- **At a phone's width** (Playwright's Pixel 7), both themes:
+  - a tap on an icon option shows its tip;
+  - the Sectors list, 197px wide in a 412px viewport, opens upward;
+  - `/`'s chart controls wrap to two lines.
+- **A gap, reported to tk**: an option's tip sets `aria-describedby` on its `<label>`, not its radio. So the radio has no accessible description (Chrome's accessibility tree: none). It matters where the tip says more than the option's name, such as a disabled option's reason or `GROUP_OPTIONS`' tips.
+- **Not checked**: screen readers themselves.
+
 [`tk-toggle`]: https://github.com/hudcostreets/tk/tree/main/js/packages/tk-toggle
 [`tk-tooltip.md`]: tk-tooltip.md
-[`pltly-toggle-options.md`]: done/pltly-toggle-options.md
+[`pltly-toggle-options.md`]: pltly-toggle-options.md
