@@ -36,7 +36,7 @@ import { SectionSpy } from './components/SectionSpy'
 import { SiteActions, SiteHeader } from './components/SiteNav'
 import { PAGES, pageOf } from './lib/pages'
 import { PAGE_SECTIONS, type SectionId } from './lib/sections'
-import { SDTooltipRenderer } from './components/Tooltip'
+import { AnchorTooltip, TitleTooltip, TooltipGroup } from './components/Tooltip'
 import './App.scss'
 
 const crossings = crossingsData as CrossingRecord[]
@@ -125,34 +125,36 @@ function App() {
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
       <SiteActions page={page} />
       <SectionSpy page={page} />
-      <div className="app">
-        {!clean && <SiteHeader page={page} />}
-        <main>
-          {PAGE_SECTIONS[page].map(section => (
-            <Section key={section.id} section={section}>{SECTION_CONTENT[section.id]()}</Section>
-          ))}
-        </main>
-        <footer>
-          <nav className="pages">
-            {PAGES.map(p => p.page === page
-              ? <span key={p.page} aria-current="page">{p.label}</span>
-              : <a key={p.page} href={p.href}>{p.label}</a>)}
-          </nav>
-          <p className="subtitle">
-            Travel into Manhattan&rsquo;s Central Business District (below 60th St), {page === 'history' ? '1932' : '2014'}&ndash;2024.
-            From <a href="https://www.nymtc.org/hub-bound-travel">NYMTC Hub Bound Travel</a> reports
-            (browse the source reports and extracted data under <a href="/files">/files</a>).
-          </p>
-          <p>
-            <a href="https://hudcostreets.org">Hudson County Complete Streets</a>
-          </p>
-        </footer>
-      </div>
+      <TooltipGroup>
+        <div className="app">
+          {!clean && <SiteHeader page={page} />}
+          <main>
+            {PAGE_SECTIONS[page].map(section => (
+              <Section key={section.id} section={section}>{SECTION_CONTENT[section.id]()}</Section>
+            ))}
+          </main>
+          <footer>
+            <nav className="pages">
+              {PAGES.map(p => p.page === page
+                ? <span key={p.page} aria-current="page">{p.label}</span>
+                : <a key={p.page} href={p.href}>{p.label}</a>)}
+            </nav>
+            <p className="subtitle">
+              Travel into Manhattan&rsquo;s Central Business District (below 60th St), {page === 'history' ? '1932' : '2014'}&ndash;2024.
+              From <a href="https://www.nymtc.org/hub-bound-travel">NYMTC Hub Bound Travel</a> reports
+              (browse the source reports and extracted data under <a href="/files">/files</a>).
+            </p>
+            <p>
+              <a href="https://hudcostreets.org">Hudson County Complete Streets</a>
+            </p>
+          </footer>
+        </div>
+      </TooltipGroup>
       <Omnibar />
       <SequenceModal />
-      <ShortcutsModal editable />
+      <ShortcutsModal editable TooltipComponent={TitleTooltip} />
       <LookupModal />
-      {!clean && <SpeedDial actions={sdActions} chevronMode="badge" TooltipRenderer={SDTooltipRenderer} />}
+      {!clean && <SpeedDial actions={sdActions} chevronMode="badge" TooltipRenderer={AnchorTooltip} />}
     </HotkeysProvider>
   )
 }

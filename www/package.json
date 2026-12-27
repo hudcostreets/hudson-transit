@@ -21,7 +21,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@floating-ui/react": "^0.27.19",
+    "@floating-ui/react": "^0.27.20",
     "@open-athena/auth": "github:hudcostreets/auth#02c6bf33fe83c19c4ca19a69ea2af336dee095af",
     "@open-athena/thrds": "github:Open-Athena/thrds#245b7804df65a733f16f7f24b1a24c05c9c3c3dc",
     "@rdub/file-tree": "https://github.com/runsascoded/file-tree#e3bd406b374cb0ccc0c145c99c0e7f075aedfcab",
@@ -34,6 +34,7 @@
     "react-dom": "^19.2.0",
     "react-map-gl": "^8.1.0",
     "react-router-dom": "^7.18.4",
+    "tk-tooltip": "github:hudcostreets/tk#77924152a428a713bfb8d811630938d6c5316c7b&path:/js/packages/tk-tooltip",
     "use-kbd": "https://github.com/runsascoded/use-kbd#33f79f442deb8de2a2e1e525fe7a687c6d7b757e",
     "use-prms": "https://github.com/runsascoded/use-prms#5410079bc871d406382ecfdfbcdc6a3ec433e8b8",
     "workers-og": "^0.0.27"

@@ -2,7 +2,7 @@
  *  Items are y-aligned to their last data point. */
 
 import type { UseTraceHighlightReturn } from 'pltly/react/svg'
-import Tooltip from './Tooltip'
+import { Tooltip } from './Tooltip'
 
 // Descriptive tooltips for legend items
 const CROSSING_TIPS: Record<string, string> = {
@@ -336,7 +336,7 @@ export default function LogoLegend({ labels, colorMap, granularity, lastYValues,
             style={{ top: rawY - dotCy, cursor: highlight ? 'pointer' : undefined }}
             {...highlight?.handlers(label)}
           >
-            <Tooltip title={tipMap[label] ?? label} placement="left">
+            <Tooltip content={tipMap[label] ?? label} placement="left">
               <div className="logo-legend-content">
                 <span className="logo-legend-icons">
                   <IconRow icons={icons} color={colorMap[label]} />

@@ -21,6 +21,12 @@
   --ann-bg: #2a2a4a;
   --tooltip-bg: #1e2a45;
   --tooltip-border: #4a6fa5;
+  --tk-tip-bg: var(--tooltip-bg);
+  --tk-tip-fg: var(--text);
+  --tk-tip-border: var(--tooltip-border);
+  --tk-tip-font-size: 0.75rem;
+  --tk-tip-padding: 0.25rem 0.5rem;
+  --tk-tip-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   // use-kbd (SpeedDial, Omnibar, etc.) dark theme
   --kbd-bg: #1a1a2e;
   --kbd-bg-secondary: #16213e;

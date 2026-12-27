@@ -118,6 +118,24 @@ In a scratch worktree of `5ec6648`:
 
 Not checked: the look in Chrome by eye, `Abbr`, the legend's tips, the `SpeedDial`, and `ShortcutsModal`.
 
+## What landed
+
+- **Pin**: tk dist `7792415` (built from tk `14e97e6`), which the tk session asked for after `f61e2c3` and `a8db40e`. It's the version whose dropped-ref warning fires in Vite's development build. Rather than `pnpm add`, `package.json` was edited and `pnpm install` run: `pnpm add` also re-resolved about 20 unrelated transitive packages (puppeteer's `tar-fs`, `socks`, `yargs`, …). The lockfile diff is then only `tk-tooltip` and `@floating-ui/react` 0.27.19 → 0.27.20, with `react-dom` and `utils` following.
+- **Steps 2–6** as written: `tk-tooltip/style.css` in `main.tsx`; `Tooltip.tsx` as above (named `Tooltip`, `content`, `tabIndex={0}` on `<abbr>`); `App.tsx`'s `AnchorTooltip`, `TitleTooltip` and `TooltipGroup`; `Toggle.tsx`'s two buttons wrapped in `<Tooltip mouseOnly={false}>`, with `aria-pressed` on `ToggleButton`; the `--tk-tip-*` variables; `.toggle-tooltip` deleted.
+- **e2e**: `e2e/tooltip.spec.ts`, 5 tests. On `/history`, which draws no maps: an icon's tip on hover, with `aria-describedby`; on keyboard focus, closed by Escape; `Abbr` by hover and by focus; the colors in both themes. On `/nyc`: ▶'s tip, "Play through the years (y)", on focus.
+- **Checks**:
+  - `tsc -b`, `eslint` on the changed files, `vite build` and `vitest` (36) passed.
+  - e2e: 148 passed, 3 failed. The failures were two `flow-map` tests and `section-spy`'s `p 1`…`p 6`, cold-start timeouts on the first map pages. Rerun on `main` at the same time, they failed the same way, with the machine's load average around 20.
+- **In Chrome**, dark and light themes, at desktop width:
+  - a toggle's tip;
+  - `Abbr`, which wraps at the 24em cap, above;
+  - the logo legend's tips, to the left;
+  - the `SpeedDial`'s tip, following the pointer between buttons;
+  - `ShortcutsModal`'s footer tips, above the modal.
+
+  No dropped-ref warning in the console.
+- **Not checked**: phone widths. They're checked with [`tk-toggle.md`], which replaces the toggles' buttons.
+
 [`tk-tooltip`]: https://github.com/hudcostreets/tk/tree/main/js/packages/tk-tooltip
-[`tk-multi-select.md`]: tk-multi-select.md
-[`tk-toggle.md`]: tk-toggle.md
+[`tk-multi-select.md`]: ../tk-multi-select.md
+[`tk-toggle.md`]: ../tk-toggle.md

@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react'
-import { useFloating, useHover, useInteractions, offset, flip, shift, FloatingPortal } from '@floating-ui/react'
+import type { ReactNode } from 'react'
 import { useControlStyle } from '../lib/control-style'
+import { Tooltip } from './Tooltip'
 import './Toggle.scss'
 
 export interface ToggleOption<V extends string = string> {
@@ -28,45 +28,22 @@ function TooltipButton<V extends string>({ opt, active, onClick }: {
   active: boolean
   onClick: () => void
 }) {
-  const [open, setOpen] = useState(false)
-  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
-    open,
-    onOpenChange: setOpen,
-    placement: 'bottom',
-    middleware: [offset(6), flip(), shift({ padding: 8 })],
-  })
-  const hover = useHover(context)
-  const { getReferenceProps, getFloatingProps } = useInteractions([hover])
   const icon = useControlStyle() === 'icons' ? opt.icon : undefined
   const text = typeof opt.label === 'string' ? opt.label : undefined
   const tip = opt.tip ?? (icon ? text : undefined)
 
   return (
-    <>
+    <Tooltip content={tip} mouseOnly={false}>
       <button
-        ref={setReference}
         className={[active && 'active', opt.disabled && 'disabled', (icon || text === undefined) && 'icon'].filter(Boolean).join(' ')}
         onClick={opt.disabled ? undefined : onClick}
         aria-label={icon || text === undefined ? text ?? opt.tip : undefined}
         aria-pressed={active}
         aria-disabled={opt.disabled || undefined}
-        {...getReferenceProps()}
       >
         {icon ?? opt.label}
       </button>
-      {tip && open && (
-        <FloatingPortal>
-          <div
-            ref={setFloating}
-            className="toggle-tooltip"
-            style={floatingStyles}
-            {...getFloatingProps()}
-          >
-            {tip}
-          </div>
-        </FloatingPortal>
-      )}
-    </>
+    </Tooltip>
   )
 }
 
@@ -77,39 +54,12 @@ export function ToggleButton({ active, onClick, tip, children }: {
   tip?: string
   children: ReactNode
 }) {
-  const [open, setOpen] = useState(false)
-  const { refs: { setReference, setFloating }, floatingStyles, context } = useFloating({
-    open,
-    onOpenChange: setOpen,
-    placement: 'bottom',
-    middleware: [offset(6), flip(), shift({ padding: 8 })],
-  })
-  const hover = useHover(context)
-  const { getReferenceProps, getFloatingProps } = useInteractions([hover])
-
   return (
-    <>
-      <button
-        ref={setReference}
-        className={`toggle-standalone${active ? ' active' : ''}`}
-        onClick={onClick}
-        {...getReferenceProps()}
-      >
+    <Tooltip content={tip} mouseOnly={false}>
+      <button className={`toggle-standalone${active ? ' active' : ''}`} aria-pressed={active} onClick={onClick}>
         {children}
       </button>
-      {tip && open && (
-        <FloatingPortal>
-          <div
-            ref={setFloating}
-            className="toggle-tooltip"
-            style={floatingStyles}
-            {...getFloatingProps()}
-          >
-            {tip}
-          </div>
-        </FloatingPortal>
-      )}
-    </>
+    </Tooltip>
   )
 }
 
