@@ -222,7 +222,7 @@ Not checked: screen readers, disabled options' tips, a second tab following the 
 
 ## What landed
 
-- **Pin**: tk dist `8f94c4e`, the same as the other two packages.
+- **Pin**: tk dist `274915c` (built from tk `33f7b45`), for all three packages. It's `8f94c4e` plus the fix for the gap below; `tk-tooltip` and `tk-multi-select` are unchanged.
 - **Steps 1–3** as written. `lib/control-style.ts` is tk's `showSetting('hbt:control-style')`, and `CONTROL_STYLES` and `setControlStyle` go.
 - **`ToggleButton`**: tk added one (the question below). `Toggle.tsx` wraps it as it wraps `Toggle`, with `Tip={ToggleTip}` (tips open on a tap too) and `show={useControlStyle()}`. Three buttons use it:
   - **The annotations button**: `label="Annotations"`, 📝 as its icon, and its tip "Show annotations" / "Hide annotations". In text mode it reads "Annotations"; before, it showed 📝 either way.
@@ -255,7 +255,10 @@ Not checked: screen readers, disabled options' tips, a second tab following the 
   - a tap on an icon option shows its tip;
   - the Sectors list, 197px wide in a 412px viewport, opens upward;
   - `/`'s chart controls wrap to two lines.
-- **A gap, reported to tk**: an option's tip sets `aria-describedby` on its `<label>`, not its radio. So the radio has no accessible description (Chrome's accessibility tree: none). It matters where the tip says more than the option's name, such as a disabled option's reason or `GROUP_OPTIONS`' tips.
+- **A gap, found and fixed in tk**: at `8f94c4e`, an option's tip set `aria-describedby` on its `<label>`, not its radio. So the radio had no accessible description (Chrome's accessibility tree: none). That matters where the tip says more than the option's name, such as a disabled option's reason or `GROUP_OPTIONS`' tips. tk `33f7b45` (dist `274915c`) moves the description onto the radio, with no API change.
+  - After the repin, Chrome's accessibility tree gives `/history` #reverse's "By sector" radio the description "By the sector they left through", and its label has no `aria-describedby`.
+  - `tooltip.spec.ts` now checks the radio's accessible description, and that the label has none.
+  - e2e at `274915c`: 146 passed in the full run. The other 10 failed only by timing out on the map pages, with the load average at 62. Rerun on their own, all 10 passed.
 - **Not checked**: screen readers themselves.
 
 [`tk-toggle`]: https://github.com/hudcostreets/tk/tree/main/js/packages/tk-toggle

@@ -24,8 +24,10 @@ test.describe('Tips', () => {
     await page.goto('/history')
     await label(page).hover()
     await expect(tip(page)).toHaveText('By the sector they left through')
-    const id = await tip(page).getAttribute('id')
-    await expect(label(page)).toHaveAttribute('aria-describedby', id!)
+    // The tip describes the radio, which a screen reader announces, not the label it lies over
+    await expect(bySector(page)).toHaveAccessibleDescription('By the sector they left through')
+    await expect(bySector(page)).toHaveAttribute('aria-describedby', (await tip(page).getAttribute('id'))!)
+    await expect(label(page)).not.toHaveAttribute('aria-describedby')
     await page.mouse.move(0, 0)
     await expect(tip(page)).toHaveCount(0)
     expect(errors).toEqual([])
