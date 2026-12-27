@@ -47,9 +47,12 @@ importers:
       react-router-dom:
         specifier: ^7.18.4
         version: 7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      tk-multi-select:
+        specifier: github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-multi-select
+        version: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       tk-tooltip:
-        specifier: github:hudcostreets/tk#77924152a428a713bfb8d811630938d6c5316c7b&path:/js/packages/tk-tooltip
-        version: https://codeload.github.com/hudcostreets/tk/tar.gz/77924152a428a713bfb8d811630938d6c5316c7b#path:/js/packages/tk-tooltip(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+        specifier: github:hudcostreets/tk#8f94c4e12cdef68243b7a35b301e072259dfcfd0&path:/js/packages/tk-tooltip
+        version: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-tooltip(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       use-kbd:
         specifier: https://github.com/runsascoded/use-kbd#33f79f442deb8de2a2e1e525fe7a687c6d7b757e
         version: https://codeload.github.com/runsascoded/use-kbd/tar.gz/33f79f442deb8de2a2e1e525fe7a687c6d7b757e(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -2919,8 +2922,15 @@ packages:
     resolution: {integrity: sha512-Bf+ILmBgretUrdJxzXM0SgXLZ3XfiaUuOj/IKQHuTXip+05Xn+uyEYdVg0kYDipTBcLrCVyUzAPz7QmArb0mmw==}
     engines: {node: '>=14.0.0'}
 
-  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/77924152a428a713bfb8d811630938d6c5316c7b#path:/js/packages/tk-tooltip:
-    resolution: {path: /js/packages/tk-tooltip, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/77924152a428a713bfb8d811630938d6c5316c7b}
+  tk-multi-select@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select:
+    resolution: {path: /js/packages/tk-multi-select, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0}
+    version: 0.0.0
+    peerDependencies:
+      react: ^18.2.0 || ^19.0.0
+      react-dom: ^18.2.0 || ^19.0.0
+
+  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-tooltip:
+    resolution: {path: /js/packages/tk-tooltip, tarball: https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0}
     version: 0.0.0
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
@@ -5956,7 +5966,13 @@ snapshots:
 
   tinyrainbow@3.1.0: {}
 
-  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/77924152a428a713bfb8d811630938d6c5316c7b#path:/js/packages/tk-tooltip(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+  tk-multi-select@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-multi-select(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
+    dependencies:
+      '@floating-ui/react': 0.27.20(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+
+  tk-tooltip@https://codeload.github.com/hudcostreets/tk/tar.gz/8f94c4e12cdef68243b7a35b301e072259dfcfd0#path:/js/packages/tk-tooltip(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       react: 19.2.4

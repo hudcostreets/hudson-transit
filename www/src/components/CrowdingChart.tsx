@@ -10,7 +10,7 @@ import { LegendModeToggle } from './PlotToggles'
 import type { CrowdingRecord } from '../lib/history-types'
 import { MODE_COLORS } from '../lib/mode-share-colors'
 import { SECTOR_COLORS } from '../lib/nyc-colors'
-import FilterDropdown, { type FilterItem } from './FilterDropdown'
+import { MultiSelect, type Item } from './MultiSelect'
 import Toggle, { type ToggleOption } from './Toggle'
 import { MODE_OPTION, SECTOR_OPTION } from '../lib/control-options'
 import { BreakIcon, ClipIcon, FitIcon, ZeroIcon } from './control-icons'
@@ -82,8 +82,8 @@ const GROUP_OPTIONS: ToggleOption<GroupBy>[] = [
   { value: 'sector', ...SECTOR_OPTION, tip: 'Color by sector. A sector\'s modes merge into its overall average when all of them are shown.' },
   { value: 'mode', ...MODE_OPTION, tip: 'Color by mode, one line per sector and mode' },
 ]
-const SECTOR_ITEMS: FilterItem<SectorKey>[] = SECTORS.map(s => ({ value: s, label: SECTOR_INFO[s].label, color: SECTOR_INFO[s].color }))
-const MODE_ITEMS: FilterItem<ModeKey>[] = MODES.map(m => ({ value: m, label: MODE_INFO[m].label, color: MODE_INFO[m].color }))
+const SECTOR_ITEMS: Item<SectorKey>[] = SECTORS.map(s => ({ value: s, label: SECTOR_INFO[s].label, color: SECTOR_INFO[s].color }))
+const MODE_ITEMS: Item<ModeKey>[] = MODES.map(m => ({ value: m, label: MODE_INFO[m].label, color: MODE_INFO[m].color }))
 
 /** Outlier years, drawn above an axis break (or off the top): trains and buses ran far emptier. */
 const OUTLIER_YEARS = [2020]
@@ -372,8 +372,8 @@ export default function CrowdingChart({ data }: { data: CrowdingRecord[] }) {
       <div className="chart-controls">
         <LegendModeToggle value={legendMode} onChange={setLegendMode} plotMode={'lines'} />
         <Toggle options={GROUP_OPTIONS} value={groupBy} onChange={setGroupBy} />
-        <FilterDropdown label="Sectors" items={SECTOR_ITEMS} selected={sectors} onChange={setSectors} />
-        <FilterDropdown label="Modes" items={MODE_ITEMS} selected={modes} onChange={setModes} />
+        <MultiSelect label="Sectors" items={SECTOR_ITEMS} selected={sectors} onChange={setSectors} defaults={MAIN_SECTORS} />
+        <MultiSelect label="Modes" items={MODE_ITEMS} selected={modes} onChange={setModes} />
         <Toggle options={Y_RANGE_OPTIONS} value={yRange} onChange={setYRange} />
         <Toggle options={SCALE_OPTIONS} value={scale} onChange={setScale} />
       </div>

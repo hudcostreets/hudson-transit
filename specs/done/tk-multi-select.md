@@ -133,5 +133,29 @@ Not checked: "only" and Escape by hand, the list in the light theme by eye, and 
 - **A `--tk-ms-button-fg` variable** (and perhaps `--tk-ms-button-padding`) would let a site color the button apart from the list without a class rule. A class rule only works when the site's CSS loads after tk's, which a lazy chunk can reverse.
 - **The README's Styling table** doesn't list `--tk-ms-button-bg`.
 
+## What landed
+
+- **Pin**: tk dist `8f94c4e` (built from tk `2b80597`), per the tk session, for this package and `tk-tooltip` alike. It adds multi-select features hbt doesn't use (`inline`, `detail`, `searchable`, …). `tk-tooltip` and `tk-toggle` are unchanged between `7792415` and `8f94c4e`, so moving `tk-tooltip` keeps one tk pin.
+- **Steps 1–4** as written. The wrapper sets `empty="lock"` for both pickers, and Sectors gets `defaults={MAIN_SECTORS}`. So in the default view its button doesn't look filtered.
+- **Styles**: per the tk session's update, `--tk-ms-button-fg` (`--toggle-text`) and `--tk-ms-button-padding` (`0.3rem 0.6rem`) are on `:root` with the rest. `App.scss`'s rule is left with two things:
+  - `.tk-ms-button { margin-bottom: 0.5rem }`, which tk's CSS doesn't set;
+  - `&[data-filtered] { --tk-ms-button-fg: var(--text) }`, which sets a variable.
+
+  Neither depends on which stylesheet loads last.
+- **e2e**:
+  - `url-state.spec.ts`'s crowding test, as in step 6, also checks `data-filtered`: absent at the four default sectors, present at five.
+  - New `e2e/multi-select.spec.ts` checks Modes:
+    - "Only Bus" writes `?cm=b`;
+    - Bus's box is then checked and disabled (locked);
+    - Escape closes the list and refocuses the button.
+- **Checks**: `tsc -b`, `eslint` on the changed files, `vitest` (36) and e2e (152) passed.
+- **In Chrome**:
+  - **Dark theme.** Both buttons are 32px tall, in `--toggle-text`, with an 8px bottom margin. Sectors isn't filtered at its default. Its list opens upward at the foot of the page.
+  - **Light theme, by keyboard:**
+    - Focus starts on the first box that isn't locked.
+    - Tab reaches "Only Bus", and Enter picks it.
+    - Escape closes the list and refocuses the button, whose filtered text is `--text`.
+- **Not checked**: a 390px width. It's checked with `tk-toggle.md`.
+
 [`tk-multi-select`]: https://github.com/hudcostreets/tk/tree/main/js/packages/tk-multi-select
 [`tk-tooltip.md`]: tk-tooltip.md

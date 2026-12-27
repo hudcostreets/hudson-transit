@@ -27,6 +27,18 @@
   --tk-tip-font-size: 0.75rem;
   --tk-tip-padding: 0.25rem 0.5rem;
   --tk-tip-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --tk-ms-bg: var(--bg-surface);
+  --tk-ms-fg: var(--text);
+  --tk-ms-button-bg: var(--toggle-bg);
+  --tk-ms-button-fg: var(--toggle-text);
+  --tk-ms-button-padding: 0.3rem 0.6rem;
+  --tk-ms-border: var(--toggle-border);
+  --tk-ms-divider: var(--toggle-border);
+  --tk-ms-hover: var(--toggle-hover);
+  --tk-ms-muted: var(--text-muted);
+  --tk-ms-filtered: var(--toggle-active-bg);
+  --tk-ms-font-size: 0.85rem;
+  --tk-ms-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   // use-kbd (SpeedDial, Omnibar, etc.) dark theme
   --kbd-bg: #1a1a2e;
   --kbd-bg-secondary: #16213e;
@@ -213,6 +225,12 @@ body {
   justify-content: center;
   gap: 8px;
   margin-top: 8px;
+}
+
+// `tk-multi-select`'s button: brighter text while the selection differs from the default
+.tk-ms-button {
+  margin-bottom: 0.5rem;
+  &[data-filtered] { --tk-ms-button-fg: var(--text); }
 }
 
 .year-control {

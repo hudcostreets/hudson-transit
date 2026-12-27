@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { bootSessionLog, rootErrorHandlers } from '@open-athena/auth/session-log/client'
+import 'tk-multi-select/style.css'
 import 'tk-tooltip/style.css'
 import './index.css'
 import { ErrorBoundary } from './components/ErrorBoundary'
