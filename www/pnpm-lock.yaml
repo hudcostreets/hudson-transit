@@ -17,6 +17,9 @@ importers:
       '@open-athena/thrds':
         specifier: github:Open-Athena/thrds#245b7804df65a733f16f7f24b1a24c05c9c3c3dc
         version: https://codeload.github.com/Open-Athena/thrds/tar.gz/245b7804df65a733f16f7f24b1a24c05c9c3c3dc(react@19.2.4)
+      '@rdub/deck-map':
+        specifier: github:runsascoded/deck-map#dc0b6141b9eed498a5909996d44a8cda1c3324ed
+        version: https://codeload.github.com/runsascoded/deck-map/tar.gz/dc0b6141b9eed498a5909996d44a8cda1c3324ed(maplibre-gl@5.20.0)(react@19.2.4)
       '@rdub/file-tree':
         specifier: https://github.com/runsascoded/file-tree#e3bd406b374cb0ccc0c145c99c0e7f075aedfcab
         version: https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(hyparquet@1.35.3)(pdfjs-dist@6.5.438)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@https://codeload.github.com/runsascoded/use-kbd/tar.gz/33f79f442deb8de2a2e1e525fe7a687c6d7b757e(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/5410079bc871d406382ecfdfbcdc6a3ec433e8b8(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))(yaml@2.9.1)
@@ -1207,6 +1210,18 @@ packages:
     resolution: {integrity: sha512-aBSREisdsGH890S2rQqK82qmQYU3uFpSH8wcZWHgHzl3LfzsxAKbLNiAG9mO8v1Y0UICBeClICxPJvyr0rcuxg==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@rdub/deck-map@https://codeload.github.com/runsascoded/deck-map/tar.gz/dc0b6141b9eed498a5909996d44a8cda1c3324ed':
+    resolution: {tarball: https://codeload.github.com/runsascoded/deck-map/tar.gz/dc0b6141b9eed498a5909996d44a8cda1c3324ed}
+    version: 0.0.4-dist.06e7c0d
+    peerDependencies:
+      maplibre-gl: ^4.0.0 || ^5.0.0
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      maplibre-gl:
+        optional: true
+      react:
+        optional: true
 
   '@rdub/file-tree@https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab':
     resolution: {tarball: https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab}
@@ -4124,6 +4139,11 @@ snapshots:
       - react-native-b4a
       - supports-color
     optional: true
+
+  '@rdub/deck-map@https://codeload.github.com/runsascoded/deck-map/tar.gz/dc0b6141b9eed498a5909996d44a8cda1c3324ed(maplibre-gl@5.20.0)(react@19.2.4)':
+    optionalDependencies:
+      maplibre-gl: 5.20.0
+      react: 19.2.4
 
   '@rdub/file-tree@https://codeload.github.com/runsascoded/file-tree/tar.gz/e3bd406b374cb0ccc0c145c99c0e7f075aedfcab(hyparquet@1.35.3)(pdfjs-dist@6.5.438)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.18.4(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(use-kbd@https://codeload.github.com/runsascoded/use-kbd/tar.gz/33f79f442deb8de2a2e1e525fe7a687c6d7b757e(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(use-prms@https://codeload.github.com/runsascoded/use-prms/tar.gz/5410079bc871d406382ecfdfbcdc6a3ec433e8b8(react@19.2.4)(vue@3.5.48(typescript@5.9.3)))(yaml@2.9.1)':
     dependencies:

@@ -3,8 +3,7 @@ import type { MapRef } from 'react-map-gl/maplibre'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { FOCUS_TO_ZOOM } from '../lib/focusToZoom'
-import { useFocusToZoom } from '../lib/useFocusToZoom'
+import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
@@ -789,7 +788,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   }, [pushFullscreen, replaceFullscreen])
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MaplibreMap | null>(null)
-  const mapFocused = useFocusToZoom(map, mapContainerRef, fullscreen)
+  const mapFocused = useFocusToZoom(map, mapContainerRef, { free: fullscreen })
   // The page behind the fullscreen map shouldn't scroll (or show a scrollbar).
   useEffect(() => {
     if (!fullscreen) return
