@@ -614,11 +614,25 @@ footer {
   img { height: 1.5em; }
 }
 
-// Geo-sankey map: resize handle styling
-.geo-sankey div[style*="resize"] {
-  &::-webkit-resizer {
-    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.3) 60%, transparent 65%, rgba(255,255,255,0.3) 75%, transparent 75%);
+// The bar under a map that drags its height (`MapResizeHandle`): a grip pill in a strip tall enough to grab by touch
+.map-resize-handle {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  .map-resize-grip {
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--text-muted);
+    opacity: 0.45;
+    transition: opacity 0.15s;
   }
+  &:hover .map-resize-grip, &.dragging .map-resize-grip, &:focus-visible .map-resize-grip { opacity: 1; }
+  &:focus-visible { outline: none; }
 }
 
 // Geo-sankey ferry edit drawer (above legend)

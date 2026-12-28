@@ -42,4 +42,53 @@ test.describe('Flow maps', () => {
     await map.getByRole('radio', { name: '3hr', exact: true }).click()
     await expect(subtitle(page, 'nyc-flow-map')).toHaveText('Leaving CBD, 4-7pm, 1.00M total · 2024')
   })
+
+  /** `/`'s map: its height, and whether its labels sit inside it and above its "Total" panel (null till drawn) */
+  const layout = (page: Page) => page.locator('section#map').evaluate(sec => {
+    const mapEl = sec.querySelector('.maplibregl-map'), panelEl = sec.querySelector('.geo-sankey-panel')
+    if (!mapEl || !panelEl) return null
+    const map = mapEl.getBoundingClientRect()
+    const panel = panelEl.getBoundingClientRect()
+    const labels = [...sec.querySelectorAll('.geo-sankey-inline-label')].map(e => e.getBoundingClientRect())
+    return {
+      height: Math.round(map.height),
+      labels: labels.length,
+      inside: labels.every(r => r.top >= map.top && r.right <= map.right),
+      abovePanel: labels.every(r => r.bottom <= panel.top),
+    }
+  })
+
+  test('/: on a phone, the map is just tall enough for its arrows, their labels, and the panel under them @phone', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'a phone\'s width sets the zoom')
+    await page.goto('/')
+    // Pixel 7 (412×839): 343px, where 80vh (671px) left the content in a band across its middle
+    await expect.poll(() => layout(page)).toEqual({ height: 343, labels: 8, inside: true, abovePanel: true })
+  })
+
+  test('/: the bar under the map drags its height (by touch on a phone), kept across a reload; a double click resets it @phone', async ({ page, isMobile, context }) => {
+    await page.goto('/')
+    await expect.poll(() => layout(page).then(l => l?.labels)).toBe(8)
+    const { height } = (await layout(page))!
+    const handle = page.locator('section#map .map-resize-handle')
+    await handle.scrollIntoViewIfNeeded()
+    const b = (await handle.boundingBox())!
+    const x = b.x + b.width / 2, y = b.y + b.height / 2
+    if (isMobile) {
+      const cdp = await context.newCDPSession(page)
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', dy?: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: dy === undefined ? [] : [{ x, y: y + dy }] })
+      await touch('touchStart', 0)
+      for (let i = 1; i <= 10; i++) await touch('touchMove', i * 15)
+      await touch('touchEnd')
+    } else {
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x, y + 150, { steps: 10 })
+      await page.mouse.up()
+    }
+    await expect.poll(() => layout(page).then(l => l?.height)).toBe(height + 150)
+    await page.reload()
+    await expect.poll(() => layout(page).then(l => l?.height)).toBe(height + 150)
+    await page.locator('section#map .map-resize-handle').dblclick()
+    await expect.poll(() => layout(page).then(l => l?.height)).toBe(height)
+  })
 })

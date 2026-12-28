@@ -17,6 +17,8 @@ import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
 import { MapCredits } from './MapCredits'
+import { MapResizeHandle } from './MapResize'
+import { useMapHeight } from '../lib/map-height'
 import { useUrlState, codeParam } from 'use-prms'
 import { pxToHalfDeg, pxToDeg, offsetPath, ribbonArrow, flowFillPaint } from 'geo-sankey'
 import type { LatLon } from 'geo-sankey'
@@ -105,7 +107,7 @@ type Props = {
   appendixIii: AppendixIIIRecord[]
 }
 
-const NYC_FLOW_MAP_HEIGHT_KEY = 'nyc-flow-map-height'
+const NYC_FLOW_MAP_HEIGHT_KEY = 'hbt:nyc-flow-map-height'
 function defaultMapHeight(): number {
   if (typeof window === 'undefined') return 820
   return Math.min(Math.round(window.innerHeight * 0.85), 1000)
@@ -135,11 +137,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
   // The hover box's place, beside the pointer
   const [hoverBox, setHoverBox] = useState<CSSProperties | null>(null)
-  const [mapHeight, setMapHeight] = useState(() => {
-    if (typeof sessionStorage === 'undefined') return defaultMapHeight()
-    const stored = sessionStorage.getItem(NYC_FLOW_MAP_HEIGHT_KEY)
-    return stored ? parseInt(stored) : defaultMapHeight()
-  })
+  const [mapHeight, setMapHeight] = useMapHeight(NYC_FLOW_MAP_HEIGHT_KEY, defaultMapHeight)
 
   const flows = useMemo<CrossingFlow[]>(() => {
     const raw = buildCrossingFlows(vehicles, buses, detail, appendixIii as any)
@@ -346,16 +344,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
         style={{
           width: '100%', height: `${mapHeight}px`, position: 'relative',
           borderRadius: 8, overflow: 'hidden',
-          resize: 'vertical', minHeight: 300, maxHeight: 1400,
           outline: mapFocused ? '2px solid rgba(100, 160, 255, 0.5)' : 'none',
-        }}
-        onMouseUp={e => {
-          const el = e.currentTarget
-          const h = el.offsetHeight
-          if (h !== mapHeight) {
-            setMapHeight(h)
-            sessionStorage.setItem(NYC_FLOW_MAP_HEIGHT_KEY, String(h))
-          }
         }}
       >
         <MapGL
@@ -464,6 +453,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           )
         })()}
       </div>
+      <MapResizeHandle height={mapHeight} onResize={setMapHeight} />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', alignItems: 'center', marginTop: 8 }}>
         <Toggle aria-label="Direction" options={CBD_DIR_OPTIONS} value={direction} onChange={setDirection} />
         <Toggle aria-label="Time of day" options={timeToggleOptions(direction)} value={timePeriod} onChange={setTimePeriod} />

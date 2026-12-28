@@ -5,6 +5,8 @@ import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
 import { MapCredits } from './MapCredits'
+import { MapResizeHandle } from './MapResize'
+import { useMapHeight } from '../lib/map-height'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
@@ -149,35 +151,62 @@ function labelFontPx(w: number): number {
   return Math.min(16, Math.max(12, 10 + 0.005 * w))
 }
 
-// Derive the initial { lat, lng, zoom } from viewport + map height, fitting
-// MAP_BB into the content area. Padding reserves LI-label space where labels
-// grow (east of termini entering NY, west leaving) and modest gutters elsewhere.
-function defaultView(direction: Direction): { lat: number; lng: number; zoom: number } {
-  const W = typeof window !== 'undefined' ? window.innerWidth : 1400
-  const H = defaultMapHeight()
-  const fontPx = labelFontPx(W)
-  const labelPad = 19 * fontPx + 20   // ~longest LI width (Amtrak/NJT: icon + 2 logos)
-  const padLeft = direction === 'leaving' ? labelPad : 20
-  const padRight = direction === 'leaving' ? 20 : labelPad
-  const padTop = 20
-  const padBottom = 20
-  const contentW = Math.max(100, W - padLeft - padRight)
-  const contentH = Math.max(100, H - padTop - padBottom)
+const PAD = 20  // gutters around MAP_BB
+const MIN_MAP_HEIGHT = 240
+// What hangs below MAP_BB on a narrow map: the LI column, which starts at the topmost arrow tip (Lincoln (Autos), at
+// PABT) and, at the zoom a phone's width allows, is taller than the tips' spread; then the "Total" panel under it (one
+// 41px row, 8px in, 8px clear of the column).
+const TOP_TIP_LAT = 40.7627
+const N_LIS = 8
+const PANEL_BAND = 57
+
+// Fit MAP_BB into a `W` × `H` map, with room for LI labels on the side they grow (east of termini entering NY, west
+// leaving) and modest gutters elsewhere. `byWidth`: the width sets the zoom (phones), leaving height to spare.
+function fit(W: number, H: number) {
+  const labelPad = 19 * labelFontPx(W) + 20   // ~longest LI width (Amtrak/NJT: icon + 2 logos)
+  const contentW = Math.max(100, W - PAD - labelPad)
+  const contentH = Math.max(100, H - 2 * PAD)
   const refLat = (MAP_BB.latMin + MAP_BB.latMax) / 2
   const latDelta = MAP_BB.latMax - MAP_BB.latMin
   const lngDelta = MAP_BB.lngMax - MAP_BB.lngMin
   const zByLng = Math.log2(contentW * 360 / (512 * lngDelta))
   const zByLat = Math.log2(contentH * Math.cos(refLat * Math.PI / 180) * 360 / (512 * latDelta))
   const zoom = Math.min(zByLng, zByLat)
+  const pxPerDeg = 512 * Math.pow(2, zoom) / 360
+  return { zoom, byWidth: zByLng < zByLat, labelPad, refLat, pxPerDeg, pxPerDegLat: pxPerDeg / Math.cos(refLat * Math.PI / 180) }
+}
+
+// Default map height. Wide screens: 90vh, at most 900px. Narrow ones (≤ 768px: 80vh at most), where the width sets the
+// zoom: just tall enough for the arrows, their labels and the panel, rather than a tall map with them in its middle.
+function defaultMapHeight(): number {
+  if (typeof window === 'undefined') return 750
+  const W = window.innerWidth
+  const h = window.innerHeight
+  const maxH = W <= 768 ? Math.round(h * 0.8) : Math.min(Math.round(h * 0.9), 900)
+  const { byWidth, pxPerDegLat } = fit(W, maxH)
+  if (!byWidth) return maxH
+  const liH = Math.round(labelFontPx(W) * 2.25)
+  const bbH = (MAP_BB.latMax - MAP_BB.latMin) * pxPerDegLat
+  const columnBottom = Math.max(bbH + liH / 2, (MAP_BB.latMax - TOP_TIP_LAT) * pxPerDegLat - liH / 2 + N_LIS * liH)
+  return Math.round(Math.min(maxH, Math.max(MIN_MAP_HEIGHT, PAD + columnBottom + PANEL_BAND)))
+}
+
+// The initial { lat, lng, zoom }, framing MAP_BB in a default-height map (`fit`). Where the width sets the zoom, MAP_BB
+// sits `PAD` below the top, the room under it going to the LI column and panel.
+function defaultView(direction: Direction): { lat: number; lng: number; zoom: number } {
+  const W = typeof window !== 'undefined' ? window.innerWidth : 1400
+  const H = defaultMapHeight()
+  const { zoom, byWidth, labelPad, refLat, pxPerDeg, pxPerDegLat } = fit(W, H)
+  const lngDelta = MAP_BB.lngMax - MAP_BB.lngMin
   const bbCenterLng = (MAP_BB.lngMin + MAP_BB.lngMax) / 2
   // Center the BB, then shift it away from the label side just enough to leave
   // `labelPad` there. Horizontally constrained, this is (padRight - padLeft) / 2;
   // vertically constrained, often 0 (enough slack either side).
-  const pxPerDeg = 512 * Math.pow(2, zoom) / 360
   const slack = (W - lngDelta * pxPerDeg) / 2
   const shiftPx = Math.max(0, labelPad - slack)
   const lng = bbCenterLng + (direction === 'leaving' ? -shiftPx : shiftPx) / pxPerDeg
-  return { lat: refLat, lng, zoom }
+  const lat = byWidth ? MAP_BB.latMax - (H / 2 - PAD) / pxPerDegLat : refLat
+  return { lat, lng, zoom }
 }
 
 // Mode colors from semantic scheme
@@ -347,22 +376,10 @@ interface Props {
   clean?: boolean
 }
 
-const MAP_HEIGHT_KEY = 'geo-sankey-map-height'
-// Responsive default: narrower viewports (≤ 768 px) get 80 vh — the legend
-// content takes less space relative to arrows, so the map doesn't need to
-// be oversized. Wider viewports get 90 vh capped at 900 px.
-function defaultMapHeight(): number {
-  if (typeof window === 'undefined') return 750
-  const h = window.innerHeight
-  if (window.innerWidth <= 768) return Math.round(h * 0.8)
-  return Math.min(Math.round(h * 0.9), 900)
-}
+const MAP_HEIGHT_KEY = 'hbt:geo-sankey-height'
 
 function GeoSankeyInner({ data, clean = false }: Props) {
-  const [mapHeight, setMapHeight] = useState(() => {
-    const stored = sessionStorage.getItem(MAP_HEIGHT_KEY)
-    return stored ? parseInt(stored) : defaultMapHeight()
-  })
+  const [mapHeight, setMapHeight] = useMapHeight(MAP_HEIGHT_KEY, defaultMapHeight)
   const years = useMemo(() => [...new Set(data.map(r => r.year))].sort(), [data])
   const latestYear = years[years.length - 1]
   // Default year is the latest available; elide from URL when matching.
@@ -814,16 +831,10 @@ function GeoSankeyInner({ data, clean = false }: Props) {
         style={fullscreen
           ? { width: '100%', flex: 1, position: 'relative', minHeight: 0 }
           : {
-              width: '100%', height: `${mapHeight}px`, position: 'relative', borderRadius: '8px', overflow: 'hidden', resize: 'vertical', minHeight: 300, maxHeight: 1200,
+              width: '100%', height: `${mapHeight}px`, position: 'relative', borderRadius: '8px', overflow: 'hidden',
               outline: mapFocused ? '2px solid rgba(100, 160, 255, 0.5)' : 'none',
             }
         }
-        onMouseUp={e => {
-          if (fullscreen) return
-          const el = e.currentTarget
-          const h = el.offsetHeight
-          if (h !== mapHeight) { setMapHeight(h); sessionStorage.setItem(MAP_HEIGHT_KEY, String(h)) }
-        }}
       >
         <MapGL
           ref={mapRef}
@@ -1315,6 +1326,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           })}
         </div>}
       </div>
+      {!fullscreen && !clean && <MapResizeHandle height={mapHeight} onResize={setMapHeight} maxHeight={1200} />}
       {!clean && <div className="controls" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: '0.5rem' }}>
         <Toggle
           aria-label="Direction"
