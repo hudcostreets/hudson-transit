@@ -59,6 +59,14 @@ function GitHubIcon() {
   )
 }
 
+function InfoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: '1em', height: '1em' }}>
+      <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16zm-1 4.5a1.25 1.25 0 112.5 0 1.25 1.25 0 01-2.5 0zM11 11h2v6.5h-2z" />
+    </svg>
+  )
+}
+
 function ThemeIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: '1em', height: '1em' }}>
@@ -80,6 +88,12 @@ const baseActions: SpeedDialAction[] = [
     label: 'GitHub',
     icon: <GitHubIcon />,
     href: 'https://github.com/hudcostreets/hudson-transit',
+  },
+  {
+    key: 'credits',
+    label: 'Sources & credits',
+    icon: <InfoIcon />,
+    onClick: () => document.getElementById('credits')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
   },
   {
     key: 'theme',
@@ -143,6 +157,12 @@ function App() {
               Travel into Manhattan&rsquo;s Central Business District (below 60th St), {page === 'history' ? '1932' : '2014'}&ndash;2024.
               From <a href="https://www.nymtc.org/hub-bound-travel">NYMTC Hub Bound Travel</a> reports
               (browse the source reports and extracted data under <a href="/files">/files</a>).
+            </p>
+            <p id="credits">
+              Maps: data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors,
+              basemap &copy; <a href="https://carto.com/attributions">CARTO</a>,
+              drawn with <a href="https://maplibre.org/">MapLibre</a>.
+              Code on <a href="https://github.com/hudcostreets/hudson-transit">GitHub</a>.
             </p>
             <p>
               <a href="https://hudcostreets.org">Hudson County Complete Streets</a>

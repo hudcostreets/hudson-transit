@@ -58,7 +58,7 @@ async function open(page: Page, url: string, root: string) {
   // Loaded, so that `focusToZoom` (attached in `onLoad`) is listening: MapLibre writes its credits once the style has
   // loaded, and its first tiles have come in once the network's idle. (The map can be made again before then, so
   // `root`, not the map, is what's watched.)
-  await expect(page.locator(`${root} .maplibregl-ctrl-attrib-inner`)).toContainText('MapLibre', { timeout: 20_000 })
+  await expect(page.locator(`${root} .maplibregl-ctrl-attrib-inner`)).toContainText('CARTO', { timeout: 20_000 })
   await page.waitForLoadState('networkidle')
   await page.evaluate(root => {
     const el = document.querySelector(root)!
@@ -151,13 +151,14 @@ test.describe('Map gestures', () => {
 
   test.describe('credits', () => {
     for (const [url, root] of [['/', NJ], ['/nyc', NYC]] as const) {
+      // The basemap's (MapLibre's own is in the footer: nothing asks for it on the map)
       test(`${url}: every credit shows, none under the map's panels @phone`, async ({ page }) => {
         await open(page, url, root)
         // Each link, and whether it's what's on top at its middle
         await expect.poll(() => page.evaluate(root => [...document.querySelectorAll(`${root} .maplibregl-ctrl-attrib-inner a`)].map(a => {
           const { x, y, width, height } = a.getBoundingClientRect()
           return [a.textContent, a.contains(document.elementFromPoint(x + width / 2, y + height / 2))]
-        }), root)).toEqual([['MapLibre', true], ['OpenStreetMap', true], ['CARTO', true]])
+        }), root)).toEqual([['OpenStreetMap', true], ['CARTO', true]])
       })
     }
   })

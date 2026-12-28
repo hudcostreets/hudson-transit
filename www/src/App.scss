@@ -756,12 +756,18 @@ footer {
   }
 }
 
-// MapLibre attribution: compact dark-mode, no toggle button
-.maplibregl-ctrl-attrib {
-  font-size: 9px !important;
-  background: transparent !important;
-  opacity: 0.5;
-  a { color: var(--text-muted) !important; }
+// Map credits (`MapCredits`): small, but legible over the dark basemap at full strength (CARTO's terms: "Not hidden,
+// faded or behind a click"); no toggle button
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  line-height: 1.35;
+  padding: 1px 5px;
+  background: rgba(0, 0, 0, 0.55);
+  border-top-right-radius: 4px;
+  color: #c8c8c8;
+  a { color: #c8c8c8; }
+  // Where they wrap (on `/`, beside the panel), two even lines rather than a lone "CARTO" under a dangling "©"
+  .maplibregl-ctrl-attrib-inner { text-wrap: balance; }
 }
 .maplibregl-ctrl-attrib-button { display: none !important; }
 // The credits sit at the map's bottom left (`MapCredits`); where the flow map's panel takes the bottom right (at least
