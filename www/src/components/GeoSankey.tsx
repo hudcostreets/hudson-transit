@@ -4,7 +4,7 @@ import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
-import { MAP_CREDITS } from '../lib/map-credits'
+import { MapCredits } from './MapCredits'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
@@ -834,7 +834,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           style={{ width: '100%', height: '100%' }}
           mapStyle="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"
           {...FOCUS_TO_ZOOM}
-          attributionControl={MAP_CREDITS}
+          attributionControl={false}
           onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
           onClick={e => {
             const shift = (e.originalEvent as MouseEvent | undefined)?.shiftKey
@@ -1173,6 +1173,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
             }
             return markers
           })()}
+          <MapCredits />
         </MapGL>
         {/* Ferry edit mode: per-node rotation/velocity handles */}
         {editMode && ferrySel.selection?.type === 'node' && (() => {

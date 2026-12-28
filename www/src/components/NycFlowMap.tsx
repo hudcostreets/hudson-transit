@@ -16,7 +16,7 @@ import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MaplibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
-import { MAP_CREDITS } from '../lib/map-credits'
+import { MapCredits } from './MapCredits'
 import { useUrlState, codeParam } from 'use-prms'
 import { pxToHalfDeg, pxToDeg, offsetPath, ribbonArrow, flowFillPaint } from 'geo-sankey'
 import type { LatLon } from 'geo-sankey'
@@ -367,7 +367,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           zoom={mapView.zoom}
           onMove={e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
           {...FOCUS_TO_ZOOM}
-          attributionControl={MAP_CREDITS}
+          attributionControl={false}
           onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
           interactiveLayerIds={['flow-fills', 'flow-hover']}
           onMouseMove={e => {
@@ -445,6 +445,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
               </Marker>
             )
           })}
+          <MapCredits />
         </MapGL>
         {hoveredKey && (() => {
           const [cid, mode] = hoveredKey.split('|') as [CrossingId, NycMode]

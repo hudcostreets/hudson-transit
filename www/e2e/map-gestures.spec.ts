@@ -149,6 +149,19 @@ test.describe('Map gestures', () => {
     })
   })
 
+  test.describe('credits', () => {
+    for (const [url, root] of [['/', NJ], ['/nyc', NYC]] as const) {
+      test(`${url}: every credit shows, none under the map's panels @phone`, async ({ page }) => {
+        await open(page, url, root)
+        // Each link, and whether it's what's on top at its middle
+        await expect.poll(() => page.evaluate(root => [...document.querySelectorAll(`${root} .maplibregl-ctrl-attrib-inner a`)].map(a => {
+          const { x, y, width, height } = a.getBoundingClientRect()
+          return [a.textContent, a.contains(document.elementFromPoint(x + width / 2, y + height / 2))]
+        }), root)).toEqual([['MapLibre', true], ['OpenStreetMap', true], ['CARTO', true]])
+      })
+    }
+  })
+
   test.describe('by mouse', () => {
     test.skip(({ isMobile }) => isMobile, 'a scroll wheel, on a desktop')
 

@@ -750,6 +750,9 @@ footer {
   a { color: var(--text-muted) !important; }
 }
 .maplibregl-ctrl-attrib-button { display: none !important; }
+// The credits sit at the map's bottom left (`MapCredits`); where the flow map's panel takes the bottom right (at least
+// 200px wide, 8px in), they wrap to stay left of it.
+.geo-sankey:has(.geo-sankey-panel) .maplibregl-ctrl-bottom-left { max-width: calc(100% - 216px); }
 
 // SpeedDial badge chevron: visible on dark bg
 .kbd-speed-dial-chevron.kbd-speed-dial-badge {
