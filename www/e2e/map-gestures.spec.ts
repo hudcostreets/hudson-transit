@@ -4,7 +4,8 @@ import { test, expect, type Page } from './fixtures'
 /**
  * The flow maps (`/`'s `#map`, `/nyc`'s `#nyc-flow-map`) pass page scrolls over them until clicked or tapped, with
  * MapLibre's hint held back once it can't help: `@rdub/deck-map`'s `focusToZoom`. These check hbt's wiring; deck-map's
- * own tests cover the timing.
+ * own tests cover the timing. Their credits stay open throughout, even after a drag: hbt hides the (i) that would show
+ * them again.
  */
 
 const NYC = 'section#nyc-flow-map'
@@ -19,6 +20,8 @@ type State = {
   hinted: boolean
   /** The frame's focus outline */
   focused: boolean
+  /** The credits: `full` (always open), or MapLibre's compact control, `open` or `folded` into its (i), which hbt hides */
+  credits: 'full' | 'open' | 'folded'
   /** The map's view in the URL (`lat_lng_zoom`), absent at the default view */
   ll: string | null
 }
@@ -29,10 +32,13 @@ const state = (page: Page, root: string): Promise<State> => page.evaluate(root =
   const map = document.querySelector<HTMLElement>(`${root} .maplibregl-map`)!
   let frame: HTMLElement | null = map
   while (frame && !frame.style.outline) frame = frame.parentElement
+  const attrib = map.querySelector('.maplibregl-ctrl-attrib')!
   return {
     gestures: map.querySelector('.maplibregl-cooperative-gesture-screen') ? 'blocked' as const : 'on' as const,
     hinted: !!(window as Window_).hinted,
     focused: !!frame && frame.style.outline !== 'none',
+    credits: !attrib.classList.contains('maplibregl-compact') ? 'full' as const
+      : attrib.classList.contains('maplibregl-compact-show') ? 'open' as const : 'folded' as const,
     ll: new URLSearchParams(location.search).get('ll'),
   }
 }, root)
@@ -116,56 +122,62 @@ test.describe('Map gestures', () => {
     test('/nyc: an up swipe over the map scrolls the page, with no hint @phone', async ({ page, context, errors }) => {
       const touch = finger(page, await context.newCDPSession(page))
       const { cx, cy } = await open(page, '/nyc', NYC)
-      await expect.poll(() => state(page, NYC)).toEqual({ gestures: 'blocked', hinted: false, focused: false, ll: null })
+      await expect.poll(() => state(page, NYC)).toEqual({ gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: null })
       const y0 = await scrollY(page)
       await touch.swipe(cx, cy + 80, 0, -160)
       expect([await scrollY(page) > y0, await state(page, NYC)]).toEqual([
-        true, { gestures: 'blocked', hinted: false, focused: false, ll: null },
+        true, { gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: null },
       ])
       expect(errors).toEqual([])
     })
 
-    test('/: a tap focuses the map; one finger then pans it; scrolling on lets go @phone', async ({ page, context }) => {
+    test('/: a tap focuses the map; one finger then pans it, leaving the credits open; scrolling on lets go @phone', async ({ page, context }) => {
       const touch = finger(page, await context.newCDPSession(page))
       const { cx, cy } = await open(page, '/', NJ)
-      await expect.poll(() => state(page, NJ)).toEqual({ gestures: 'blocked', hinted: false, focused: false, ll: null })
+      await expect.poll(() => state(page, NJ)).toEqual({ gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: null })
       // `focusToZoom` attaches in `onLoad`, which can follow the idle network: tap until it's listening
       await expect(async () => {
         await touch.tap(cx, cy)
-        expect(await state(page, NJ)).toEqual({ gestures: 'on', hinted: false, focused: true, ll: null })
+        expect(await state(page, NJ)).toEqual({ gestures: 'on', hinted: false, focused: true, credits: 'full', ll: null })
       }).toPass({ timeout: 15_000 })
       await touch.swipe(cx - 70, cy, 140, 6)
       await expect.poll(async () => (await state(page, NJ)).ll, { timeout: 15_000 }).toMatch(MOVED)
       await page.evaluate(() => scrollBy(0, 200))
       await expect.poll(async () => (await state(page, NJ)).gestures).toBe('blocked')
       const after = await state(page, NJ)
-      expect({ ...after, ll: MOVED.test(after.ll ?? '') }).toEqual({ gestures: 'blocked', hinted: false, focused: false, ll: true })
+      expect({ ...after, ll: MOVED.test(after.ll ?? '') }).toEqual({ gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: true })
     })
   })
 
   test.describe('by mouse', () => {
     test.skip(({ isMobile }) => isMobile, 'a scroll wheel, on a desktop')
 
-    /** One wheel turn down over the map's middle (deck-map's `wheel.spec.ts` explains why one); whether the page scrolled */
+    /**
+     * One wheel turn down over the map's middle (deck-map's `wheel.spec.ts` explains why one); whether the page scrolled
+     * within 1.5 s (a busy machine can take a while to start the smooth scroll)
+     */
     async function wheel(page: Page, cx: number, cy: number) {
       await page.mouse.move(cx, cy)
       const y0 = await scrollY(page)
       await page.mouse.wheel(0, 100)
-      await page.waitForTimeout(300)
-      return await scrollY(page) > y0
+      for (let t = 0; t < 1500; t += 100) {
+        await page.waitForTimeout(100)
+        if (await scrollY(page) > y0) return true
+      }
+      return false
     }
 
     test('/nyc: a wheel turn over the map scrolls the page and hints; after a click it zooms the map, and once let go, scrolls the page with no hint', async ({ page, errors }) => {
       const { cx, cy } = await open(page, '/nyc', NYC)
-      await expect.poll(() => state(page, NYC)).toEqual({ gestures: 'blocked', hinted: false, focused: false, ll: null })
+      await expect.poll(() => state(page, NYC)).toEqual({ gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: null })
       expect([await wheel(page, cx, cy), await state(page, NYC)]).toEqual([
-        true, { gestures: 'blocked', hinted: true, focused: false, ll: null },
+        true, { gestures: 'blocked', hinted: true, focused: false, credits: 'full', ll: null },
       ])
       let at = await center(page, NYC)
       // `focusToZoom` attaches in `onLoad`, which can follow the idle network: click until it's listening
       await expect(async () => {
         await page.mouse.click(at.cx, at.cy)
-        expect(await state(page, NYC)).toEqual({ gestures: 'on', hinted: true, focused: true, ll: null })
+        expect(await state(page, NYC)).toEqual({ gestures: 'on', hinted: true, focused: true, credits: 'full', ll: null })
       }).toPass({ timeout: 15_000 })
       // With the whole suite running, a wheel turn the map takes sometimes doesn't move it: turn until it does
       await expect(async () => {
@@ -180,14 +192,14 @@ test.describe('Map gestures', () => {
       const scrolled = await wheel(page, at.cx, at.cy)
       const after = await state(page, NYC)
       expect([scrolled, { ...after, ll: MOVED.test(after.ll ?? '') }]).toEqual([
-        true, { gestures: 'blocked', hinted: false, focused: false, ll: true },
+        true, { gestures: 'blocked', hinted: false, focused: false, credits: 'full', ll: true },
       ])
       expect(errors).toEqual([])
     })
 
     test('/?fs=1: in fullscreen the map takes the wheel, with no hint and no focus outline', async ({ page }) => {
       const { cx, cy } = await open(page, '/?fs=1', FULLSCREEN)
-      await expect.poll(() => state(page, FULLSCREEN)).toEqual({ gestures: 'on', hinted: false, focused: false, ll: null })
+      await expect.poll(() => state(page, FULLSCREEN)).toEqual({ gestures: 'on', hinted: false, focused: false, credits: 'full', ll: null })
       expect(await wheel(page, cx, cy)).toBe(false)
       await expect.poll(async () => (await state(page, FULLSCREEN)).ll, { timeout: 15_000 }).toMatch(MOVED)
       expect((await state(page, FULLSCREEN)).hinted).toBe(false)
