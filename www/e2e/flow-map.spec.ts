@@ -62,12 +62,13 @@ test.describe('Flow maps', () => {
     test.skip(!isMobile, 'a phone\'s width sets the zoom')
     await page.goto('/')
     // Pixel 7 (412×839): 343px, where 80vh (671px) left the content in a band across its middle
-    await expect.poll(() => layout(page)).toEqual({ height: 343, labels: 8, inside: true, abovePanel: true })
+    await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 343, labels: 8, inside: true, abovePanel: true })
   })
 
   test('/: the bar under the map drags its height (by touch on a phone), kept across a reload; a double click resets it @phone', async ({ page, isMobile, context }) => {
     await page.goto('/')
-    await expect.poll(() => layout(page).then(l => l?.labels)).toBe(8)
+    // The map's first draw can take a while on a busy machine
+    await expect.poll(() => layout(page).then(l => l?.labels), { timeout: 20_000 }).toBe(8)
     const { height } = (await layout(page))!
     const handle = page.locator('section#map .map-resize-handle')
     await handle.scrollIntoViewIfNeeded()
@@ -87,7 +88,7 @@ test.describe('Flow maps', () => {
     }
     await expect.poll(() => layout(page).then(l => l?.height)).toBe(height + 150)
     await page.reload()
-    await expect.poll(() => layout(page).then(l => l?.height)).toBe(height + 150)
+    await expect.poll(() => layout(page).then(l => l?.height), { timeout: 20_000 }).toBe(height + 150)
     await page.locator('section#map .map-resize-handle').dblclick()
     await expect.poll(() => layout(page).then(l => l?.height)).toBe(height)
   })

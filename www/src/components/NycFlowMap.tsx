@@ -145,14 +145,19 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   }, [vehicles, buses, detail, appendixIii, subwayGrouping])
 
   // Maplibre kicker: occasionally lands on a black canvas under strict mode
-  // until we drive resize + repaint. ResizeObserver + poll until carto loads.
+  // until we drive resize + repaint. ResizeObserver + poll until the basemap's
+  // style and tiles have loaded. It resizes only a canvas that no longer fits its
+  // container: `resize()` also stops any gesture under way, such as a wheel
+  // turn's zoom before its first frame, which on a slow machine was every one.
   const containerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     let cancelled = false
     const kick = () => {
       const m = mapRef.current?.getMap()
       if (!m) return
-      m.resize()
+      const { clientWidth, clientHeight } = m.getContainer()
+      const canvas = m.getCanvas()
+      if (canvas.clientWidth !== clientWidth || canvas.clientHeight !== clientHeight) m.resize()
       m.triggerRepaint()
     }
     const el = containerRef.current
@@ -165,8 +170,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
       if (cancelled) return
       kick()
       const m = mapRef.current?.getMap()
-      // `isSourceLoaded` throws until the style has added the source.
-      if (m?.getSource('carto') && m.isSourceLoaded('carto')) return
+      if (m?.isStyleLoaded() && m.areTilesLoaded()) return
       setTimeout(poll, 200)
     }
     setTimeout(poll, 50)

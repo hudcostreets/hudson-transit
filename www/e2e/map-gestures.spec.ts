@@ -163,6 +163,22 @@ test.describe('Map gestures', () => {
     }
   })
 
+  for (const [url, root] of [['/', NJ], ['/nyc', NYC]] as const) {
+    // MapLibre's `resize()` also stops any gesture under way: a wheel turn's zoom before its first frame, which on a slow
+    // machine was every one while `/nyc` resized its map every 200 ms, for good
+    test(`${url}: once drawn, the map's canvas is left alone @phone`, async ({ page }) => {
+      await open(page, url, root)
+      const writes = await page.evaluate(root => new Promise<number>(resolve => {
+        const canvas = document.querySelector(`${root} canvas.maplibregl-canvas`)!
+        let n = 0
+        const observer = new MutationObserver(records => { n += records.length })
+        observer.observe(canvas, { attributes: true, attributeFilter: ['width', 'height', 'style'] })
+        setTimeout(() => { observer.disconnect(); resolve(n) }, 1000)
+      }), root)
+      expect(writes).toBe(0)
+    })
+  }
+
   test.describe('by mouse', () => {
     test.skip(({ isMobile }) => isMobile, 'a scroll wheel, on a desktop')
 
