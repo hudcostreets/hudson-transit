@@ -7,6 +7,7 @@ import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
 import { MapCredits } from './MapCredits'
 import { MapResizeHandle } from './MapResize'
 import { useMapHeight } from '../lib/map-height'
+import { leaderEnd, slideIntoMap } from '../lib/label-slide'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
@@ -807,6 +808,31 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MaplibreMap | null>(null)
   const mapFocused = useFocusToZoom(map, mapContainerRef, { free: fullscreen })
+  // The map's and its labels' widths, for sliding labels clear of the map's edges (`slideIntoMap`)
+  const [mapWidth, setMapWidth] = useState(0)
+  useEffect(() => {
+    const el = mapContainerRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setMapWidth(el.clientWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const [liWidths, setLiWidths] = useState<Record<string, number>>({})
+  const liObserver = useRef<ResizeObserver | null>(null)
+  useEffect(() => () => liObserver.current?.disconnect(), [])
+  const observeLi = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
+    const ro = liObserver.current ??= new ResizeObserver(entries => setLiWidths(prev => {
+      let next = prev
+      for (const { target } of entries) {
+        const { dataset: { li }, offsetWidth } = target as HTMLElement
+        if (li && prev[li] !== offsetWidth) next = { ...next, [li]: offsetWidth }
+      }
+      return next
+    }))
+    ro.observe(el)
+    return () => ro.unobserve(el)
+  }, [])
   // The page behind the fullscreen map shouldn't scroll (or show a scrollbar).
   useEffect(() => {
     if (!fullscreen) return
@@ -1114,26 +1140,27 @@ function GeoSankeyInner({ data, clean = false }: Props) {
             // LI's actual rendered position. All pixel offsets live inside
             // SVG so leader + LI stay aligned at any zoom.
             const markers: React.ReactNode[] = []
+            // Screen px per degree of longitude (Mercator: the same at any latitude), to find each tip's x in the map
+            const pxPerDegLng = 512 * Math.pow(2, mapView.zoom) / 360
             for (const li of lis) {
               const { flow: f, key, pos, anchor } = li
               const yOff = yShift.get(key) ?? 0
-              const totalYShift = yOff
+              // Slide the LI along the map's width, rather than past its edge
+              const liWidth = liWidths[key] ?? 0
+              const tipX = mapWidth / 2 + (pos[1] - mapView.lng) * pxPerDegLng
+              const xOff = LI_X_OFFSET + (mapWidth && liWidth
+                ? slideIntoMap({ x: tipX, offset: LI_X_OFFSET, width: liWidth, mapWidth })
+                : 0)
               const active = activeKey === key
               const pinned = pinnedKey === key
               const faded = activeKey && !active
               const color = flowColor(f)
               const modeIcon = MODE_ICON[f.mode]
               const agencies = CROSSING_AGENCY[f.crossing] ?? []
-              // Leader line: only draw when LI is visibly displaced. Anchored
-              // at the geographic point; line runs from (0,0) to the LI's
-              // actual rendered (x, y). Sign of `LI_X_OFFSET` flips with
-              // direction so the leader points east on entering, west on
-              // leaving.
-              if (Math.abs(totalYShift) >= 4) {
-                const w = Math.abs(LI_X_OFFSET) + 4
-                const h = Math.abs(totalYShift) + 4
-                const y1 = totalYShift >= 0 ? 0 : h
-                const y2 = totalYShift >= 0 ? h : 0
+              // Leader line: only when the LI is displaced from its tip, from
+              // the tip to the LI's nearest side (`leaderEnd`).
+              const end = leaderEnd(anchor, xOff, yOff, liWidth, LI_HEIGHT)
+              if (end) {
                 markers.push(
                   // Include direction in the React key. `react-maplibre`'s
                   // `Marker` constructs the underlying `maplibre-gl.Marker`
@@ -1144,8 +1171,8 @@ function GeoSankeyInner({ data, clean = false }: Props) {
                   <Marker key={`leader-${key}-${direction}`} longitude={pos[1]} latitude={pos[0]} anchor="top-left"
                     style={{ pointerEvents: 'none' }}
                   >
-                    <svg width={w} height={h} style={{ overflow: 'visible', display: 'block' }}>
-                      <line x1={0} y1={y1} x2={LI_X_OFFSET} y2={y2}
+                    <svg width={1} height={1} style={{ overflow: 'visible', display: 'block' }}>
+                      <line x1={0} y1={0} x2={end[0]} y2={end[1]}
                         stroke={color} strokeWidth={1} strokeDasharray="2 2" opacity={0.7} />
                     </svg>
                   </Marker>,
@@ -1153,10 +1180,12 @@ function GeoSankeyInner({ data, clean = false }: Props) {
               }
               markers.push(
                 <Marker key={`${key}-${direction}`} longitude={pos[1]} latitude={pos[0]} anchor={anchor}
-                  offset={[LI_X_OFFSET, yOff]}
+                  offset={[xOff, yOff]}
                   style={{ pointerEvents: 'auto' }}
                 >
                     <div
+                      ref={observeLi}
+                      data-li={key}
                       className={`geo-sankey-inline-label${active ? ' active' : ''}${faded ? ' faded' : ''}${pinned ? ' pinned' : ''}`}
                       onMouseEnter={() => setHoveredKey(key)}
                       onMouseLeave={() => setHoveredKey(null)}

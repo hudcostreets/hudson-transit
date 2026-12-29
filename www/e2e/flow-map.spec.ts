@@ -65,6 +65,25 @@ test.describe('Flow maps', () => {
     await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 343, labels: 8, inside: true, abovePanel: true })
   })
 
+  // A view panned 200px right of the default, which put the labels past the map's right edge: all 8 on a Pixel 7,
+  // 3 on a desktop
+  test('/: once a pan takes its labels toward the map\'s right edge, they slide left to stay inside it @phone', async ({ page, isMobile }) => {
+    await page.goto(isMobile ? '/?ll=40.7378_-74.0441_11.01' : '/?ll=40.7442_-74.0381_12.62')
+    const labels = () => page.locator('section#map').evaluate(sec => {
+      const mapEl = sec.querySelector('.maplibregl-map')
+      if (!mapEl) return null
+      const map = mapEl.getBoundingClientRect()
+      const rects = [...sec.querySelectorAll('.geo-sankey-inline-label')].map(e => e.getBoundingClientRect())
+      return {
+        labels: rects.length,
+        inside: rects.every(r => r.left >= map.left && r.right <= map.right),
+        // From the map's right edge to the rightmost label's
+        margin: Math.round(map.right - Math.max(...rects.map(r => r.right))),
+      }
+    })
+    await expect.poll(labels, { timeout: 20_000 }).toEqual({ labels: 8, inside: true, margin: 6 })
+  })
+
   test('/: the bar under the map drags its height (by touch on a phone), kept across a reload; a double click resets it @phone', async ({ page, isMobile, context }) => {
     await page.goto('/')
     // The map's first draw can take a while on a busy machine
