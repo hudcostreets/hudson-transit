@@ -84,6 +84,42 @@ test.describe('Flow maps', () => {
     await expect.poll(labels, { timeout: 20_000 }).toEqual({ labels: 8, inside: true, margin: 6 })
   })
 
+  /** `/`'s labels' edges (left, top, right, bottom), in px from its map's top left */
+  const labelEdges = (page: Page) => page.locator('section#map').evaluate(sec => {
+    const map = sec.querySelector('.maplibregl-map')?.getBoundingClientRect()
+    if (!map) return []
+    return [...sec.querySelectorAll('.geo-sankey-inline-label')].map(e => {
+      const r = e.getBoundingClientRect()
+      return [r.left - map.left, r.top - map.top, r.right - map.left, r.bottom - map.top]
+    })
+  })
+  const ll = (page: Page) => new URL(page.url()).searchParams.get('ll')
+
+  // react-map-gl applies a new view to the map only while it isn't moving, so a drag's last move, which renders while
+  // it still is, never reached it: the map stayed that move (here 50px) behind its URL, and its labels' slide with it
+  test('/: after a drag, the map shows the view in its URL @phone', async ({ page }) => {
+    await page.goto('/')
+    await expect.poll(() => labelEdges(page).then(e => e.length), { timeout: 20_000 }).toBe(8)
+    const b = (await page.locator('section#map canvas.maplibregl-canvas').boundingBox())!
+    const x = b.x + b.width / 3, y = b.y + b.height * 0.8
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    // A pause after each move: the drag ends at rest, with no inertia to move the map again after it
+    for (const dx of [50, 100, 150, 200]) {
+      await page.mouse.move(x + dx, y)
+      await page.waitForTimeout(300)
+    }
+    await page.mouse.up()
+    await page.waitForTimeout(500)
+    const dragged = await labelEdges(page)
+    await page.goto(`/?ll=${ll(page)}`)
+    await expect.poll(() => labelEdges(page).then(e => e.length), { timeout: 20_000 }).toBe(8)
+    const loaded = await labelEdges(page)
+    // To within the URL's rounding (4 decimals: under 1px)
+    const off = Math.max(...dragged.flatMap((e, i) => e.map((v, j) => Math.abs(v - loaded[i][j]))))
+    expect(off).toBeLessThanOrEqual(1)
+  })
+
   test('/: the bar under the map drags its height (by touch on a phone), kept across a reload; a double click resets it @phone', async ({ page, isMobile, context }) => {
     await page.goto('/')
     // The map's first draw can take a while on a busy machine

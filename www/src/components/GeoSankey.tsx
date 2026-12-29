@@ -16,7 +16,7 @@ import Toggle from './Toggle'
 import { NJ_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
 import MapControls, {
   ARROW_WING, ARROW_LEN,
-  useMapWidthScale, useMapGeoScale, useMapHitPad, useMapView,
+  useMapWidthScale, useMapGeoScale, useMapHitPad, useMapView, useSettleView,
 } from './MapControls'
 import type { LatLon, FlowGraph } from 'geo-sankey'
 import {
@@ -399,6 +399,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [hitPad, setHitPad] = useMapHitPad()
 
   const [mapView, setMapView] = useMapView(useCallback(() => defaultView(direction), [direction]))
+  const settleView = useSettleView()
 
   const filtered = useMemo(
     () => filterCrossings(data, direction, timePeriod),
@@ -868,6 +869,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
           latitude={mapView.lat}
           zoom={mapView.zoom}
           onMove={editMode && ferryDrag.dragging ? undefined : e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
+          onMoveEnd={settleView}
           style={{ width: '100%', height: '100%' }}
           mapStyle="https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"
           {...FOCUS_TO_ZOOM}

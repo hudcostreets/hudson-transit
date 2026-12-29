@@ -6,7 +6,7 @@
 //   hp = hit pad      (px hit-padding around ribbons for hover detection)
 //   ll = view (lat_lng_zoom)
 
-import { useMemo } from 'react'
+import { useMemo, useReducer } from 'react'
 import { useUrlState } from 'use-prms'
 import { resolveArrowDefaults } from 'geo-sankey'
 import { MAP_PARAMS } from '../lib/param-docs'
@@ -46,6 +46,17 @@ export function useMapView(defaultView: () => MapView) {
     }
   }, [defaultView])
   return useUrlState('ll', param, { describe: MAP_PARAMS.ll })
+}
+
+/**
+ * An `onMoveEnd` for a map whose view is `useMapView`'s: it renders once more after a pan or zoom. react-map-gl applies
+ * a new view to the map only while it isn't moving, so a gesture's last move, which renders while it still is, would
+ * otherwise never reach it: the map stays one move behind its view state (and the URL's `ll`), by as much as that
+ * move's step.
+ */
+export function useSettleView() {
+  const [, render] = useReducer((n: number) => n + 1, 0)
+  return render
 }
 
 const sliderLabel: React.CSSProperties = {

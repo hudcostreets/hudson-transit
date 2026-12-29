@@ -35,7 +35,7 @@ import { CBD_DIR_OPTIONS, timeToggleOptions } from '../lib/control-options'
 import { MergedIcon, SplitIcon } from './control-icons'
 import MapControls, {
   ARROW_WING, ARROW_LEN,
-  useMapWidthScale, useMapGeoScale, useMapView,
+  useMapWidthScale, useMapGeoScale, useMapView, useSettleView,
 } from './MapControls'
 import { CrossingIcon, SKIP_LABEL_CROSSINGS } from './nyc-crossing-icons'
 import { NYC_PARAMS } from '../lib/param-docs'
@@ -134,6 +134,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
 
   const mapRef = useRef<MapRef>(null)
   const [mapView, setMapView] = useMapView(defaultView)
+  const settleView = useSettleView()
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
   // The hover box's place, beside the pointer
   const [hoverBox, setHoverBox] = useState<CSSProperties | null>(null)
@@ -359,6 +360,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           latitude={mapView.lat}
           zoom={mapView.zoom}
           onMove={e => setMapView({ lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom })}
+          onMoveEnd={settleView}
           {...FOCUS_TO_ZOOM}
           attributionControl={false}
           onLoad={() => setMap(mapRef.current?.getMap() ?? null)}
