@@ -7,7 +7,7 @@ import { FOCUS_TO_ZOOM, useFocusToZoom } from '@rdub/deck-map'
 import { MapCredits } from './MapCredits'
 import { MapResizeHandle } from './MapResize'
 import { useMapHeight } from '../lib/map-height'
-import { leaderEnd, slideIntoMap } from '../lib/label-slide'
+import { leaderEnd, slideIntoMap, spreadLabels } from '../lib/label-slide'
 import type { CrossingRecord, Direction, TimePeriod } from '../lib/types'
 import { DEFAULT_SCHEME } from '../lib/colors'
 import { filterCrossings } from '../lib/transform'
@@ -152,6 +152,27 @@ function labelFontPx(w: number): number {
   return Math.min(16, Math.max(12, 10 + 0.005 * w))
 }
 
+/** How the LIs lay out: one row with operator logos (`row`), one row without them (`bare`; the panel legend still has
+ *  them), or two rows, the name over the logos and count (`two`). By default `row`, or `bare` on a map narrower than
+ *  `NARROW_W`, where logos would make each LI over half the map's width. */
+export type LabelLayout = 'row' | 'bare' | 'two'
+const NARROW_W = 600
+function autoLayout(w: number): LabelLayout {
+  return w < NARROW_W ? 'bare' : 'row'
+}
+// Each layout's widest and tallest LI, in ems of its font: widest across directions, times and years (Amtrak/NJT with
+// both logos, or "Lincoln (Autos)" and a 5-digit count without them).
+const LI_EMS: Record<LabelLayout, { width: number; height: number }> = {
+  row: { width: 19, height: 2.25 },
+  bare: { width: 15, height: 2.3 },
+  two: { width: 11.5, height: 4.1 },
+}
+const liHeightPx = (layout: LabelLayout, w: number) => Math.round(LI_EMS[layout].height * labelFontPx(w))
+const labelParam = {
+  encode: (v: LabelLayout | undefined) => v && { row: 'r', bare: 'b', two: '2' }[v],
+  decode: (s: string | undefined): LabelLayout | undefined => s ? ({ r: 'row', b: 'bare', 2: 'two' } as const)[s] : undefined,
+}
+
 const PAD = 20  // gutters around MAP_BB
 const MIN_MAP_HEIGHT = 240
 // What hangs below MAP_BB on a narrow map: the LI column, which starts at the topmost arrow tip (Lincoln (Autos), at
@@ -163,8 +184,8 @@ const PANEL_BAND = 57
 
 // Fit MAP_BB into a `W` × `H` map, with room for LI labels on the side they grow (east of termini entering NY, west
 // leaving) and modest gutters elsewhere. `byWidth`: the width sets the zoom (phones), leaving height to spare.
-function fit(W: number, H: number) {
-  const labelPad = 19 * labelFontPx(W) + 20   // ~longest LI width (Amtrak/NJT: icon + 2 logos)
+function fit(W: number, H: number, layout: LabelLayout) {
+  const labelPad = LI_EMS[layout].width * labelFontPx(W) + 20
   const contentW = Math.max(100, W - PAD - labelPad)
   const contentH = Math.max(100, H - 2 * PAD)
   const refLat = (MAP_BB.latMin + MAP_BB.latMax) / 2
@@ -179,14 +200,14 @@ function fit(W: number, H: number) {
 
 // Default map height. Wide screens: 90vh, at most 900px. Narrow ones (≤ 768px: 80vh at most), where the width sets the
 // zoom: just tall enough for the arrows, their labels and the panel, rather than a tall map with them in its middle.
-function defaultMapHeight(): number {
+function defaultMapHeight(layout: LabelLayout): number {
   if (typeof window === 'undefined') return 750
   const W = window.innerWidth
   const h = window.innerHeight
   const maxH = W <= 768 ? Math.round(h * 0.8) : Math.min(Math.round(h * 0.9), 900)
-  const { byWidth, pxPerDegLat } = fit(W, maxH)
+  const { byWidth, pxPerDegLat } = fit(W, maxH, layout)
   if (!byWidth) return maxH
-  const liH = Math.round(labelFontPx(W) * 2.25)
+  const liH = liHeightPx(layout, W)
   const bbH = (MAP_BB.latMax - MAP_BB.latMin) * pxPerDegLat
   const columnBottom = Math.max(bbH + liH / 2, (MAP_BB.latMax - TOP_TIP_LAT) * pxPerDegLat - liH / 2 + N_LIS * liH)
   return Math.round(Math.min(maxH, Math.max(MIN_MAP_HEIGHT, PAD + columnBottom + PANEL_BAND)))
@@ -194,10 +215,10 @@ function defaultMapHeight(): number {
 
 // The initial { lat, lng, zoom }, framing MAP_BB in a default-height map (`fit`). Where the width sets the zoom, MAP_BB
 // sits `PAD` below the top, the room under it going to the LI column and panel.
-function defaultView(direction: Direction): { lat: number; lng: number; zoom: number } {
+function defaultView(direction: Direction, layout: LabelLayout): { lat: number; lng: number; zoom: number } {
   const W = typeof window !== 'undefined' ? window.innerWidth : 1400
-  const H = defaultMapHeight()
-  const { zoom, byWidth, labelPad, refLat, pxPerDeg, pxPerDegLat } = fit(W, H)
+  const H = defaultMapHeight(layout)
+  const { zoom, byWidth, labelPad, refLat, pxPerDeg, pxPerDegLat } = fit(W, H, layout)
   const lngDelta = MAP_BB.lngMax - MAP_BB.lngMin
   const bbCenterLng = (MAP_BB.lngMin + MAP_BB.lngMax) / 2
   // Center the BB, then shift it away from the label side just enough to leave
@@ -380,7 +401,10 @@ interface Props {
 const MAP_HEIGHT_KEY = 'hbt:geo-sankey-height'
 
 function GeoSankeyInner({ data, clean = false }: Props) {
-  const [mapHeight, setMapHeight] = useMapHeight(MAP_HEIGHT_KEY, defaultMapHeight)
+  const [labelChoice] = useUrlState('lb', labelParam, { describe: INDEX_PARAMS.lb })
+  const winW = typeof window !== 'undefined' ? window.innerWidth : 1400
+  const layout = labelChoice ?? autoLayout(winW)
+  const [mapHeight, setMapHeight] = useMapHeight(MAP_HEIGHT_KEY, () => defaultMapHeight(layout))
   const years = useMemo(() => [...new Set(data.map(r => r.year))].sort(), [data])
   const latestYear = years[years.length - 1]
   // Default year is the latest available; elide from URL when matching.
@@ -398,7 +422,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [widthScale, setWidthScale] = useMapWidthScale()
   const [hitPad, setHitPad] = useMapHitPad()
 
-  const [mapView, setMapView] = useMapView(useCallback(() => defaultView(direction), [direction]))
+  const [mapView, setMapView] = useMapView(useCallback(() => defaultView(direction, layout), [direction, layout]))
   const settleView = useSettleView()
 
   const filtered = useMemo(
@@ -818,16 +842,16 @@ function GeoSankeyInner({ data, clean = false }: Props) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const [liWidths, setLiWidths] = useState<Record<string, number>>({})
+  const [liSizes, setLiSizes] = useState<Record<string, [number, number]>>({})
   const liObserver = useRef<ResizeObserver | null>(null)
   useEffect(() => () => liObserver.current?.disconnect(), [])
   const observeLi = useCallback((el: HTMLDivElement | null) => {
     if (!el) return
-    const ro = liObserver.current ??= new ResizeObserver(entries => setLiWidths(prev => {
+    const ro = liObserver.current ??= new ResizeObserver(entries => setLiSizes(prev => {
       let next = prev
       for (const { target } of entries) {
-        const { dataset: { li }, offsetWidth } = target as HTMLElement
-        if (li && prev[li] !== offsetWidth) next = { ...next, [li]: offsetWidth }
+        const { dataset: { li }, offsetWidth: w, offsetHeight: h } = target as HTMLElement
+        if (li && (prev[li]?.[0] !== w || prev[li]?.[1] !== h)) next = { ...next, [li]: [w, h] }
       }
       return next
     }))
@@ -1061,12 +1085,8 @@ function GeoSankeyInner({ data, clean = false }: Props) {
             const isLeaving = direction === 'leaving'
             const LI_X_OFFSET = isLeaving ? -10 : 10
             const liAnchor: 'left' | 'right' = isLeaving ? 'right' : 'left'
-            // LI height mirrors the clamp in .geo-sankey-inline-label's font-size.
-            // 16-px font → 36-px rendered LI; scale linearly with font-size.
-            const fontPx = typeof window !== 'undefined'
-              ? Math.min(16, Math.max(12, 10 + 0.005 * window.innerWidth))
-              : 16
-            const LI_HEIGHT = Math.round(fontPx * 2.25)
+            // Each LI's measured height, or until it's measured, its layout's tallest
+            const liHeight = (key: string) => liSizes[key]?.[1] ?? liHeightPx(layout, winW)
             const LI_GAP = 0
             // Actual screen px per degree of latitude at current zoom (MapLibre
             // Mercator). `pxToDeg(…, geoScale=1)` returns zoom-12 units and
@@ -1124,19 +1144,11 @@ function GeoSankeyInner({ data, clean = false }: Props) {
                 lis.push({ flow: f, key, pos, anchor: liAnchor, centerY: posY })
               })
             }
-            // De-bunch: greedy top-down spread so no two LIs overlap
-            // vertically. Only shifts down — LIs stay at their ideal y when
-            // there's room. Over the map's visible lat range, small lat deltas
-            // can produce sub-LI-height spacing at low zoom; this forces a
-            // readable column then.
+            // De-bunch: LIs whose tips crowd together (at low zoom, or Lincoln's and Amtrak's) spread into a column
+            // centered on their tips, each as near its tip as the others allow (`spreadLabels`).
             const sortedByY = [...lis].sort((a, b) => a.centerY - b.centerY)
-            const yShift = new Map<string, number>()
-            let prevY = -Infinity
-            for (const li of sortedByY) {
-              const targetY = Math.max(li.centerY, prevY + LI_HEIGHT + LI_GAP)
-              yShift.set(li.key, targetY - li.centerY)
-              prevY = targetY
-            }
+            const spread = spreadLabels(sortedByY.map(li => ({ y: li.centerY, height: liHeight(li.key) })), LI_GAP)
+            const yShift = new Map(sortedByY.map((li, i) => [li.key, spread[i] - li.centerY]))
             // Leader lines: one Marker per LI anchored at the LI's intended
             // geographic point, containing an SVG line that points at the
             // LI's actual rendered position. All pixel offsets live inside
@@ -1148,7 +1160,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
               const { flow: f, key, pos, anchor } = li
               const yOff = yShift.get(key) ?? 0
               // Slide the LI along the map's width, rather than past its edge
-              const liWidth = liWidths[key] ?? 0
+              const liWidth = liSizes[key]?.[0] ?? 0
               const tipX = mapWidth / 2 + (pos[1] - mapView.lng) * pxPerDegLng
               const xOff = LI_X_OFFSET + (mapWidth && liWidth
                 ? slideIntoMap({ x: tipX, offset: LI_X_OFFSET, width: liWidth, mapWidth })
@@ -1161,7 +1173,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
               const agencies = CROSSING_AGENCY[f.crossing] ?? []
               // Leader line: only when the LI is displaced from its tip, from
               // the tip to the LI's nearest side (`leaderEnd`).
-              const end = leaderEnd(anchor, xOff, yOff, liWidth, LI_HEIGHT)
+              const end = leaderEnd(anchor, xOff, yOff, liWidth, liHeight(key))
               if (end) {
                 markers.push(
                   // Include direction in the React key. `react-maplibre`'s
@@ -1188,27 +1200,37 @@ function GeoSankeyInner({ data, clean = false }: Props) {
                     <div
                       ref={observeLi}
                       data-li={key}
-                      className={`geo-sankey-inline-label${active ? ' active' : ''}${faded ? ' faded' : ''}${pinned ? ' pinned' : ''}`}
+                      className={`geo-sankey-inline-label ${layout}${active ? ' active' : ''}${faded ? ' faded' : ''}${pinned ? ' pinned' : ''}`}
                       onMouseEnter={() => setHoveredKey(key)}
                       onMouseLeave={() => setHoveredKey(null)}
                       onClick={() => togglePin(key)}
                     >
-                      {modeIcon && (
-                        <span style={{ backgroundColor: color, borderRadius: 3, padding: '1px 2px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span className="geo-sankey-panel-icon" style={{
-                            backgroundColor: '#fff',
-                            maskImage: `url(/icons/${modeIcon}.svg)`,
-                            WebkitMaskImage: `url(/icons/${modeIcon}.svg)`,
-                          }} />
-                        </span>
-                      )}
-                      {agencies.map(a => (
-                        <img key={a} src={`/icons/${a}.svg`} alt={a} style={{ flexShrink: 0 }} />
-                      ))}
-                      <span style={{ whiteSpace: 'nowrap' }}>{displayName(f.crossing, f.mode)}</span>
-                      <span style={{ fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
-                        {f.passengers.toLocaleString()}
-                      </span>
+                      {(() => {
+                        const icon = modeIcon && (
+                          <span style={{ backgroundColor: color, borderRadius: 3, padding: '1px 2px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <span className="geo-sankey-panel-icon" style={{
+                              backgroundColor: '#fff',
+                              maskImage: `url(/icons/${modeIcon}.svg)`,
+                              WebkitMaskImage: `url(/icons/${modeIcon}.svg)`,
+                            }} />
+                          </span>
+                        )
+                        const logos = layout !== 'bare' && agencies.map(a => (
+                          <img key={a} src={`/icons/${a}.svg`} alt={a} style={{ flexShrink: 0 }} />
+                        ))
+                        const name = <span style={{ whiteSpace: 'nowrap' }}>{displayName(f.crossing, f.mode)}</span>
+                        const count = (
+                          <span style={{ fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
+                            {f.passengers.toLocaleString()}
+                          </span>
+                        )
+                        return layout === 'two'
+                          ? <>
+                            <div className="li-row">{icon}{name}</div>
+                            <div className="li-row">{logos}{count}</div>
+                          </>
+                          : <>{icon}{logos}{name}{count}</>
+                      })()}
                     </div>
                 </Marker>,
               )

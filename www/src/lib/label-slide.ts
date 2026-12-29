@@ -56,3 +56,28 @@ export function leaderEnd(
   else end = null
   return end && Math.abs(end[1]) >= 4 ? end : null
 }
+
+/**
+ * Where to center a column of labels (px, + south), each as near its point's `y` as it can be without overlapping its
+ * neighbors: least squared displacement, keeping their order and `gap` apart. Labels whose points crowd together move
+ * apart evenly, up as well as down, centered on their points rather than hanging below the first. `items` are in
+ * order of `y`.
+ */
+export function spreadLabels(items: { y: number; height: number }[], gap = 0): number[] {
+  // Each label's least distance below the first, by which isotonic regression ("pool adjacent violators") on
+  // `y - offset` gives the column's best non-overlapping fit
+  const offsets: number[] = []
+  items.forEach(({ height }, i) => {
+    offsets.push(i ? offsets[i - 1] + (items[i - 1].height + height) / 2 + gap : 0)
+  })
+  const blocks: { sum: number; n: number }[] = []
+  items.forEach(({ y }, i) => {
+    let block = { sum: y - offsets[i], n: 1 }
+    while (blocks.length && blocks[blocks.length - 1].sum / blocks[blocks.length - 1].n > block.sum / block.n) {
+      const prev = blocks.pop()!
+      block = { sum: prev.sum + block.sum, n: prev.n + block.n }
+    }
+    blocks.push(block)
+  })
+  return blocks.flatMap(({ sum, n }) => Array(n).fill(sum / n)).map((s, i) => s + offsets[i])
+}

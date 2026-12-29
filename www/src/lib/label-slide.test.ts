@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { leaderEnd, slideIntoMap } from './label-slide'
+import { leaderEnd, slideIntoMap, spreadLabels } from './label-slide'
 
 describe('slideIntoMap', () => {
   // A 200px label 10px east of its point, in a 400px map
@@ -56,5 +56,29 @@ describe('leaderEnd', () => {
   it('none when the label is level with the point, or over it', () => {
     expect(leaderEnd('left', 10, 3, 100, 20)).toBe(null)
     expect(leaderEnd('left', -40, 5, 100, 20)).toBe(null)
+  })
+})
+
+describe('spreadLabels', () => {
+  const at = (...ys: number[]) => spreadLabels(ys.map(y => ({ y, height: 20 })))
+
+  it('leaves labels that don\'t overlap where they are', () => {
+    expect(at(0, 20, 100)).toEqual([0, 20, 100])
+  })
+
+  it('spreads crowded ones evenly about their points, up as well as down', () => {
+    expect(at(0, 0, 0)).toEqual([-20, 0, 20])
+    expect(at(0, 10)).toEqual([-5, 15])
+  })
+
+  it('merges a spread group with the next labels it then reaches', () => {
+    // 0, 0, 0 spread to -20..20, overlapping the label at 30, so all four spread about their mean (7.5)
+    expect(at(0, 0, 0, 30)).toEqual([-22.5, -2.5, 17.5, 37.5])
+    // …but one at 60 is clear of them
+    expect(at(0, 0, 0, 60)).toEqual([-20, 0, 20, 60])
+  })
+
+  it('spaces labels by their heights and the gap', () => {
+    expect(spreadLabels([{ y: 0, height: 10 }, { y: 0, height: 30 }], 4)).toEqual([-12, 12])
   })
 })

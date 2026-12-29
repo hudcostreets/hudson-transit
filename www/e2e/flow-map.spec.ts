@@ -61,8 +61,29 @@ test.describe('Flow maps', () => {
   test('/: on a phone, the map is just tall enough for its arrows, their labels, and the panel under them @phone', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'a phone\'s width sets the zoom')
     await page.goto('/')
-    // Pixel 7 (412×839): 343px, where 80vh (671px) left the content in a band across its middle
-    await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 343, labels: 8, inside: true, abovePanel: true })
+    // Pixel 7 (412×839): 429px, where 80vh (671px) left the content in a band across its middle
+    await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 429, labels: 8, inside: true, abovePanel: true })
+  })
+
+  /** `/`'s labels, and the operator logos and rows in them and in its panel legend */
+  const labelParts = (page: Page) => page.locator('section#map').evaluate(sec => ({
+    labels: sec.querySelectorAll('.geo-sankey-inline-label').length,
+    logos: sec.querySelectorAll('.geo-sankey-inline-label img').length,
+    rows: sec.querySelectorAll('.geo-sankey-inline-label .li-row').length,
+    panelLogos: sec.querySelectorAll('.geo-sankey-panel-row img').length,
+  }))
+
+  // 9 logos: Port Authority's on Lincoln's and Holland's 4, NJ Transit's and Amtrak's, PATH's 2, NY Waterway's
+  test('/: on a phone, the map\'s labels leave out operator logos, which its panel legend keeps; `lb` picks a layout @phone', async ({ page, isMobile }) => {
+    const none = { labels: 0, logos: 0, rows: 0, panelLogos: 0 }
+    await page.goto('/')
+    await expect.poll(() => labelParts(page), { timeout: 20_000 }).toEqual({ ...none, labels: 8, logos: isMobile ? 0 : 9 })
+    await page.goto('/?lb=2')
+    await expect.poll(() => labelParts(page), { timeout: 20_000 }).toEqual({ ...none, labels: 8, logos: 9, rows: 16 })
+    await page.goto(isMobile ? '/?lb=r' : '/?lb=b')
+    await expect.poll(() => labelParts(page), { timeout: 20_000 }).toEqual({ ...none, labels: 8, logos: isMobile ? 9 : 0 })
+    await page.goto('/?il=0')
+    await expect.poll(() => labelParts(page), { timeout: 20_000 }).toEqual({ ...none, panelLogos: 9 })
   })
 
   // A view panned 200px right of the default, which put the labels past the map's right edge: all 8 on a Pixel 7,

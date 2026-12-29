@@ -15,6 +15,7 @@ export const INDEX_PARAMS = {
   A: { label: 'Chart annotations', description: 'Present (empty) when annotations are hidden' },
   s: { label: 'Chart colors', values: { s: 'Semantic', t: 'Tyler', p: 'Plotly' } },
   il: { label: 'Map legend', description: 'Present (`0`) when the map\'s inline legend is hidden' },
+  lb: { label: 'Map labels', description: 'How the map\'s labels lay out (default: one row, without logos on a narrow map)', values: { r: 'One row, with logos', b: 'One row, no logos', 2: 'Two rows' } },
   fs: { label: 'Map fullscreen', values: { 1: 'Fullscreen' } },
 } satisfies Record<string, ParamDescribe>
 

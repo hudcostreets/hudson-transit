@@ -612,6 +612,15 @@ footer {
   &.pinned { font-weight: 700; }
   .geo-sankey-panel-icon { width: 1.5em; height: 1.5em; }
   img { height: 1.5em; }
+  // Two rows (`lb=2`): the mode icon and name over the operator logos and count
+  &.two {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15em;
+    padding: 0.31em 0.6em;
+    .li-row { display: flex; align-items: center; gap: 0.44em; }
+    img { height: 1.3em; }
+  }
 }
 
 // The bar under a map that drags its height (`MapResizeHandle`): a grip pill in a strip tall enough to grab by touch
