@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
+import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction, useHotkeysContext } from 'use-kbd'
 import { type ControlStyle, toggleControlStyle, useControlStyle } from './lib/control-style'
 import { SectorIcon } from './components/control-icons'
 import 'use-kbd/styles.css'
@@ -95,16 +95,20 @@ const baseActions: SpeedDialAction[] = [
     icon: <InfoIcon />,
     onClick: () => document.getElementById('credits')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
   },
-  {
-    key: 'theme',
-    label: 'Cycle theme (Shift+T)',
-    icon: <ThemeIcon />,
-    onClick: () => {
-      // Dispatch the registered keyboard action
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'T', shiftKey: true, bubbles: true }))
-    },
-  },
 ]
+
+/** The SpeedDial. "Cycle theme" runs the site's action (`SiteActions`) itself, since use-kbd turns hotkeys off on a
+ *  touch screen; it and the button style keep the dial open, to press again. */
+function SiteSpeedDial() {
+  const { executeAction } = useHotkeysContext()
+  const to: ControlStyle = useControlStyle() === 'icons' ? 'text' : 'icons'
+  const actions: SpeedDialAction[] = [
+    ...baseActions,
+    { key: 'theme', label: 'Cycle theme (Shift+T)', icon: <ThemeIcon />, onClick: () => executeAction('theme:cycle'), keepOpen: true },
+    { key: 'controls', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, onClick: toggleControlStyle, keepOpen: true },
+  ]
+  return <SpeedDial actions={actions} chevronMode="badge" TooltipRenderer={AnchorTooltip} />
+}
 
 const page = pageOf(location.pathname)
 const clean = new URLSearchParams(location.search).has('clean')
@@ -129,12 +133,6 @@ const SECTION_CONTENT: Record<SectionId, () => ReactNode> = {
 }
 
 function App() {
-  const style = useControlStyle()
-  const to: ControlStyle = style === 'icons' ? 'text' : 'icons'
-  const sdActions: SpeedDialAction[] = [
-    ...baseActions,
-    { key: 'controls', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, onClick: toggleControlStyle },
-  ]
   return (
     <HotkeysProvider config={{ storageKey: 'hub-bound-travel' }}>
       <SiteActions page={page} />
@@ -174,7 +172,7 @@ function App() {
       <SequenceModal />
       <ShortcutsModal editable TooltipComponent={TitleTooltip} />
       <LookupModal />
-      {!clean && <SpeedDial actions={sdActions} chevronMode="badge" TooltipRenderer={AnchorTooltip} />}
+      {!clean && <SiteSpeedDial />}
     </HotkeysProvider>
   )
 }

@@ -61,10 +61,10 @@ test.describe('Omnibar', () => {
     await expect(results.first()).toBeVisible()
     const firsts = (await results.allInnerTexts()).slice(0, 4).map(t => t.split('\n')[0])
     expect(firsts).toEqual([
-      'Maps: direction: d (default: entering)',
-      'Hourly: direction: hd (default: entering)',
-      'Daily by mode: direction: md (default: entering)',
-      'Vehicles by sector: direction: sd (default: entering)',
+      'Maps: direction: d (default: njny · Entering the CBD)',
+      'Hourly: direction: hd (default: e · Entering the CBD)',
+      'Daily by mode: direction: md (default: e · Entering the CBD)',
+      'Vehicles by sector: direction: sd (default: e · Entering the CBD)',
     ])
   })
 })
