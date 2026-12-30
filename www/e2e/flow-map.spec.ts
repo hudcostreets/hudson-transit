@@ -61,9 +61,56 @@ test.describe('Flow maps', () => {
   test('/: on a phone, the map is just tall enough for its arrows, their labels, and the panel under them @phone', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'a phone\'s width sets the zoom')
     await page.goto('/')
-    // Pixel 7 (412×839): 429px, where 80vh (671px) left the content in a band across its middle
-    await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 429, labels: 8, inside: true, abovePanel: true })
+    // Pixel 7 (412×839): 434px, where 80vh (671px) left the content in a band across its middle
+    await expect.poll(() => layout(page), { timeout: 20_000 }).toEqual({ height: 434, labels: 8, inside: true, abovePanel: true })
   })
+
+  /** The gutters left and right of `/`'s arrows and their labels, inside its map: the labels' from their boxes, the
+   *  arrows' from the map's saturated pixels, with the labels, their leaders, the panel and controls hidden */
+  const gutters = async (page: Page) => {
+    const sec = page.locator('section#map')
+    const lis = await sec.evaluate(sec => {
+      const map = sec.querySelector('.maplibregl-map')!.getBoundingClientRect()
+      const rects = [...sec.querySelectorAll('.geo-sankey-inline-label')].map(e => e.getBoundingClientRect())
+      return { width: map.width, left: Math.min(...rects.map(r => r.left)) - map.left, right: Math.max(...rects.map(r => r.right)) - map.left }
+    })
+    const hide = await page.addStyleTag({ content: 'section#map :is(.maplibregl-marker, .geo-sankey-panel, .maplibregl-ctrl) { visibility: hidden !important }' })
+    const png = await sec.locator('.maplibregl-map').screenshot()
+    await hide.evaluate(e => (e as Element).remove())
+    const arrows = await page.evaluate(async ([b64, width]) => {
+      const img = new Image()
+      img.src = `data:image/png;base64,${b64}`
+      await img.decode()
+      const canvas = new OffscreenCanvas(img.width, img.height)
+      const g = canvas.getContext('2d')!
+      g.drawImage(img, 0, 0)
+      const { data } = g.getImageData(0, 0, img.width, img.height)
+      // Columns with a few saturated pixels: the arrows' colors, on a gray basemap
+      const cols = Array.from({ length: img.width }, (_, x) => {
+        let n = 0
+        for (let y = 0; y < img.height; y++) {
+          const i = 4 * (y * img.width + x)
+          const hi = Math.max(data[i], data[i + 1], data[i + 2]), lo = Math.min(data[i], data[i + 1], data[i + 2])
+          if (hi - lo > 70 && hi > 100) n++
+        }
+        return n >= 4
+      })
+      const scale = img.width / width
+      return { left: cols.indexOf(true) / scale, right: (cols.lastIndexOf(true) + 1) / scale }
+    }, [png.toString('base64'), lis.width] as const)
+    return { left: Math.min(lis.left, arrows.left), right: lis.width - Math.max(lis.right, arrows.right) }
+  }
+
+  // Phones' widths set the zoom (the composition spans the map, `PAD` either side); desktops' heights do
+  for (const [url, dir] of [['/', 'NJ→NY'], ['/?d=nynj', 'NY→NJ']]) {
+    test(`${url}: by default, the map centers its arrows and their labels (${dir}) @phone`, async ({ page }) => {
+      await page.goto(url)
+      await expect.poll(() => layout(page).then(l => l?.labels), { timeout: 20_000 }).toBe(8)
+      const { left, right } = await gutters(page)
+      expect(Math.min(left, right), `gutters ${left.toFixed(0)}, ${right.toFixed(0)}`).toBeGreaterThanOrEqual(15)
+      expect(Math.abs(left - right), `gutters ${left.toFixed(0)}, ${right.toFixed(0)}`).toBeLessThanOrEqual(10)
+    })
+  }
 
   /** `/`'s labels, and the operator logos and rows in them and in its panel legend */
   const labelParts = (page: Page) => page.locator('section#map').evaluate(sec => ({

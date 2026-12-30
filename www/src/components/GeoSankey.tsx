@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback, useRef, useEffect } from 'react'
+import { useMemo, useState, useCallback, useRef, useEffect, useLayoutEffect } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import MapGL, { Source, Layer, Marker } from 'react-map-gl/maplibre'
 import type { Map as MaplibreMap } from 'maplibre-gl'
@@ -137,14 +137,11 @@ function reverseGraph(g: FlowGraph): FlowGraph {
 // Representative path for "All Ferry Points" (for label positioning)
 const FERRY_LABEL_POS: LatLon = [40.7505, -74.0241]  // Hoboken 14th St
 
-// BB of all map elements (crossings + ferry graph). We frame this BB inside
-// the viewport (minus padding), reserving extra right-side space for LI labels
-// which extend east of termini.
+// The map elements' (crossings' and ferry graph's) latitudes, which the default view fits between `PAD` gutters. Across,
+// it fits them with their LIs (`edges`).
 const MAP_BB = {
   latMin: 40.7116,  // Downtown PATH (WTC)
   latMax: 40.7768,  // Weehawken ferry node
-  lngMin: -74.0370, // Lincoln Tunnel NJ approach
-  lngMax: -73.9884, // Uptown PATH 33rd St
 }
 
 // Mirror of .geo-sankey-inline-label clamp(): fontPx for a given viewport width.
@@ -163,7 +160,7 @@ function autoLayout(w: number): LabelLayout {
 // Each layout's widest and tallest LI, in ems of its font: widest across directions, times and years (Amtrak/NJT with
 // both logos, or "Lincoln (Autos)" and a 5-digit count without them).
 const LI_EMS: Record<LabelLayout, { width: number; height: number }> = {
-  row: { width: 19, height: 2.25 },
+  row: { width: 20.6, height: 2.25 },
   bare: { width: 15, height: 2.3 },
   two: { width: 11.5, height: 4.1 },
 }
@@ -173,8 +170,50 @@ const labelParam = {
   decode: (s: string | undefined): LabelLayout | undefined => s ? ({ r: 'row', b: 'bare', 2: 'two' } as const)[s] : undefined,
 }
 
-const PAD = 20  // gutters around MAP_BB
+const PAD = 20  // the composition's least gutters (arrows and their LIs), each side
 const MIN_MAP_HEIGHT = 240
+// The page's content width (`.app`: the viewport less 1rem each side, at most 1200px), the map's until it's measured
+const estMapWidth = (vw: number) => Math.min(vw - 32, 1200)
+// Px between an arrow tip and its LI (east of it entering NY, west leaving)
+const LI_X_GAP = 10
+// Each direction's arrows' west and east extents (longitude), measured from the drawn ribbons (at `wsc`/`geo` 1), which
+// reach a little past their paths' ends: entering, the Lincoln Tunnel's ribbons' tails, past its NJ approach.
+const ARROWS_LNG: Record<Direction, [number, number]> = {
+  entering: [-74.0389, -73.9971],
+  leaving: [-74.0374, -73.9971],
+}
+// Where a crossing's LIs start: its arrows' tip (`FLOW_TERMINUS` entering; leaving, its path's NJ end, or the ferries'
+// NY-side point)
+function tipLng(direction: Direction, crossing: string): number {
+  if (direction === 'entering') return FLOW_TERMINUS[crossing][1]
+  return crossing === 'All Ferry Points' ? FERRY_TERMINUS_LEAVING[1] : CROSSING_PATHS[crossing][0][1]
+}
+
+// An LI, for fitting the composition: its crossing, and its width
+type LiExtent = { crossing: string; width: number }
+// One horizontal edge of the composition, `lng·k + px` px across at a scale of `k` px per degree of longitude: the
+// arrows' ends, or their LIs' far sides
+type Edge = { lng: number; px: number }
+function edges(direction: Direction, lis: LiExtent[]): { lo: Edge[]; hi: Edge[] } {
+  const [w, e] = ARROWS_LNG[direction]
+  const far = lis.map(({ crossing, width }) => ({ lng: tipLng(direction, crossing), px: LI_X_GAP + width }))
+  return direction === 'entering'
+    ? { lo: [{ lng: w, px: 0 }], hi: [{ lng: e, px: 0 }, ...far] }
+    : { lo: [{ lng: w, px: 0 }, ...far.map(({ lng, px }) => ({ lng, px: -px }))], hi: [{ lng: e, px: 0 }] }
+}
+// The largest scale (px per degree of longitude) at which the composition is at most `avail` px wide
+function maxScale({ lo, hi }: { lo: Edge[]; hi: Edge[] }, avail: number): number {
+  let k = Infinity
+  for (const h of hi) for (const l of lo) {
+    if (h.lng > l.lng) k = Math.min(k, (avail - (h.px - l.px)) / (h.lng - l.lng))
+  }
+  return k
+}
+// The composition's center, in px at scale `k`, longitude 0 at 0
+function centerPx({ lo, hi }: { lo: Edge[]; hi: Edge[] }, k: number): number {
+  const x = (e: Edge) => e.lng * k + e.px
+  return (Math.min(...lo.map(x)) + Math.max(...hi.map(x))) / 2
+}
 // What hangs below MAP_BB on a narrow map: the LI column, which starts at the topmost arrow tip (Lincoln (Autos), at
 // PABT) and, at the zoom a phone's width allows, is taller than the tips' spread; then the "Total" panel under it (one
 // 41px row, 8px in, 8px clear of the column).
@@ -182,52 +221,47 @@ const TOP_TIP_LAT = 40.7627
 const N_LIS = 8
 const PANEL_BAND = 57
 
-// Fit MAP_BB into a `W` × `H` map, with room for LI labels on the side they grow (east of termini entering NY, west
-// leaving) and modest gutters elsewhere. `byWidth`: the width sets the zoom (phones), leaving height to spare.
-function fit(W: number, H: number, layout: LabelLayout) {
-  const labelPad = LI_EMS[layout].width * labelFontPx(W) + 20
-  const contentW = Math.max(100, W - PAD - labelPad)
-  const contentH = Math.max(100, H - 2 * PAD)
+// Fit the composition into a `W` × `H` map: its width, arrows and LIs, between `PAD` gutters, and MAP_BB's height
+// likewise. One zoom fits both directions, so switching direction moves the view without zooming it. `byWidth`: the
+// width sets the zoom (phones), leaving height to spare.
+function fit(W: number, H: number, lis: LiExtent[]) {
   const refLat = (MAP_BB.latMin + MAP_BB.latMax) / 2
-  const latDelta = MAP_BB.latMax - MAP_BB.latMin
-  const lngDelta = MAP_BB.lngMax - MAP_BB.lngMin
-  const zByLng = Math.log2(contentW * 360 / (512 * lngDelta))
-  const zByLat = Math.log2(contentH * Math.cos(refLat * Math.PI / 180) * 360 / (512 * latDelta))
-  const zoom = Math.min(zByLng, zByLat)
-  const pxPerDeg = 512 * Math.pow(2, zoom) / 360
-  return { zoom, byWidth: zByLng < zByLat, labelPad, refLat, pxPerDeg, pxPerDegLat: pxPerDeg / Math.cos(refLat * Math.PI / 180) }
+  const cosLat = Math.cos(refLat * Math.PI / 180)
+  const kByWidth = Math.min(...(['entering', 'leaving'] as const).map(d => maxScale(edges(d, lis), W - 2 * PAD)))
+  const kByHeight = Math.max(100, H - 2 * PAD) * cosLat / (MAP_BB.latMax - MAP_BB.latMin)
+  const k = Math.max(1000, Math.min(kByWidth, kByHeight))
+  return { k, zoom: Math.log2(k * 360 / 512), byWidth: kByWidth < kByHeight, refLat, pxPerDegLat: k / cosLat }
 }
 
-// Default map height. Wide screens: 90vh, at most 900px. Narrow ones (≤ 768px: 80vh at most), where the width sets the
-// zoom: just tall enough for the arrows, their labels and the panel, rather than a tall map with them in its middle.
-function defaultMapHeight(layout: LabelLayout): number {
-  if (typeof window === 'undefined') return 750
-  const W = window.innerWidth
-  const h = window.innerHeight
-  const maxH = W <= 768 ? Math.round(h * 0.8) : Math.min(Math.round(h * 0.9), 900)
-  const { byWidth, pxPerDegLat } = fit(W, maxH, layout)
-  if (!byWidth) return maxH
-  const liH = liHeightPx(layout, W)
+// Where the width sets the zoom: the composition's height below MAP_BB's top, down through the LI column (which
+// starts at the topmost arrow tip and, at the zoom a phone's width allows, is taller than the tips' spread) and the
+// "Total" panel under it.
+function columnHeight(pxPerDegLat: number, liH: number): number {
   const bbH = (MAP_BB.latMax - MAP_BB.latMin) * pxPerDegLat
-  const columnBottom = Math.max(bbH + liH / 2, (MAP_BB.latMax - TOP_TIP_LAT) * pxPerDegLat - liH / 2 + N_LIS * liH)
-  return Math.round(Math.min(maxH, Math.max(MIN_MAP_HEIGHT, PAD + columnBottom + PANEL_BAND)))
+  return Math.max(bbH + liH / 2, (MAP_BB.latMax - TOP_TIP_LAT) * pxPerDegLat - liH / 2 + N_LIS * liH) + PANEL_BAND
 }
 
-// The initial { lat, lng, zoom }, framing MAP_BB in a default-height map (`fit`). Where the width sets the zoom, MAP_BB
-// sits `PAD` below the top, the room under it going to the LI column and panel.
-function defaultView(direction: Direction, layout: LabelLayout): { lat: number; lng: number; zoom: number } {
-  const W = typeof window !== 'undefined' ? window.innerWidth : 1400
-  const H = defaultMapHeight(layout)
-  const { zoom, byWidth, labelPad, refLat, pxPerDeg, pxPerDegLat } = fit(W, H, layout)
-  const lngDelta = MAP_BB.lngMax - MAP_BB.lngMin
-  const bbCenterLng = (MAP_BB.lngMin + MAP_BB.lngMax) / 2
-  // Center the BB, then shift it away from the label side just enough to leave
-  // `labelPad` there. Horizontally constrained, this is (padRight - padLeft) / 2;
-  // vertically constrained, often 0 (enough slack either side).
-  const slack = (W - lngDelta * pxPerDeg) / 2
-  const shiftPx = Math.max(0, labelPad - slack)
-  const lng = bbCenterLng + (direction === 'leaving' ? -shiftPx : shiftPx) / pxPerDeg
-  const lat = byWidth ? MAP_BB.latMax - (H / 2 - PAD) / pxPerDegLat : refLat
+// Default map height, for a map `W` wide (`vw`: the viewport's width). Wide screens: 90vh, at most 900px. Narrow ones (≤ 768px: 80vh at most),
+// where the width sets the zoom: just tall enough for the composition, rather than a tall map with it in its middle.
+function defaultMapHeight(layout: LabelLayout, lis: LiExtent[], W: number, vw: number): number {
+  if (typeof window === 'undefined') return 750
+  const h = window.innerHeight
+  const maxH = vw <= 768 ? Math.round(h * 0.8) : Math.min(Math.round(h * 0.9), 900)
+  const { byWidth, pxPerDegLat } = fit(W, maxH, lis)
+  if (!byWidth) return maxH
+  return Math.round(Math.min(maxH, Math.max(MIN_MAP_HEIGHT, PAD + columnHeight(pxPerDegLat, liHeightPx(layout, vw)))))
+}
+
+// The default { lat, lng, zoom } for a `W` × `H` map: `fit`'s zoom, with the composition centered across the map.
+// Where the width sets the zoom, MAP_BB's top sits `PAD` below the map's, plus half of any height to spare (a map
+// dragged taller than its default); otherwise MAP_BB is centered.
+function defaultView(
+  direction: Direction, layout: LabelLayout, lis: LiExtent[], W: number, H: number, vw: number,
+): { lat: number; lng: number; zoom: number } {
+  const { k, zoom, byWidth, refLat, pxPerDegLat } = fit(W, H, lis)
+  const lng = centerPx(edges(direction, lis), k) / k
+  const top = PAD + Math.max(0, H - PAD - columnHeight(pxPerDegLat, liHeightPx(layout, vw))) / 2
+  const lat = byWidth ? MAP_BB.latMax - (H / 2 - top) / pxPerDegLat : refLat
   return { lat, lng, zoom }
 }
 
@@ -271,6 +305,43 @@ const CROSSING_AGENCY: Record<string, string[]> = {
   'Uptown PATH Tunnel': ['path'],
   'Downtown PATH Tunnel': ['path'],
   'All Ferry Points': ['nyww'],
+}
+// Each logo's aspect ratio (its SVG's `viewBox`), so an LI's width is known before its logos load (`liWidths`)
+const AGENCY_ASPECT: Record<string, string> = {
+  pa: '200.4 / 96.12',
+  njt: '500 / 250',
+  amtrak: '537 / 230',
+  path: '104 / 75',
+  nyww: '200 / 140',
+}
+
+// An LI's contents: mode icon, operator logos (but `bare`), name and count; `two` puts the name over the rest
+function LiBody({ flow: f, layout }: { flow: FlowDatum; layout: LabelLayout }) {
+  const modeIcon = MODE_ICON[f.mode]
+  const icon = modeIcon && (
+    <span style={{ backgroundColor: flowColor(f), borderRadius: 3, padding: '1px 2px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+      <span className="geo-sankey-panel-icon" style={{
+        backgroundColor: '#fff',
+        maskImage: `url(/icons/${modeIcon}.svg)`,
+        WebkitMaskImage: `url(/icons/${modeIcon}.svg)`,
+      }} />
+    </span>
+  )
+  const logos = layout !== 'bare' && (CROSSING_AGENCY[f.crossing] ?? []).map(a => (
+    <img key={a} src={`/icons/${a}.svg`} alt={a} style={{ flexShrink: 0, aspectRatio: AGENCY_ASPECT[a] }} />
+  ))
+  const name = <span style={{ whiteSpace: 'nowrap' }}>{displayName(f.crossing, f.mode)}</span>
+  const count = (
+    <span style={{ fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
+      {f.passengers.toLocaleString()}
+    </span>
+  )
+  return layout === 'two'
+    ? <>
+      <div className="li-row">{icon}{name}</div>
+      <div className="li-row">{logos}{count}</div>
+    </>
+    : <>{icon}{logos}{name}{count}</>
 }
 
 // Aggregate crossing records by crossing+mode for a single year
@@ -404,7 +475,37 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [labelChoice] = useUrlState('lb', labelParam, { describe: INDEX_PARAMS.lb })
   const winW = typeof window !== 'undefined' ? window.innerWidth : 1400
   const layout = labelChoice ?? autoLayout(winW)
-  const [mapHeight, setMapHeight] = useMapHeight(MAP_HEIGHT_KEY, () => defaultMapHeight(layout))
+  // Entering fullscreen pushes a history entry, so "back" exits it. Exiting pops
+  // that entry when we pushed it; otherwise (e.g. an embed loaded at `?fs=1`)
+  // it replaces, so "back" doesn't re-enter fullscreen.
+  const [fullscreen, pushFullscreen] = useUrlState('fs', fsParam, { push: true, describe: INDEX_PARAMS.fs })
+  const [, replaceFullscreen] = useUrlState('fs', fsParam, { describe: INDEX_PARAMS.fs })
+  const fsPushedRef = useRef(false)
+  const setFullscreen = useCallback((on: boolean) => {
+    if (on) {
+      fsPushedRef.current = true
+      pushFullscreen(true)
+    } else if (fsPushedRef.current) {
+      fsPushedRef.current = false
+      history.back()
+    } else {
+      replaceFullscreen(false)
+    }
+  }, [pushFullscreen, replaceFullscreen])
+  // The map's size, which its default view fits: measured before the first paint (a layout effect's update renders
+  // again before it), and on resize. Until then, the page's content width.
+  const mapContainerRef = useRef<HTMLDivElement>(null)
+  const [mapSize, setMapSize] = useState<[number, number] | null>(null)
+  useLayoutEffect(() => {
+    const el = mapContainerRef.current
+    if (!el) return
+    const measure = () => setMapSize(prev => prev?.[0] === el.clientWidth && prev[1] === el.clientHeight ? prev : [el.clientWidth, el.clientHeight])
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const mapWidth = mapSize?.[0] ?? estMapWidth(winW)
   const years = useMemo(() => [...new Set(data.map(r => r.year))].sort(), [data])
   const latestYear = years[years.length - 1]
   // Default year is the latest available; elide from URL when matching.
@@ -422,7 +523,50 @@ function GeoSankeyInner({ data, clean = false }: Props) {
   const [widthScale, setWidthScale] = useMapWidthScale()
   const [hitPad, setHitPad] = useMapHitPad()
 
-  const [mapView, setMapView] = useMapView(useCallback(() => defaultView(direction, layout), [direction, layout]))
+  const [inlineLegend, setInlineLegend] = useUrlState('il', {
+    encode: (v: boolean) => v ? undefined : '0',
+    decode: (s: string | undefined) => s !== '0',
+  }, { describe: INDEX_PARAMS.il })
+  // The LIs the default view makes room for: each flow's at its largest count across years and directions (in this
+  // time period), so the view holds still as the year or direction changes. A hidden copy of each (`liMeasureRef`) is
+  // measured before the first paint; until then, each is the layout's widest. None with the LIs off (`il=0`).
+  const liMaxFlows = useMemo(() => {
+    const byKey = new Map<string, FlowDatum>()
+    for (const d of ['entering', 'leaving'] as const) {
+      const recs = filterCrossings(data, d, timePeriod)
+      for (const y of years) for (const f of aggregateFlows(recs, y)) {
+        const k = flowKey(f)
+        if ((byKey.get(k)?.passengers ?? -1) < f.passengers) byKey.set(k, f)
+      }
+    }
+    return [...byKey.values()]
+  }, [data, timePeriod, years])
+  const liMeasureRef = useRef<HTMLDivElement>(null)
+  const [liWidths, setLiWidths] = useState<Record<string, number>>({})
+  useLayoutEffect(() => {
+    const el = liMeasureRef.current
+    if (!el) return
+    const measure = () => setLiWidths(prev => {
+      const next = Object.fromEntries([...el.children].map(c => [(c as HTMLElement).dataset.li!, (c as HTMLElement).offsetWidth]))
+      return Object.keys(next).every(k => prev[k] === next[k]) && Object.keys(prev).length === Object.keys(next).length ? prev : next
+    })
+    measure()
+    // An LI's font follows the viewport's width
+    const ro = new ResizeObserver(measure)
+    for (const c of el.children) ro.observe(c)
+    return () => ro.disconnect()
+  }, [layout, liMaxFlows, inlineLegend])
+  const liExtents = useMemo((): LiExtent[] => inlineLegend
+    ? liMaxFlows.map(f => ({ crossing: f.crossing, width: liWidths[flowKey(f)] ?? LI_EMS[layout].width * labelFontPx(winW) }))
+    : [], [inlineLegend, liMaxFlows, liWidths, layout, winW])
+
+  const [mapHeight, setMapHeight] = useMapHeight(MAP_HEIGHT_KEY, () => defaultMapHeight(layout, liExtents, mapWidth, winW))
+  // Fullscreen, the map fills the viewport
+  const viewHeight = fullscreen ? mapSize?.[1] ?? window.innerHeight : mapHeight
+  const [mapView, setMapView] = useMapView(useCallback(
+    () => defaultView(direction, layout, liExtents, mapWidth, viewHeight, winW),
+    [direction, layout, liExtents, mapWidth, viewHeight, winW],
+  ))
   const settleView = useSettleView()
 
   const filtered = useMemo(
@@ -434,10 +578,6 @@ function GeoSankeyInner({ data, clean = false }: Props) {
 
   // Panel sort: geographic (N→S) or desc by passenger count
   const [sortDesc, setSortDesc] = useState(false)
-  const [inlineLegend, setInlineLegend] = useUrlState('il', {
-    encode: (v: boolean) => v ? undefined : '0',
-    decode: (s: string | undefined) => s !== '0',
-  }, { describe: INDEX_PARAMS.il })
 
   const mapRef = useRef<MapRef>(null)
 
@@ -813,35 +953,9 @@ function GeoSankeyInner({ data, clean = false }: Props) {
     '24hr': '24hr',
   }
 
-  // Entering fullscreen pushes a history entry, so "back" exits it. Exiting pops
-  // that entry when we pushed it; otherwise (e.g. an embed loaded at `?fs=1`)
-  // it replaces, so "back" doesn't re-enter fullscreen.
-  const [fullscreen, pushFullscreen] = useUrlState('fs', fsParam, { push: true, describe: INDEX_PARAMS.fs })
-  const [, replaceFullscreen] = useUrlState('fs', fsParam, { describe: INDEX_PARAMS.fs })
-  const fsPushedRef = useRef(false)
-  const setFullscreen = useCallback((on: boolean) => {
-    if (on) {
-      fsPushedRef.current = true
-      pushFullscreen(true)
-    } else if (fsPushedRef.current) {
-      fsPushedRef.current = false
-      history.back()
-    } else {
-      replaceFullscreen(false)
-    }
-  }, [pushFullscreen, replaceFullscreen])
-  const mapContainerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MaplibreMap | null>(null)
   const mapFocused = useFocusToZoom(map, mapContainerRef, { free: fullscreen })
-  // The map's and its labels' widths, for sliding labels clear of the map's edges (`slideIntoMap`)
-  const [mapWidth, setMapWidth] = useState(0)
-  useEffect(() => {
-    const el = mapContainerRef.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setMapWidth(el.clientWidth))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
+  // The LIs' widths, for sliding them clear of the map's edges (`slideIntoMap`)
   const [liSizes, setLiSizes] = useState<Record<string, [number, number]>>({})
   const liObserver = useRef<ResizeObserver | null>(null)
   useEffect(() => () => liObserver.current?.disconnect(), [])
@@ -887,6 +1001,13 @@ function GeoSankeyInner({ data, clean = false }: Props) {
             }
         }
       >
+        {inlineLegend && (
+          <div ref={liMeasureRef} className="geo-sankey-li-measure" aria-hidden>
+            {liMaxFlows.map(f => (
+              <div key={flowKey(f)} data-li={flowKey(f)} className={layout}><LiBody flow={f} layout={layout} /></div>
+            ))}
+          </div>
+        )}
         <MapGL
           ref={mapRef}
           longitude={mapView.lng}
@@ -1083,7 +1204,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
             // sit to the *west* of the tip — flip the sign + the marker
             // anchor so the leader line points eastward at the trace.
             const isLeaving = direction === 'leaving'
-            const LI_X_OFFSET = isLeaving ? -10 : 10
+            const LI_X_OFFSET = isLeaving ? -LI_X_GAP : LI_X_GAP
             const liAnchor: 'left' | 'right' = isLeaving ? 'right' : 'left'
             // Each LI's measured height, or until it's measured, its layout's tallest
             const liHeight = (key: string) => liSizes[key]?.[1] ?? liHeightPx(layout, winW)
@@ -1169,8 +1290,6 @@ function GeoSankeyInner({ data, clean = false }: Props) {
               const pinned = pinnedKey === key
               const faded = activeKey && !active
               const color = flowColor(f)
-              const modeIcon = MODE_ICON[f.mode]
-              const agencies = CROSSING_AGENCY[f.crossing] ?? []
               // Leader line: only when the LI is displaced from its tip, from
               // the tip to the LI's nearest side (`leaderEnd`).
               const end = leaderEnd(anchor, xOff, yOff, liWidth, liHeight(key))
@@ -1205,32 +1324,7 @@ function GeoSankeyInner({ data, clean = false }: Props) {
                       onMouseLeave={() => setHoveredKey(null)}
                       onClick={() => togglePin(key)}
                     >
-                      {(() => {
-                        const icon = modeIcon && (
-                          <span style={{ backgroundColor: color, borderRadius: 3, padding: '1px 2px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <span className="geo-sankey-panel-icon" style={{
-                              backgroundColor: '#fff',
-                              maskImage: `url(/icons/${modeIcon}.svg)`,
-                              WebkitMaskImage: `url(/icons/${modeIcon}.svg)`,
-                            }} />
-                          </span>
-                        )
-                        const logos = layout !== 'bare' && agencies.map(a => (
-                          <img key={a} src={`/icons/${a}.svg`} alt={a} style={{ flexShrink: 0 }} />
-                        ))
-                        const name = <span style={{ whiteSpace: 'nowrap' }}>{displayName(f.crossing, f.mode)}</span>
-                        const count = (
-                          <span style={{ fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
-                            {f.passengers.toLocaleString()}
-                          </span>
-                        )
-                        return layout === 'two'
-                          ? <>
-                            <div className="li-row">{icon}{name}</div>
-                            <div className="li-row">{logos}{count}</div>
-                          </>
-                          : <>{icon}{logos}{name}{count}</>
-                      })()}
+                      <LiBody flow={f} layout={layout} />
                     </div>
                 </Marker>,
               )

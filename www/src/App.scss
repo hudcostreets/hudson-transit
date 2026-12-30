@@ -594,7 +594,8 @@ footer {
 }
 
 // Geo-sankey inline legend labels (positioned at termini on map)
-.geo-sankey-inline-label {
+// The map's LIs, and their hidden copies that `GeoSankey`'s default view measures (`.geo-sankey-li-measure`)
+.geo-sankey-inline-label, .geo-sankey-li-measure > * {
   display: flex;
   align-items: center;
   gap: 0.44em;
@@ -621,6 +622,18 @@ footer {
     .li-row { display: flex; align-items: center; gap: 0.44em; }
     img { height: 1.3em; }
   }
+}
+
+.geo-sankey-li-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 // The bar under a map that drags its height (`MapResizeHandle`): a grip pill in a strip tall enough to grab by touch
