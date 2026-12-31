@@ -103,8 +103,8 @@ function SiteSpeedDial() {
   const to: ControlStyle = useControlStyle() === 'icons' ? 'text' : 'icons'
   const actions: SpeedDialAction[] = [
     ...baseActions,
-    { key: 'theme', actionId: 'theme:cycle', label: 'Cycle theme (Shift+T)', icon: <ThemeIcon />, keepOpen: true },
-    { key: 'controls', actionId: 'controls:style', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, keepOpen: true },
+    { key: 'theme', actionId: 'theme:cycle', icon: <ThemeIcon />, keepOpen: true },
+    { key: 'controls', actionId: 'controls:style', label: `Show button ${to}`, icon: <ControlStyleIcon to={to} />, keepOpen: true },
   ]
   return <SpeedDial actions={actions} chevronMode="badge" TooltipRenderer={AnchorTooltip} />
 }
