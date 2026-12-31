@@ -3,6 +3,7 @@ import { test, expect, type Page } from './fixtures'
 /**
  * The SpeedDial (lower right). On a phone, a tap on its chevron opens it. An action closes it (use-kbd's
  * `closeOnAction`), but for those meant to be pressed again, "Cycle theme" and the button style (`keepOpen`).
+ * Actions are found by label, not role: they're buttons, a link, and (in a coming use-kbd) menu items.
  */
 
 const dial = (page: Page) => page.evaluate(() => ({
@@ -20,37 +21,48 @@ test.describe('SpeedDial', () => {
     await page.goto('/')
     await page.locator('.kbd-speed-dial-chevron').tap()
     await expect.poll(() => dial(page)).toEqual({ open: 'true', T: null, creditsInView: false })
-    await page.getByRole('button', { name: 'Cycle theme' }).tap()
+    const sd = page.locator('.kbd-speed-dial')
+    await sd.getByLabel('Cycle theme', { exact: true }).tap()
     await expect.poll(() => dial(page)).toEqual({ open: 'true', T: 'l', creditsInView: false })
-    await page.getByRole('button', { name: 'Show button text' }).tap()
-    await expect(page.getByRole('button', { name: 'Show button icons' })).toBeVisible()
+    await sd.getByLabel('Show button text', { exact: true }).tap()
+    await expect(sd.getByLabel('Show button icons', { exact: true })).toBeVisible()
     await expect.poll(() => dial(page)).toEqual({ open: 'true', T: 'l', creditsInView: false })
-    await page.getByRole('button', { name: 'Sources & credits' }).tap()
+    await sd.getByLabel('Sources & credits', { exact: true }).tap()
     await expect.poll(() => dial(page)).toEqual({ open: 'false', T: 'l', creditsInView: true })
   })
 
-  test('on a desktop, a button\'s tooltip adds the hotkey of the action it runs (use-kbd formats it per platform)', async ({ page, isMobile }) => {
+  test('on a desktop, an open tooltip follows a label its click changes, and adds the hotkey of the action its button runs (use-kbd formats it per platform)', async ({ page, isMobile }) => {
     test.skip(!!isMobile, 'a phone shows no tooltips')
     await page.goto('/')
-    // use-kbd's `isMac`: macOS draws "⇧T", Linux (CI) "Shift+T"
+    // use-kbd's `isMac`: macOS draws "⇧T" and "⌘K", Linux (CI) "Shift+T" and "Ctrl+K" (the palette's `mod+k`)
     const mac = await page.evaluate(() => {
       const platform = (navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform
       return platform ? platform === 'macOS' || platform === 'iOS' : /Mac|iPhone|iPad|iPod/.test(navigator.userAgent)
     })
-    const shift = mac ? '⇧' : 'Shift+'
+    const [shift, mod] = mac ? ['⇧', '⌘'] : ['Shift+', 'Ctrl+']
     const sd = page.locator('.kbd-speed-dial')
-    await page.locator('.kbd-speed-dial-chevron').hover()
+    const tip = page.getByRole('tooltip')
+    // Hover opens the dial; a click on its chevron pins it open, and the tip, still open, follows the chevron's label
+    const chevron = page.locator('.kbd-speed-dial-chevron')
+    await chevron.hover()
+    await expect(tip).toHaveText('Keep actions open')
+    await chevron.click()
+    await expect(tip).toHaveText('Collapse actions')
     const tips: Record<string, string> = {}
-    for (const [role, name] of [['link', 'GitHub'], ['button', 'Sources & credits'], ['button', 'Show button text'], ['button', 'Cycle theme']] as const) {
-      await sd.getByRole(role, { name, exact: true }).hover()
-      await expect(page.getByRole('tooltip')).toHaveCount(1)
-      tips[name] = await page.getByRole('tooltip').innerText()
+    for (const name of ['Open command palette', 'GitHub', 'Sources & credits', 'Cycle theme', 'Show button text']) {
+      await sd.getByLabel(name, { exact: true }).hover()
+      await expect(tip).toHaveCount(1)
+      tips[name] = await tip.innerText()
     }
-    expect(tips).toEqual({
+    expect.soft(tips).toEqual({
+      'Open command palette': `Open command palette (${mod}K)`,
       'GitHub': 'GitHub',
       'Sources & credits': 'Sources & credits',
-      'Show button text': `Show button text (${shift}I)`,
       'Cycle theme': `Cycle theme (${shift}T)`,
+      'Show button text': `Show button text (${shift}I)`,
     })
+    // Still hovered: a click flips the button style, and the tip follows its new label
+    await sd.getByLabel('Show button text', { exact: true }).click()
+    await expect(tip).toHaveText(`Show button icons (${shift}I)`)
   })
 })
