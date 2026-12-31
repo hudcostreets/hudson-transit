@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction, useHotkeysContext } from 'use-kbd'
-import { type ControlStyle, toggleControlStyle, useControlStyle } from './lib/control-style'
+import { HotkeysProvider, LookupModal, Omnibar, SequenceModal, ShortcutsModal, SpeedDial, type SpeedDialAction } from 'use-kbd'
+import { type ControlStyle, useControlStyle } from './lib/control-style'
 import { SectorIcon } from './components/control-icons'
 import 'use-kbd/styles.css'
 import crossingsData from './data/crossings.json'
@@ -100,12 +100,11 @@ const baseActions: SpeedDialAction[] = [
 /** The SpeedDial. "Cycle theme" runs the site's action (`SiteActions`) itself, since use-kbd turns hotkeys off on a
  *  touch screen; it and the button style keep the dial open, to press again. */
 function SiteSpeedDial() {
-  const { executeAction } = useHotkeysContext()
   const to: ControlStyle = useControlStyle() === 'icons' ? 'text' : 'icons'
   const actions: SpeedDialAction[] = [
     ...baseActions,
-    { key: 'theme', label: 'Cycle theme (Shift+T)', icon: <ThemeIcon />, onClick: () => executeAction('theme:cycle'), keepOpen: true },
-    { key: 'controls', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, onClick: toggleControlStyle, keepOpen: true },
+    { key: 'theme', actionId: 'theme:cycle', label: 'Cycle theme (Shift+T)', icon: <ThemeIcon />, keepOpen: true },
+    { key: 'controls', actionId: 'controls:style', label: `Show button ${to} (Shift+I)`, icon: <ControlStyleIcon to={to} />, keepOpen: true },
   ]
   return <SpeedDial actions={actions} chevronMode="badge" TooltipRenderer={AnchorTooltip} />
 }
