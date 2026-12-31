@@ -796,17 +796,6 @@ footer {
 // 200px wide, 8px in), they wrap to stay left of it.
 .geo-sankey:has(.geo-sankey-panel) .maplibregl-ctrl-bottom-left { max-width: calc(100% - 216px); }
 
-// SpeedDial badge chevron: visible on dark bg
-.kbd-speed-dial-chevron.kbd-speed-dial-badge {
-  opacity: 0.9;
-  color: #fff;
-  width: 26px;
-  height: 26px;
-  font-size: 16px;
-  font-weight: 900;
-  margin-bottom: -13px;
-}
-
 @media (max-width: 600px) {
   main { padding-top: 0.5rem; }
   header h1 { font-size: 1.3rem; }
