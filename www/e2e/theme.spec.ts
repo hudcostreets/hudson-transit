@@ -41,7 +41,7 @@ test.describe('Theme', () => {
     await page.goto('/nyc')
     await expect(page.locator('#hourly .pltly-svg-plot')).toBeVisible()
     await page.locator('.kbd-speed-dial-chevron').hover()
-    await page.getByRole('button', { name: 'Cycle theme (Shift+T)' }).click()
+    await page.getByRole('button', { name: 'Cycle theme', exact: true }).click()
     await expect.poll(() => state(page)).toEqual({ T: 'l', theme: 'light', plotInk: LIGHT_INK })
   })
 })
