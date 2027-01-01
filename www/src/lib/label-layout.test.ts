@@ -75,6 +75,18 @@ describe('layoutLabels', () => {
     ])
   })
 
+  it('keeps labels clear of a strip kept along the top or bottom', () => {
+    // A label above a point near the top, and one below a point near the bottom, pushed in to 40px / 30px from them
+    // (still in line with their points, so no leaders)
+    expect(layoutLabels([
+      label('a', 100, 20, 'top'),
+      label('b', 100, 290, 'bottom'),
+    ], W, H, { gap: 8, top: 40, bottom: 30 })).toEqual([
+      { key: 'a', left: 70, top: 40 },
+      { key: 'b', left: 70, top: 250 },
+    ])
+  })
+
   it('keeps a crowded row inside the map rather than spreading one off its edge', () => {
     // Two labels above points near the left edge: spread apart, then pushed right to sit 6px in, still apart. The
     // first still spans its point; the second, pushed past its, gets a leader

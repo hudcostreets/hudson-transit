@@ -69,13 +69,16 @@ function overlapping<T>(items: T[], span: (t: T) => [number, number]): T[][] {
 /**
  * Where each label goes: beside its point on its side. Labels on a side that share a column (left or right of their
  * points, with overlapping x) or a row (above or below, with overlapping y) spread apart along it, `between` px
- * apart, moving as little as they can while keeping their order and staying inside the map's `W`×`H` (`edge` px in).
+ * apart, moving as little as they can while keeping their order and staying inside the map's `W`×`H`: `edge` px in from
+ * its sides, `top` px from its top and `bottom` from its bottom (`edge` too, by default), clear of what's drawn there.
  */
 export function layoutLabels(
   items: LabelIn[],
   W: number,
   H: number,
-  { gap = 6, edge = 6, between = 3 }: { gap?: number; edge?: number; between?: number } = {},
+  { gap = 6, edge = 6, between = 3, top: topIn = edge, bottom: bottomIn = edge }: {
+    gap?: number; edge?: number; between?: number; top?: number; bottom?: number
+  } = {},
 ): LabelOut[] {
   const boxes = new Map(items.map(it => [it.key, ideal(it, gap)]))
   for (const side of ['left', 'right', 'top', 'bottom'] as const) {
@@ -95,7 +98,9 @@ export function layoutLabels(
         .sort((a, b) => a.center - b.center)
       const extents = row.map(r => r.extent)
       const spread = spreadLabels(row.map(r => ({ y: r.center, height: r.extent })), between)
-      const centers = fitRow(spread, extents, edge, (column ? H : W) - edge, between)
+      const centers = column
+        ? fitRow(spread, extents, topIn, H - bottomIn, between)
+        : fitRow(spread, extents, edge, W - edge, between)
       row.forEach(({ it }, i) => {
         const b = boxes.get(it.key)!
         if (column) b.top = centers[i] - it.h / 2
@@ -106,7 +111,7 @@ export function layoutLabels(
   return items.map(it => {
     const b = boxes.get(it.key)!
     const left = max(edge, min(W - edge - it.w, b.left))
-    const top = max(edge, min(H - edge - it.h, b.top))
+    const top = max(topIn, min(H - bottomIn - it.h, b.top))
     const out: LabelOut = { key: it.key, left, top }
     // A label that no longer faces its point (level with it, beside it; or above or below it) gets a leader from the
     // point to the label's nearest point

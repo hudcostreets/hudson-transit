@@ -48,10 +48,10 @@ export const NYC_PARAMS = {
   sub: { label: 'Flow map: subway lines', values: { m: 'Express and local merged', s: 'Express and local split' } },
   fv: {
     label: 'Flow map: arrows',
-    values: { x: 'One per crossing', c: 'One per corridor', s: 'One per sector', d: 'Sectors, each opening to its crossings' },
+    values: { x: 'One per crossing', c: 'One per corridor (the default)', s: 'One per sector' },
   },
   sec: {
-    label: 'Flow map: sector opened',
+    label: 'Flow map: sector opened (from corridors or sectors)',
     values: { a: 'None (all sectors)', nj: 'New Jersey', 60: '60th Street', qn: 'Queens', bk: 'Brooklyn', si: 'Staten Island' },
   },
   hourly: {

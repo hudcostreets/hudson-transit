@@ -9,7 +9,7 @@ import { NYC_MODE_ORDER, SECTOR_LABELS } from './nyc-types'
 import type { CrossingFlow } from './nyc-data'
 import { type CrossingId, CROSSINGS } from './nyc-crossings'
 
-export type FlowVariant = 'crossings' | 'corridors' | 'sectors' | 'drill'
+export type FlowVariant = 'crossings' | 'corridors' | 'sectors'
 
 /** Which side of its arrow's outer end a group's label sits */
 export type LabelSide = 'left' | 'right' | 'top' | 'bottom'

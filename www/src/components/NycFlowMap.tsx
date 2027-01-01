@@ -108,22 +108,12 @@ const SUBWAY_OPTIONS: ToggleOption<SubwayGrouping>[] = [
   { value: 'split', label: 'split', icon: <SplitIcon />, tip: 'Show each express/local pair as a separate ribbon' },
 ]
 
-const variantParam = codeParam<FlowVariant>('crossings', [
-  ['crossings', 'x'], ['corridors', 'c'], ['sectors', 's'], ['drill', 'd'],
-])
-/** The sector the drill-in variant has open, if any */
+const variantParam = codeParam<FlowVariant>('corridors', [['crossings', 'x'], ['corridors', 'c'], ['sectors', 's']])
+/** The sector opened from the corridors' or sectors' arrows, if any */
 type OpenSector = Sector | 'all'
 const openParam = codeParam<OpenSector>('all', [
   ['all', 'a'], ['nj', 'nj'], ['60th_street', '60'], ['queens', 'qn'], ['brooklyn', 'bk'], ['staten_island', 'si'],
 ])
-/** A drill-in icon: a box opening onto its arrows */
-const DrillIcon = () => (
-  <svg className="ctl-icon" viewBox="0 0 20 16" width={20} height={16} aria-hidden fill="none" stroke="currentColor"
-    strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-    <rect x="1.5" y="4.5" width="7" height="7" rx="1" fill="currentColor" />
-    <path d="M10.5 3.5h8M16.5 1.8l2 1.7-2 1.7M10.5 8h8M16.5 6.3l2 1.7-2 1.7M10.5 12.5h8M16.5 10.8l2 1.7-2 1.7" opacity={0.7} />
-  </svg>
-)
 /** A corridor icon: two arrows joining into one */
 const CorridorIcon = () => (
   <svg className="ctl-icon" viewBox="0 0 20 16" width={20} height={16} aria-hidden fill="none" stroke="currentColor"
@@ -132,13 +122,20 @@ const CorridorIcon = () => (
   </svg>
 )
 const VARIANT_OPTIONS: ToggleOption<FlowVariant>[] = [
-  { value: 'crossings', label: 'crossings', icon: <CrossingsCtlIcon />, tip: 'An arrow per crossing and mode (as before)' },
-  { value: 'corridors', label: 'corridors', icon: <CorridorIcon />, tip: 'Crossings that reach Manhattan near each other share an arrow' },
-  { value: 'sectors', label: 'sectors', icon: <SectorIcon />, tip: 'An arrow per sector' },
-  { value: 'drill', label: 'drill-in', icon: <DrillIcon />, tip: 'An arrow per sector; tap one for its crossings' },
+  { value: 'crossings', label: 'crossings', icon: <CrossingsCtlIcon />, tip: 'An arrow per crossing and mode' },
+  {
+    value: 'corridors', label: 'corridors', icon: <CorridorIcon />,
+    tip: "Crossings that reach Manhattan near each other share an arrow; tap one for its sector's crossings",
+  },
+  { value: 'sectors', label: 'sectors', icon: <SectorIcon />, tip: 'An arrow per sector; tap one for its crossings' },
 ]
 
 /** One arrow: a group's modes side by side along its path */
+/** The map's bottom strip, where MapLibre puts its credits, and its top strip, where the grouped views' hint or back
+ *  button sits (`.nyc-drill-back`): labels keep out of both */
+const CREDITS_H = 24
+const NAV_H = 40
+
 const sameView = (a: MapView, b: MapView) =>
   Math.abs(a.lat - b.lat) < 1e-7 && Math.abs(a.lng - b.lng) < 1e-7 && Math.abs(a.zoom - b.zoom) < 1e-5
 
@@ -231,8 +228,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
 
   const [variant, setVariant] = useUrlState('fv', variantParam, { describe: NYC_PARAMS.fv })
   const [open, setOpen] = useUrlState('sec', openParam, { describe: NYC_PARAMS.sec })
+  // Corridors' and sectors' arrows open to their sector's crossings
   const grouped = variant !== 'crossings'
-  const drilled = variant === 'drill' && open !== 'all'
+  const drilled = grouped && open !== 'all'
   const modeColors = grouped ? GROUPED_MODE_COLORS : MODE_COLORS
 
   const mapRef = useRef<MapRef>(null)
@@ -293,8 +291,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   const units = useMemo<Unit[]>(() => {
     const groupOf: (cid: CrossingId) => FlowGroup | undefined =
       variant === 'crossings' ? crossingOf
-      : variant === 'corridors' ? corridorOf
       : drilled ? (cid => CROSSINGS[cid].sector === open ? crossingOf(cid) : undefined)
+      : variant === 'corridors' ? corridorOf
       : sectorOf
     const byGroup = new Map<string, Unit>()
     for (const gf of groupFlows(activeFlows, groupOf)) {
@@ -318,7 +316,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
     () => grouped ? units.filter(u => !SKIP_LABEL_CROSSINGS.has(u.group.id as CrossingId)) : [],
     [grouped, units],
   )
-  const breakdown = variant === 'sectors' || (variant === 'drill' && !drilled)
+  const breakdown = variant === 'sectors' && !drilled
   const [mapW, setMapW] = useState(() => typeof window === 'undefined' ? 1200 : Math.min(window.innerWidth - 32, 1200))
   useLayoutEffect(() => {
     const el = containerRef.current
@@ -356,8 +354,8 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
   // The grouped variants' default view fits every arrow the variant can draw, with room beside them for their
   // labels. The room is rounded up to 40px steps, so a label's count changing (a year, a time of day) seldom moves it.
   const fitGroups = useMemo<FlowGroup[]>(() => {
-    if (variant === 'corridors') return Object.values(CORRIDORS)
     if (drilled) return (Object.keys(CROSSINGS) as CrossingId[]).filter(c => CROSSINGS[c].sector === open).map(crossingOf)
+    if (variant === 'corridors') return Object.values(CORRIDORS)
     return Object.values(SECTOR_GROUPS) as FlowGroup[]
   }, [variant, drilled, open])
   // On a narrow map, no more than a quarter of its width beside the arrows: labels there may overlap their tails
@@ -390,9 +388,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
     lastViewKey.current = viewKey
     setMapView(viewFor())
   }, [viewKey, viewFor, setMapView])
-  // The view drawn before the latest reset, which a move the map makes on resizing (opening or closing a sector
-  // resizes it) can still carry, after the reset: `onMove` ignores it rather than keep it in `ll=`. No gesture lands
-  // on exactly that view.
+  // A move the map makes itself, on resizing (opening or closing a sector resizes it), carries the view drawn, or the
+  // one drawn before the latest reset. `onMove` ignores both rather than keep them in `ll=`, where they'd stick once
+  // the default moves on (it follows the map's height): a reader's gesture always moves off the view drawn.
   const drawnView = useRef({ key: viewKey, view: mapView })
   const replacedView = useRef<MapView | null>(null)
   useLayoutEffect(() => {
@@ -525,7 +523,9 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
       const [w, h] = labelSize(u)
       return { key: u.group.id, x, y, side: sideOf(u.group), w, h }
     })
-    setLabelBoxes(new Map(layoutLabels(items, mapW, mapHeight, { gap: 8 }).map(b => [b.key, b])))
+    // Below the hint or back button along the map's top, and above its credits along the bottom
+    const boxes = layoutLabels(items, mapW, mapHeight, { gap: 8, top: NAV_H, bottom: CREDITS_H })
+    setLabelBoxes(new Map(boxes.map(b => [b.key, b])))
   }, [grouped, map, labeled, labelSize, sideOf, mapW, mapHeight, mapView])
 
   // Per-crossing labels at arrow tips (top N + 1 per sector).
@@ -587,6 +587,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           zoom={mapView.zoom}
           onMove={e => {
             const view = { lat: e.viewState.latitude, lng: e.viewState.longitude, zoom: e.viewState.zoom }
+            if (sameView(view, drawnView.current.view)) return
             if (replacedView.current && sameView(view, replacedView.current)) return
             setMapView(view)
           }}
@@ -602,7 +603,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
           }}
           onMouseLeave={() => { setHoveredKey(null); setHoverBox(null) }}
           onClick={e => {
-            if (variant !== 'drill' || drilled) return
+            if (!grouped || drilled) return
             const sector = e.features?.[0]?.properties?.sector as Sector | undefined
             if (sector) setOpen(sector)
           }}
@@ -688,7 +689,7 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
             const b = labelBoxes.get(u.group.id)
             const hoveredId = hoveredKey?.split('|')[0]
             const dimmed = hoveredKey != null && hoveredId !== u.group.id
-            const clickable = variant === 'drill' && !drilled
+            const clickable = !drilled
             return (
               <div
                 key={u.group.id}
@@ -705,12 +706,14 @@ export default function NycFlowMap({ vehicles, buses, detail, appendixIii }: Pro
             )
           })}
         </>}
-        {variant === 'drill' && (
+        {grouped && (
           drilled
             ? <button type="button" className="nyc-drill-back" onClick={() => setOpen('all')}>
-              ← All sectors <span>·</span> <strong>{SECTOR_LABELS[open as Sector]}</strong> {fmtCount(totalPersons)}
+              ← All {variant} <span>·</span> <strong>{SECTOR_LABELS[open as Sector]}</strong> {fmtCount(totalPersons)}
             </button>
-            : <div className="nyc-drill-back hint">Tap a sector for its crossings</div>
+            : <div className="nyc-drill-back hint">
+              {variant === 'corridors' ? "Tap an arrow for its sector's crossings" : 'Tap a sector for its crossings'}
+            </div>
         )}
         {hoveredKey && (() => {
           const [gid, mode] = hoveredKey.split('|') as [string, NycMode]

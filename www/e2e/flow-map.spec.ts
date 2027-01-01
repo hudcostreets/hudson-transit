@@ -43,6 +43,32 @@ test.describe('Flow maps', () => {
     await expect(subtitle(page, 'nyc-flow-map')).toHaveText('Leaving CBD, 4-7pm, 1.00M total · 2024')
   })
 
+  test('/nyc: a corridor opens its sector, an arrow per crossing; "All corridors" comes back to the whole view @phone', async ({ page }) => {
+    await page.goto('/nyc')
+    const map = page.locator('section#nyc-flow-map')
+    /** The arrows' labels (their groups' ids), and the URL's params but `?p=` */
+    const shown = async () => ({
+      labels: (await map.locator('[data-label]').evaluateAll(els => els.map(e => e.getAttribute('data-label')))).sort(),
+      params: Object.fromEntries([...new URL(page.url()).searchParams].filter(([k]) => k !== 'p')),
+    })
+    const CORRIDORS = [
+      '60-east', '60-west', 'bk-battery', 'bk-bb', 'bk-l', 'bk-mb', 'bk-wb', 'nj-amtrak', 'nj-ferry', 'nj-holland',
+      'nj-lincoln', 'nj-path-dn', 'nj-path-up', 'qn-59', 'qn-midtown', 'qn-tubes', 'si-ferry',
+    ]
+    await expect.poll(shown).toEqual({ labels: CORRIDORS, params: {} })
+    await map.locator('[data-label="bk-mb"]').click()
+    await expect.poll(shown).toEqual({
+      labels: [
+        'bk-battery', 'bk-bb', 'bk-canarsie', 'bk-clark', 'bk-cranberry', 'bk-joralemon', 'bk-mb', 'bk-mb-bd', 'bk-mb-nq',
+        'bk-montague', 'bk-rutgers', 'bk-wb',
+      ],
+      params: { sec: 'bk' },
+    })
+    // Back to the whole view, not the sector's left in `ll=`
+    await map.getByRole('button', { name: /All corridors/ }).click()
+    await expect.poll(shown).toEqual({ labels: CORRIDORS, params: {} })
+  })
+
   /** `/`'s map: its height, and whether its labels sit inside it and above its "Total" panel (null till drawn) */
   const layout = (page: Page) => page.locator('section#map').evaluate(sec => {
     const mapEl = sec.querySelector('.maplibregl-map'), panelEl = sec.querySelector('.geo-sankey-panel')
