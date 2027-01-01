@@ -9,6 +9,8 @@
  *   backing the `/files/*` browser.
  * - `/scrns/<name>.png`: the README's screenshots, from R2 (`scrns/`), which CI
  *   overwrites after each deploy.
+ * - `/assets/*` files earlier deploys had, from R2 (`assets/`), for pages (and
+ *   crawlers) still running an earlier deploy's HTML (`serveAsset`).
  *
  * `run_worker_first` (see `wrangler.jsonc`) sends only SPA navigation routes,
  * `/og/*`, `/api/*`, `/scrns/*` and hashed `/assets/*` here; other static files
@@ -345,13 +347,26 @@ function notFound(): Response {
 
 /** A hashed build file, or a 404 nothing caches. The asset server answers a missing file with `index.html` (the SPA
  *  fallback), and production marks every `/assets/*` response `immutable` for a year: a browser asking for a new chunk
- *  before a deploy reached its edge would keep HTML as that chunk. */
+ *  before a deploy reached its edge would keep HTML as that chunk.
+ *
+ *  A file this deploy lacks may be an earlier deploy's, still asked for by a page loaded before this deploy, or by a
+ *  crawler running HTML it fetched hours ago. Each deploy keeps its files in R2 (`assets/`, `scripts/keep-assets.sh`)
+ *  until no deploy has had them for 30 days, and those are served from there. */
 async function serveAsset(request: Request, env: Env): Promise<Response> {
   const response = await env.ASSETS.fetch(request)
   if (!(response.headers.get('content-type') ?? '').includes('text/html')) {
     return response
   }
-  return notFound()
+  const name = new URL(request.url).pathname.slice('/assets/'.length)
+  const kept = /^[\w.-]+$/.test(name) ? await env.HBT_BUCKET.get(`assets/${name}`) : null
+  if (!kept) {
+    return notFound()
+  }
+  const headers = new Headers()
+  kept.writeHttpMetadata(headers)
+  headers.set('etag', kept.httpEtag)
+  headers.set('cache-control', 'public, max-age=31536000, immutable')
+  return new Response(kept.body, { headers })
 }
 
 /** A README screenshot (`scrns/<name>.png` in R2; `scrns.config.ts`), which CI renders from production and overwrites

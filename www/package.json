@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "clean": "rm -rf node_modules/.vite dist",
     "scrns": "scrns",
-    "deploy:worker": "pnpm og-data && pnpm build && cp worker/_headers dist/_headers && pnpm db:remote && wrangler deploy",
+    "deploy:worker": "pnpm og-data && pnpm build && cp worker/_headers dist/_headers && scripts/keep-assets.sh && pnpm db:remote && wrangler deploy",
     "typecheck:worker": "pnpm og-data && tsc -p worker/tsconfig.json",
     "og-data": "tsx scripts/og-data.ts",
     "og-maps": "scripts/og-maps.sh",

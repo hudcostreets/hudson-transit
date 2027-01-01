@@ -1,10 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { test, expect, drawnSections, pathAndQuery, viteDev } from './fixtures'
 
 /**
  * Hashed build files under `/assets/`. In production Cloudflare marks every `/assets/*` response `immutable` for a
  * year, and the asset server answers a missing file with `index.html` (the SPA fallback). A browser asking for a new
  * chunk before a deploy reached its edge would then keep HTML as that chunk for a year, so the Worker answers misses
- * with a 404 nothing caches.
+ * with a 404 nothing caches. A file an earlier deploy had comes from R2 (`assets/`, `scripts/keep-assets.sh`).
  */
 
 test.skip(viteDev, 'the Vite dev server has no Worker')
@@ -26,6 +27,22 @@ test.describe('Assets @smoke', () => {
 })
 
 test.describe('Assets', () => {
+  test('a file an earlier deploy had, kept in R2, is served from there and cached like the rest', async ({ request }) => {
+    // `e2e/seed-r2.sh` puts it at `assets/App-e2eKept0.js`; the build has no such file
+    const r = await request.get('/assets/App-e2eKept0.js')
+    expect({
+      status: r.status(),
+      type: r.headers()['content-type']?.split(';')[0],
+      cache: r.headers()['cache-control'],
+      body: await r.text(),
+    }).toEqual({
+      status: 200,
+      type: 'text/javascript',
+      cache: 'public, max-age=31536000, immutable',
+      body: readFileSync(new URL('fixtures/files/assets/App-e2eKept0.js', import.meta.url), 'utf8'),
+    })
+  })
+
   test('a lazy chunk that fails to load (a deploy replaced it) reloads the page into the new build', async ({ page }) => {
     // The first request for one of `App`'s chunks 404s, as one replaced by a deploy would.
     let failed: string | undefined
