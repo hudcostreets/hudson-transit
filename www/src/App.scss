@@ -693,6 +693,25 @@ footer {
   }
 }
 
+// `/nyc`'s drill-in variant: the way back to every sector (or, before one is open, how to open one), over the map's top left
+.nyc-drill-back {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #eee;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+
+  span { opacity: 0.6; }
+  &.hint { cursor: default; pointer-events: none; opacity: 0.85; }
+}
+
 // Geo-sankey map panel
 .geo-sankey-panel {
   position: absolute;

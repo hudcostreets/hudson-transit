@@ -166,6 +166,23 @@ export const SKIP_LABEL_CROSSINGS: ReadonlySet<CrossingId> = new Set<CrossingId>
   '60-westend', '60-wsh', '60-cpw',
 ])
 
+/** Several crossings' icons as one: each road or rail badge once, then each subway line's bullet once, in order. */
+export function CrossingsIcons({ crossingIds, size = 14 }: { crossingIds: CrossingId[]; size?: number }) {
+  const badges = new Map<string, Extract<IconSpec, { kind: 'badge' }>>()
+  const lines: string[] = []
+  for (const cid of crossingIds) {
+    const spec = NYC_CROSSING_ICONS[cid]
+    if (!spec) continue
+    if (spec.kind === 'badge') { if (!badges.has(spec.text)) badges.set(spec.text, spec) }
+    else for (const l of spec.lines) if (!lines.includes(l)) lines.push(l)
+  }
+  if (!badges.size && !lines.length) return null
+  return <>
+    {[...badges.values()].map(b => <RoadBadge key={b.text} text={b.text} color={b.color} height={size} />)}
+    {lines.length > 0 && <SubwayBullets lines={lines} size={size} />}
+  </>
+}
+
 /** Render the crossing's icon, or null if no spec is defined. */
 export function CrossingIcon({ crossingId, size = 14 }: { crossingId: CrossingId; size?: number }) {
   const spec = NYC_CROSSING_ICONS[crossingId]

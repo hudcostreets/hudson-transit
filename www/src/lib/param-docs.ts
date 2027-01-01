@@ -46,6 +46,14 @@ export const NYC_PARAMS = {
   t: { label: 'Maps: time period', description: 'The peak hour, the 3-hour peak period, or the whole day', values: TIME_VALUES },
   g: { label: 'Bubble chart: group by', values: { m: 'Mode', s: 'Sector' } },
   sub: { label: 'Flow map: subway lines', values: { m: 'Express and local merged', s: 'Express and local split' } },
+  fv: {
+    label: 'Flow map: arrows',
+    values: { x: 'One per crossing', c: 'One per corridor', s: 'One per sector', d: 'Sectors, each opening to its crossings' },
+  },
+  sec: {
+    label: 'Flow map: sector opened',
+    values: { a: 'None (all sectors)', nj: 'New Jersey', 60: '60th Street', qn: 'Queens', bk: 'Brooklyn', si: 'Staten Island' },
+  },
   hourly: {
     ...plotParams('Hourly'),
     dir: { label: 'Hourly: direction', values: CBD_DIR },
