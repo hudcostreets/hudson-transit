@@ -38,7 +38,7 @@
     "tk-multi-select": "github:hudcostreets/tk#274915cdd86124816d30d0292027fd6e3a523b74&path:/js/packages/tk-multi-select",
     "tk-toggle": "github:hudcostreets/tk#274915cdd86124816d30d0292027fd6e3a523b74&path:/js/packages/tk-toggle",
     "tk-tooltip": "github:hudcostreets/tk#274915cdd86124816d30d0292027fd6e3a523b74&path:/js/packages/tk-tooltip",
-    "use-kbd": "https://github.com/runsascoded/use-kbd#9057490120338288b5207bcb8fc5d68e9209e1c7",
+    "use-kbd": "https://github.com/runsascoded/use-kbd#946c3e0ad57b360b69e878acba0551dac5028a8f",
     "use-prms": "https://github.com/runsascoded/use-prms#5410079bc871d406382ecfdfbcdc6a3ec433e8b8",
     "workers-og": "^0.0.27"
   },
